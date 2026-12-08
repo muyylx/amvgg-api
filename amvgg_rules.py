@@ -1,9 +1,12 @@
 """Правила публичного калькулятора AMVGG, проверенные по его клиентскому JS."""
 
+import math
+import re
 from decimal import Decimal, ROUND_HALF_UP
+from hashlib import sha256
 
 CALCULATOR_ASSET = "static/chunks/app/calculator/page-fa566ca64e80328a.js"
-RULES_ASSET = "static/chunks/6291-a44a59398c3a7eb8.js"
+RULES_ASSET = re.compile(rb"static/chunks/6291-[0-9a-f]+\.js")
 FORM_FIELDS = {
     "Normal": "npRegularValue", "R": "rValue", "F": "fValue", "FR": "regularValue",
     "N": "npNeonValue", "NR": "nrValue", "NF": "nfValue", "NFR": "neonValue",
@@ -66,12 +69,55 @@ MULTIPLIERS = {
     333: ('0.03', '0.5', '0.6', '0.1', '0.55', '0.7', '0.3', '0.6', '0.7'),
 }
 
-CURRENCIES = {
-    "base": "Baseless",
-    "units_per_baseless": {"Baseless": 1, "Ride Potion": 143, "Frost": 0.5555555555555556},
-    "frost_in_baseless": 1.8,
-    "source": f"https://amvgg.com/_next/{RULES_ASSET}",
-}
+# Only these four numeric literals may change without reviewing the bundle.
+CURRENCY_LITERALS = (
+    rb'let r=(\d+(?:\.\d+)?),o=(\.?\d+(?:\.\d+)?),n=\["baseless","frostDragon","ridePotion"\]',
+    rb'"ridePotion"===e\?(\d+(?:\.\d+)?):"frostDragon"===e\?o:1',
+    rb'b=e=>\{let t=(\d+(?:\.\d+)?)\*e,a=Math\.abs\(t\)',
+)
+RULES_WITHOUT_RATES = "7cc768a12a4f64e7fb393c4d79a46b7c09abb995364850cd397e704b6565b17e"
+
+
+def read_currency(bundle: bytes, source: str) -> dict:
+    literals = []
+    spans = []
+    for pattern in CURRENCY_LITERALS:
+        matches = list(re.finditer(pattern, bundle))
+        if len(matches) != 1:
+            raise ValueError("Изменилась структура валютного модуля AMVGG")
+        match = matches[0]
+        literals.extend(float(value) for value in match.groups())
+        spans.extend(match.span(group) for group in range(1, match.re.groups + 1))
+    for start, end in sorted(spans, reverse=True):
+        bundle = bundle[:start] + b"<currency-number>" + bundle[end:]
+    if sha256(bundle).hexdigest() != RULES_WITHOUT_RATES:
+        raise ValueError("Изменились правила AMVGG. Нужна повторная сверка формул.")
+
+    frost_anchor, frost_rate, ride_rate, ride_display_rate = literals
+    if ride_rate != ride_display_rate or not all(math.isfinite(rate) and rate > 0 for rate in literals):
+        raise ValueError("Валютные коэффициенты AMVGG недопустимы или расходятся")
+    return {
+        "base": "Baseless",
+        "units_per_baseless": {"Baseless": 1, "Ride Potion": ride_rate, "Frost": frost_rate},
+        "frost_in_baseless": frost_anchor,
+        "source": source,
+    }
+
+
+def ride_potion_value(baseless: float | None, rate: float) -> float | None:
+    """Числовой результат функции отображения Ride Pot в AMVGG."""
+    if baseless is None:
+        return None
+    value = rate * baseless
+    if 0 < abs(value) < 0.025:
+        places = min(6, max(2, math.ceil(-math.log10(abs(value))) + 1))
+    else:
+        steps = value * 20
+        lower = math.floor(steps)
+        value = (lower + (steps - lower >= 0.5)) / 20
+        places = 2
+    # Как JS toFixed: округляется фактическое двоичное число, а не его repr.
+    return float(Decimal.from_float(value).quantize(Decimal(1).scaleb(-places), rounding=ROUND_HALF_UP))
 
 
 def calculator_value(row: dict, form: str) -> tuple[Decimal | None, str, str]:

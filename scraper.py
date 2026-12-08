@@ -14,7 +14,14 @@ from decimal import InvalidOperation
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
-from amvgg_rules import CALCULATOR_ASSET, CURRENCIES, FORM_FIELDS, RULES_ASSET, calculator_value
+from amvgg_rules import (
+    CALCULATOR_ASSET,
+    FORM_FIELDS,
+    RULES_ASSET,
+    calculator_value,
+    read_currency,
+    ride_potion_value,
+)
 
 BASE_URL = "https://amvgg.com"
 CALCULATOR_PATH = "/calculator"
@@ -25,15 +32,23 @@ ROW_ID = re.compile(rb"[0-9a-f]+:")
 SIZED_ROW = re.compile(rb"[TAOoUSsLlGgMmV]([0-9a-f]+),")
 
 
-def fetch(path: str) -> bytes:
+def fetch(path: str, *, javascript: bool = False) -> bytes:
+    if javascript:
+        media_types = (b"application/javascript", b"text/javascript")
+        headers = ["--header", "Accept: application/javascript, text/javascript"]
+        url = f"{BASE_URL}{path}"
+    else:
+        media_types = (b"text/x-component",)
+        headers = ["--header", "RSC: 1", "--header", "Accept: text/x-component"]
+        url = f"{BASE_URL}{path}?_rsc=values"
     command = [
         "curl", "-q", "--silent", "--show-error",
         "--connect-timeout", "4", "--max-time", "7",
         "--max-filesize", str(16 * 1024 * 1024),
-        "--header", "RSC: 1", "--header", "Accept: text/x-component",
+        *headers,
         "--referer", f"{BASE_URL}/",
         "--write-out", "\n%{http_code}\t%{content_type}\t%header{cf-mitigated}\n",
-        f"{BASE_URL}{path}?_rsc=values",
+        url,
     ]
     for attempt in range(1, 4):
         try:
@@ -53,10 +68,10 @@ def fetch(path: str) -> bytes:
                 reason = result.stderr.decode(errors="replace").strip() or f"curl {result.returncode}"
             elif status.startswith(b"5"):
                 reason = f"HTTP {status.decode()}"
-            elif status != b"200" or media != b"text/x-component":
-                raise ValueError(f"{path} — ожидался HTTP 200 text/x-component, получено {metadata!r}")
+            elif status != b"200" or media not in media_types:
+                raise ValueError(f"{path} — неожиданный статус HTTP или тип ответа, получено {metadata!r}")
             elif not body:
-                reason = "пустой RSC-ответ"
+                reason = "пустой ответ"
             else:
                 return body
         if attempt < 3:
@@ -144,7 +159,7 @@ def pet_dates() -> dict:
     return rows
 
 
-def normalize(row: dict, category: str, dates: dict) -> dict:
+def normalize(row: dict, category: str, dates: dict, ride_rate: float) -> dict:
     item_id, name = row.get("id"), row.get("name")
     if not isinstance(item_id, str) or not item_id or not isinstance(name, str) or not name.strip():
         raise ValueError(f"{category} — запись без идентификатора или названия")
@@ -160,6 +175,7 @@ def normalize(row: dict, category: str, dates: dict) -> dict:
     if category != "pets":
         if item["base_value"] is None:
             raise ValueError(f"{category} — отсутствует цена у {name}")
+        item["ride_potion_value"] = ride_potion_value(item["base_value"], ride_rate)
         return item
 
     if type(row.get("category")) is not int or not {"regularValue", "neonValue", "megaValue"} <= row.keys():
@@ -181,14 +197,21 @@ def normalize(row: dict, category: str, dates: dict) -> dict:
         }
     item["base_value"] = forms["Normal"]
     item["forms"] = forms
+    item["ride_potion_forms"] = {form: ride_potion_value(value, ride_rate) for form, value in forms.items()}
+    item["ride_potion_value"] = item["ride_potion_forms"]["Normal"]
     item["estimated_forms"] = []
     item["form_sources"] = sources
     return item
 
 
-def collect(payload: bytes, dates: dict) -> dict:
-    if any(asset.encode() not in payload for asset in (CALCULATOR_ASSET, RULES_ASSET)):
+def currency_asset(payload: bytes) -> str:
+    assets = set(RULES_ASSET.findall(payload))
+    if CALCULATOR_ASSET.encode() not in payload or len(assets) != 1:
         raise ValueError("Изменились файлы калькулятора AMVGG. Нужна повторная сверка формул.")
+    return assets.pop().decode()
+
+
+def collect(payload: bytes, dates: dict, ride_rate: float) -> dict:
     catalogs = [
         row for row in walk(payload)
         if all(isinstance(row.get(key), list) for key in CATEGORIES.values())
@@ -197,7 +220,7 @@ def collect(payload: bytes, dates: dict) -> dict:
         raise ValueError("Изменилась структура каталогов калькулятора AMVGG")
     categories = {}
     for category, key in CATEGORIES.items():
-        items = [normalize(row, category, dates) for row in catalogs[0][key]]
+        items = [normalize(row, category, dates, ride_rate) for row in catalogs[0][key]]
         if not items or len({item["id"] for item in items}) != len(items):
             raise ValueError(f"{category} — пустой каталог или повторяются идентификаторы")
         categories[category] = sorted(items, key=lambda item: (item["name"].casefold(), item["id"]))
@@ -262,16 +285,23 @@ def main() -> int:
 
         print("[INFO] Загрузка публичного калькулятора AMVGG", flush=True)
         payload = fetch(CALCULATOR_PATH)
+        rules_path = "/_next/" + currency_asset(payload)
+        bundle = fetch(rules_path, javascript=True)
+        currency = read_currency(bundle, BASE_URL + rules_path)
         if args.debug:
             print(payload.decode(errors="replace")[:2000], file=sys.stderr)
         if args.raw_dir is not None:
-            raw_file = args.raw_dir / "calculator.rsc"
-            if raw_file.resolve() == args.output.resolve():
+            raw_files = {
+                args.raw_dir / "calculator.rsc": payload,
+                args.raw_dir / Path(rules_path).name: bundle,
+            }
+            if any(file.resolve() == args.output.resolve() for file in raw_files):
                 raise ValueError("--output совпадает с файлом из --raw-dir")
             args.raw_dir.mkdir(parents=True, exist_ok=True)
-            raw_file.write_bytes(payload)
+            for file, content in raw_files.items():
+                file.write_bytes(content)
         dates = pet_dates()
-        categories = collect(payload, dates)
+        categories = collect(payload, dates, currency["units_per_baseless"]["Ride Potion"])
         check_coverage(previous, categories)
         counts = {category: len(items) for category, items in categories.items()}
         total = sum(counts.values())
@@ -282,10 +312,10 @@ def main() -> int:
             "source": {
                 "catalog": BASE_URL + CALCULATOR_PATH,
                 "calculator": BASE_URL + "/_next/" + CALCULATOR_ASSET,
-                "rules": BASE_URL + "/_next/" + RULES_ASSET,
+                "rules": currency["source"],
                 "item_timestamps": BASE_URL + "/values/pets",
             },
-            "currency": CURRENCIES,
+            "currency": currency,
         }
         if previous and all(previous.get(key) == value for key, value in snapshot.items() if key != "updated_at"):
             print(f"[INFO] Данные не изменились — {args.output}")

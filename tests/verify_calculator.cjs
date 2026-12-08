@@ -47,39 +47,86 @@ Object.assign(context, {f: load(1017), y: load(36), w: load(134)});
 const evaluate = vm.runInContext(`const eD = ${derived}; (${price})`, context, {timeout: 1000});
 const snapshot = JSON.parse(fs.readFileSync(snapshotPath, 'utf8'));
 const pets = new Map(snapshot.pets.map(pet => [pet.id, pet]));
-const raw = JSON.parse(execFileSync('python3', ['-B', '-c', `
+const catalog = JSON.parse(execFileSync('python3', ['-B', '-c', `
 import json
 import sys
 from pathlib import Path
 from scraper import walk
 catalog = next(row for row in walk(Path(sys.argv[1]).read_bytes()) if "pets" in row and "foods" in row)
-print(json.dumps(catalog["pets"]))
+print(json.dumps({key: catalog[key] for key in ("pets", "foods", "petWear", "gifts")}))
 `, join(reference, 'calculator.rsc')], {cwd: join(__dirname, '..')}));
 const forms = Object.keys(snapshot.pets[0].forms);
 const Big = load(1017).A;
+const units = load(5558);
+const raw = catalog.pets;
+const trades = [];
 assert.equal(pets.size, raw.length);
 let count = 0;
-let tradeChecks = 0;
 for (let offset = 0; offset < raw.length; offset += 18) {
-  let expectedTotal = new Big(0);
-  let actualTotal = new Big(0);
-  for (const row of raw.slice(offset, offset + 18)) {
+  const exchange = [];
+  for (const [index, row] of raw.slice(offset, offset + 18).entries()) {
+    const pet = pets.get(row.id);
+    assert.deepEqual(Object.keys(pet.ride_potion_forms), forms);
     for (const code of forms) {
       const expected = evaluate({...row, type: code === 'Normal' ? '' : code.toLowerCase()}, 'remove', {});
-      const actual = pets.get(row.id).forms[code];
-      assert.equal(actual, expected == null ? null : Number(expected), `${row.name} ${code}`);
+      const price = expected == null ? null : Number(expected);
+      assert.equal(pet.forms[code], price, `${row.name} ${code} Baseless`);
+      assert.equal(pet.ride_potion_forms[code], price === null ? null : Number(units.M$(price)),
+        `${row.name} ${code} Ride Pot`);
       count++;
     }
-    const code = forms[(offset + count / 12) % forms.length];
-    expectedTotal = expectedTotal.plus(evaluate({...row, type: code === 'Normal' ? '' : code.toLowerCase()}, 'remove', {}) ?? 0);
-    actualTotal = actualTotal.plus(pets.get(row.id).forms[code] ?? 0);
+    const code = forms[(offset + index) % forms.length];
+    const expected = evaluate({...row, type: code === 'Normal' ? '' : code.toLowerCase()}, 'remove', {});
+    exchange.push([pet.forms[code] ?? 0, expected ?? 0]);
+    assert.equal(pet.ride_potion_value, pet.ride_potion_forms.Normal);
   }
-  assert.equal(actualTotal.toString(), expectedTotal.toString());
-  tradeChecks++;
+  trades.push(exchange);
 }
-const units = load(5558);
+
+let itemChecks = 0;
+const otherItems = [];
+for (const [category, key] of Object.entries({food: 'foods', accessories: 'petWear', gifts: 'gifts'})) {
+  const items = new Map(snapshot[category].map(item => [item.id, item]));
+  assert.equal(items.size, catalog[key].length);
+  for (const row of catalog[key]) {
+    const item = items.get(row.id);
+    const expected = evaluate(row, 'remove', {});
+    assert.equal(item.base_value, Number(expected), `${row.name} Baseless`);
+    assert.equal(item.ride_potion_value, Number(units.M$(Number(expected))), `${row.name} Ride Pot`);
+    itemChecks++;
+    otherItems.push([item.base_value, expected]);
+  }
+}
+const petTrades = trades.slice();
+for (let offset = 0; offset < otherItems.length; offset += 3) {
+  const petsInTrade = petTrades[offset % petTrades.length].slice(0, 15);
+  trades.push([...petsInTrade, ...otherItems.slice(offset, offset + 3)]);
+}
+
+const tradeTotals = trades.map(trade => {
+  let expectedTotal = 0;
+  let actualTotal = new Big(0);
+  for (const [actual, expected] of trade) {
+    expectedTotal = new Big(expectedTotal).plus(expected).toNumber();
+    actualTotal = actualTotal.plus(actual);
+  }
+  assert.equal(actualTotal.toNumber(), expectedTotal);
+  return expectedTotal;
+});
+const rate = units.ji('ridePotion');
+const edges = [0, ...[0.00001, 0.0001, 0.001, 0.01, 0.025, 0.075, 0.125, 1.025]
+  .flatMap(value => [value - 1e-15, value, value + 1e-15].map(price => price / rate))];
+const cases = [...tradeTotals, ...edges];
+const actualDisplay = JSON.parse(execFileSync('python3', ['-B', '-c', `
+import json
+import sys
+from amvgg_rules import ride_potion_value
+rate, values = json.load(sys.stdin)
+print(json.dumps([ride_potion_value(value, rate) for value in values]))
+`], {cwd: join(__dirname, '..'), input: JSON.stringify([rate, cases])}));
+assert.deepEqual(actualDisplay, cases.map(sum => Number(units.M$(sum))));
 assert.equal(units.G, snapshot.currency.frost_in_baseless);
 for (const [label, key] of Object.entries({Baseless:'baseless', 'Ride Potion':'ridePotion', Frost:'frostDragon'})) {
   assert.equal(snapshot.currency.units_per_baseless[label], units.ji(key));
 }
-console.log(`${raw.length} pets, ${count} per-form comparisons, ${tradeChecks} trade sums, all currency factors match.`);
+console.log(`${raw.length} pets, ${count} forms, ${itemChecks} other items, ${trades.length} trade sums, ${edges.length} rounding cases.`);

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08T20:57:35.257638+00:00",
+  "updated_at": "2026-12-08T21:09:11.733914+00:00",
   "counts": {
     "pets": 2,
     "food": 1,
@@ -29,6 +29,21 @@
         "MF": 36.85,
         "MFR": 36.55
       },
+      "ride_potion_forms": {
+        "Normal": 806.5,
+        "R": 797.25,
+        "F": 797.25,
+        "FR": 797.25,
+        "N": 1930.5,
+        "NR": 1866.15,
+        "NF": 1873.3,
+        "NFR": 1837.55,
+        "M": 5870.15,
+        "MR": 5255.25,
+        "MF": 5269.55,
+        "MFR": 5226.65
+      },
+      "ride_potion_value": 806.5,
       "estimated_forms": [],
       "form_sources": {
         "Normal": {
@@ -114,6 +129,21 @@
         "MF": 0.007,
         "MFR": 0.01
       },
+      "ride_potion_forms": {
+        "Normal": 0.013,
+        "R": 0.2,
+        "F": 0.25,
+        "FR": 0.45,
+        "N": 0.05,
+        "NR": 0.4,
+        "NF": 0.5,
+        "NFR": 0.7,
+        "M": 0.45,
+        "MR": 0.85,
+        "MF": 1.0,
+        "MFR": 1.45
+      },
+      "ride_potion_value": 0.013,
       "estimated_forms": [],
       "form_sources": {
         "Normal": {
@@ -186,7 +216,8 @@
       "demand": "Medium",
       "price_unit": "Value",
       "base_value": 0.0015,
-      "id": "6b01704027f127cc0e89213a"
+      "id": "6b01704027f127cc0e89213a",
+      "ride_potion_value": 0.2
     }
   ],
   "accessories": [
@@ -196,7 +227,8 @@
       "demand": "Low",
       "price_unit": "Value",
       "base_value": 0.006,
-      "id": "68d035335ddab6f21778bb49"
+      "id": "68d035335ddab6f21778bb49",
+      "ride_potion_value": 0.85
     }
   ],
   "gifts": [
@@ -206,7 +238,8 @@
       "demand": "Medium",
       "price_unit": "Value",
       "base_value": 0.007,
-      "id": "65d0bd124d0a14b1f9e0587a"
+      "id": "65d0bd124d0a14b1f9e0587a",
+      "ride_potion_value": 1.0
     }
   ],
   "source": {
@@ -219,7 +252,7 @@
     "base": "Baseless",
     "units_per_baseless": {
       "Baseless": 1,
-      "Ride Potion": 143,
+      "Ride Potion": 143.0,
       "Frost": 0.5555555555555556
     },
     "frost_in_baseless": 1.8,
