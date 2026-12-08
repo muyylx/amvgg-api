@@ -27,8 +27,19 @@ from amvgg_rules import (
 
 BASE_URL = "https://amvgg.com"
 CALCULATOR_PATH = "/calculator"
-CATEGORIES = {"pets": "pets", "food": "foods", "accessories": "petWear", "gifts": "gifts"}
-CATALOG_PATHS = {"pets": "pets", "food": "food", "accessories": "petwear", "gifts": "gifts"}
+CATEGORIES = {
+    "pets": "pets",
+    "food": "foods",
+    "accessories": "petWear",
+    "gifts": "gifts",
+    "eggs": "eggs",
+    "strollers": "strollers",
+    "vehicles": "vehicles",
+    "toys": "toys",
+    "stickers": "stickers",
+    "houses": "houses",
+}
+CATALOG_PATH_OVERRIDES = {"accessories": "petwear"}
 DECODER = json.JSONDecoder()
 PUSH = re.compile(r"self\s*\.\s*__next_f\s*\.\s*push\s*\(\s*(?=\[)")
 ROW_ID = re.compile(rb"[0-9a-f]+:")
@@ -157,7 +168,7 @@ def source_time(row: dict) -> str | None:
 def catalog_rows(category: str) -> dict:
     rows = {}
     price_field = "regularValue" if category == "pets" else "value"
-    for row in walk(fetch("/values/" + CATALOG_PATHS[category])):
+    for row in walk(fetch("/values/" + CATALOG_PATH_OVERRIDES.get(category, category))):
         if not isinstance(row.get("id"), str) or not isinstance(row.get("name"), str) or price_field not in row:
             continue
         item_id = row["id"]

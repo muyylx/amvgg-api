@@ -57,17 +57,18 @@ Object.assign(context, {f: load(1017), y: load(36), w: load(134)});
 const evaluate = vm.runInContext(`const eD = ${derived}; (${price})`, context, {timeout: 1000});
 const snapshot = JSON.parse(fs.readFileSync(snapshotPath, 'utf8'));
 const pets = new Map(snapshot.pets.map(pet => [pet.id, pet]));
-const catalog = JSON.parse(execFileSync('python3', ['-B', '-c', `
+const [catalog, categories] = JSON.parse(execFileSync('python3', ['-B', '-c', `
 import json
 import sys
 from pathlib import Path
-from scraper import walk
+from scraper import CATEGORIES, walk
 catalog = next(row for row in walk(Path(sys.argv[1]).read_bytes()) if "pets" in row and "foods" in row)
-print(json.dumps({key: catalog[key] for key in ("pets", "foods", "petWear", "gifts")}))
+print(json.dumps([catalog, CATEGORIES]))
 `, join(reference, 'calculator.rsc')], {cwd: join(__dirname, '..')}));
 const forms = ['Normal', 'R', 'F', 'FR', 'N', 'NR', 'NF', 'NFR', 'M', 'MR', 'MF', 'MFR'];
-assert.equal(snapshot.counts.total, snapshot.pets.length + snapshot.food.length
-  + snapshot.accessories.length + snapshot.gifts.length);
+assert.deepEqual(Object.keys(catalog).sort(), Object.values(categories).sort());
+assert.equal(snapshot.counts.total,
+  Object.keys(categories).reduce((total, category) => total + snapshot[category].length, 0));
 const Big = load(1017).A;
 const units = load(5558);
 const formulaCases = [
@@ -122,7 +123,8 @@ for (let offset = 0; offset < raw.length; offset += 18) {
 
 let itemChecks = 0;
 const otherItems = [];
-for (const [category, key] of Object.entries({food: 'foods', accessories: 'petWear', gifts: 'gifts'})) {
+for (const [category, key] of Object.entries(categories)) {
+  if (category === 'pets') continue;
   const items = new Map(snapshot[category].map(item => [item.id, item]));
   assert.equal(items.size, catalog[key].length);
   assert.equal(snapshot.counts[category], items.size);

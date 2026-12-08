@@ -5,7 +5,13 @@
     "food": 1,
     "accessories": 1,
     "gifts": 1,
-    "total": 5
+    "eggs": 1,
+    "strollers": 1,
+    "vehicles": 1,
+    "toys": 1,
+    "stickers": 1,
+    "houses": 1,
+    "total": 11
   },
   "pets": [
     {
@@ -257,5 +263,71 @@
     },
     "frost_in_baseless": 1.8,
     "source": "https://amvgg.com/_next/static/chunks/6291-a44a59398c3a7eb8.js"
-  }
+  },
+  "eggs": [
+    {
+      "name": "Admin Abuse Egg",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.0004,
+      "id": "69ac64d3fc680d64e0e86a8c",
+      "ride_potion_value": 0.05
+    }
+  ],
+  "strollers": [
+    {
+      "name": "Airplane Stroller",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.015,
+      "id": "6aca240727f127cc0e89179b",
+      "ride_potion_value": 2.15
+    }
+  ],
+  "vehicles": [
+    {
+      "name": "Adopt Me Boy Scooter",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.01,
+      "id": "68d1b8255ddab6f21778bb65",
+      "ride_potion_value": 1.45
+    }
+  ],
+  "toys": [
+    {
+      "name": "Aestus Kite",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0005,
+      "id": "6aca19bd27f127cc0e891770",
+      "ride_potion_value": 0.05
+    }
+  ],
+  "stickers": [
+    {
+      "name": "African Painted Dog Sticker",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0015,
+      "id": "693ee6c70e2d3da220d656ed",
+      "ride_potion_value": 0.2
+    }
+  ],
+  "houses": [
+    {
+      "name": "Beehive House",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0008,
+      "id": "6a63dbda41eb96d506309b84",
+      "ride_potion_value": 0.1
+    }
+  ]
 }
