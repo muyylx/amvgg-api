@@ -17,12 +17,22 @@ const modules = {};
 const context = vm.createContext({self: {webpackChunk_N_E: {
   push(chunk) { Object.assign(modules, chunk[1]); },
 }}});
-const sharedAssets = {
-  '7919-b73c5343db844c93.js': '19d1546d5761c7d5c79117755f3e8ef4d8604b577b7436a476c94b3bff92d609',
-  '6291-a44a59398c3a7eb8.js': 'db4feea13889c06a3bb14902a9647d8e28d5d2923b0a334e99e7ed187df784a6',
-};
-for (const [name, hash] of Object.entries(sharedAssets)) {
-  vm.runInContext(readAsset(name, hash), context, {timeout: 1000});
+const decimal = readAsset(
+  '7919-b73c5343db844c93.js', '19d1546d5761c7d5c79117755f3e8ef4d8604b577b7436a476c94b3bff92d609'
+);
+const rules = execFileSync('python3', ['-B', '-c', `
+import sys
+from pathlib import Path
+from amvgg_rules import read_currency
+from scraper import currency_asset
+directory = Path(sys.argv[1])
+asset = currency_asset((directory / "calculator.rsc").read_bytes())
+bundle = (directory / Path(asset).name).read_bytes()
+read_currency(bundle, asset)
+sys.stdout.buffer.write(bundle)
+`, reference], {cwd: join(__dirname, '..')});
+for (const asset of [decimal, rules.toString('utf8')]) {
+  vm.runInContext(asset, context, {timeout: 1000});
 }
 const cache = {};
 function load(id) {
@@ -55,17 +65,44 @@ from scraper import walk
 catalog = next(row for row in walk(Path(sys.argv[1]).read_bytes()) if "pets" in row and "foods" in row)
 print(json.dumps({key: catalog[key] for key in ("pets", "foods", "petWear", "gifts")}))
 `, join(reference, 'calculator.rsc')], {cwd: join(__dirname, '..')}));
-const forms = Object.keys(snapshot.pets[0].forms);
+const forms = ['Normal', 'R', 'F', 'FR', 'N', 'NR', 'NF', 'NFR', 'M', 'MR', 'MF', 'MFR'];
+assert.equal(snapshot.counts.total, snapshot.pets.length + snapshot.food.length
+  + snapshot.accessories.length + snapshot.gifts.length);
 const Big = load(1017).A;
 const units = load(5558);
+const formulaCases = [
+  ...Object.keys(load(134)).map(category => ({category: Number(category), regularValue: '0.0153',
+    neonValue: '0.0917', megaValue: '0.2031'})),
+  ...[-1, 0, 1].map(delta => ({
+    category: 11, regularValue: String((80000 + delta) / 1000000),
+    neonValue: String((200000 + delta) / 1000000), megaValue: String((900000 + delta) / 1000000),
+  })),
+  ...['0.01749', '0.0175', '0.01751', '0.0001', '0', '1.997'].map(regularValue => ({
+    category: 1, regularValue, neonValue: regularValue, megaValue: regularValue,
+  })),
+];
+const [actualFormulaCases, table] = JSON.parse(execFileSync('python3', ['-B', '-c', `
+import json
+import sys
+from amvgg_rules import FORM_FIELDS, MULTIPLIERS, calculator_value
+prices = [[float(calculator_value(row, code)[0]) for code in FORM_FIELDS] for row in json.load(sys.stdin)]
+print(json.dumps([prices, MULTIPLIERS]))
+`], {cwd: join(__dirname, '..'), input: JSON.stringify(formulaCases)}));
+assert.deepEqual(Object.fromEntries(Object.entries(table).map(([key, values]) => [key, values.map(Number)])),
+  Object.fromEntries(Object.entries(load(134)).map(([key, values]) => [key, Object.values(values)])));
+assert.deepEqual(actualFormulaCases, formulaCases.map(row => forms.map(code => Number(evaluate(
+  {...row, type: code === 'Normal' ? '' : code.toLowerCase()}, 'remove', {}
+)))));
 const raw = catalog.pets;
 const trades = [];
 assert.equal(pets.size, raw.length);
+assert.equal(snapshot.counts.pets, pets.size);
 let count = 0;
 for (let offset = 0; offset < raw.length; offset += 18) {
   const exchange = [];
   for (const [index, row] of raw.slice(offset, offset + 18).entries()) {
     const pet = pets.get(row.id);
+    assert.deepEqual(Object.keys(pet.forms), forms);
     assert.deepEqual(Object.keys(pet.ride_potion_forms), forms);
     for (const code of forms) {
       const expected = evaluate({...row, type: code === 'Normal' ? '' : code.toLowerCase()}, 'remove', {});
@@ -88,6 +125,7 @@ const otherItems = [];
 for (const [category, key] of Object.entries({food: 'foods', accessories: 'petWear', gifts: 'gifts'})) {
   const items = new Map(snapshot[category].map(item => [item.id, item]));
   assert.equal(items.size, catalog[key].length);
+  assert.equal(snapshot.counts[category], items.size);
   for (const row of catalog[key]) {
     const item = items.get(row.id);
     const expected = evaluate(row, 'remove', {});
@@ -129,4 +167,4 @@ assert.equal(units.G, snapshot.currency.frost_in_baseless);
 for (const [label, key] of Object.entries({Baseless:'baseless', 'Ride Potion':'ridePotion', Frost:'frostDragon'})) {
   assert.equal(snapshot.currency.units_per_baseless[label], units.ji(key));
 }
-console.log(`${raw.length} pets, ${count} forms, ${itemChecks} other items, ${trades.length} trade sums, ${edges.length} rounding cases.`);
+console.log(`${raw.length} pets, ${count} forms, ${itemChecks} other items, ${trades.length} trade sums, ${edges.length} rounding cases, ${formulaCases.length * forms.length} formula cases.`);

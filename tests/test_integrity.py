@@ -1,0 +1,91 @@
+import json
+import sys
+import tempfile
+import unittest
+from copy import deepcopy
+from pathlib import Path
+from unittest.mock import patch
+
+from amvgg_rules import FORM_FIELDS, ride_potion_value
+from scraper import check_coverage, cross_check, main, normalize, publication_data, write_snapshot
+
+
+class IntegrityTests(unittest.TestCase):
+    def test_catalog_agrees_on_ids_and_prices(self):
+        item = {"id": "food-1", "name": "Apple", "value": "0.002"}
+        cross_check("food", [item], {item["id"]: item})
+        for catalog in ({}, {"food-1": {**item, "value": "0.003"}}):
+            with self.subTest(catalog=catalog), self.assertRaises(ValueError):
+                cross_check("food", [item], catalog)
+
+    def test_check_coverage_rejects_lost_id_or_price(self):
+        pet = {
+            "id": "pet-1", "name": "Cat", "forms": {"Normal": 1},
+            "form_sources": {"Normal": {"status": "source"}},
+        }
+        with self.assertRaises(ValueError):
+            check_coverage({"pets": [pet]}, {"pets": [{**pet, "id": "pet-2"}]})
+        with self.assertRaises(ValueError):
+            check_coverage({"pets": [pet]}, {"pets": [{**pet, "forms": {"Normal": None}}]})
+
+    def test_invalid_price_and_unknown_pet_group(self):
+        for value in ("-0.1", "NaN", True):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                normalize({"id": "food-1", "name": "Apple", "value": value}, "food", {}, 143)
+        with self.assertRaises(ValueError):
+            normalize({"id": "pet-1", "name": "Cat", "category": 999}, "pets", {}, 143)
+
+    def test_preserve_unknown_forms(self):
+        pet = normalize({
+            "id": "pet-1", "name": "Cat", "category": 13,
+            "regularValue": "1", "neonValue": None, "megaValue": None,
+        }, "pets", {}, 143)
+        self.assertEqual(pet["forms"].keys(), FORM_FIELDS.keys())
+        self.assertEqual(pet["ride_potion_forms"].keys(), FORM_FIELDS.keys())
+        self.assertIsNone(pet["forms"]["Normal"])
+        self.assertIsNone(pet["ride_potion_forms"]["Normal"])
+        self.assertEqual(pet["ride_potion_forms"]["FR"], 143)
+
+    def test_timestamp_and_reference_changes_are_a_noop(self):
+        snapshot = {
+            "updated_at": "old", "source": {"rules": "old"},
+            "currency": {"source": "old", "units_per_baseless": {"Ride Potion": 143}},
+            "pets": [{"forms": {"Normal": 1}, "form_sources": {"Normal": {"updated_at": "old"}}}],
+        }
+        refreshed = deepcopy(snapshot)
+        refreshed["updated_at"] = "new"
+        refreshed["source"]["rules"] = "new"
+        refreshed["currency"]["source"] = "new"
+        refreshed["pets"][0]["form_sources"]["Normal"]["updated_at"] = "new"
+        self.assertEqual(publication_data(snapshot), publication_data(refreshed))
+        refreshed["currency"]["units_per_baseless"]["Ride Potion"] = 150
+        self.assertNotEqual(publication_data(snapshot), publication_data(refreshed))
+        refreshed["currency"]["units_per_baseless"]["Ride Potion"] = 143
+        refreshed["pets"][0]["forms"]["Normal"] = 2
+        self.assertNotEqual(publication_data(snapshot), publication_data(refreshed))
+
+    def test_trade_uses_baseless_total_before_rounding(self):
+        individual = ride_potion_value(0.001, 143)
+        self.assertEqual(individual, 0.15)
+        self.assertEqual(ride_potion_value(0.002, 143), 0.3)
+        self.assertEqual(ride_potion_value(0.004, 143), 0.55)
+
+    def test_failed_save_preserves_file_and_cleans_partial_output(self):
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "values.json"
+            original = b'{"healthy": true}\n'
+            output.write_bytes(original)
+            with self.assertRaises(ValueError):
+                write_snapshot(output, {"price": float("nan")})
+            self.assertEqual(list(Path(directory).iterdir()), [output])
+            self.assertEqual(output.read_bytes(), original)
+
+    def test_failed_scan_preserves_file(self):
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "values.json"
+            original = json.dumps({"updated_at": "old"}).encode()
+            output.write_bytes(original)
+            with patch.object(sys, "argv", ["scraper.py", "--output", str(output)]):
+                with patch("scraper.fetch", return_value=b"changed calculator"):
+                    self.assertEqual(main(), 1)
+            self.assertEqual(output.read_bytes(), original)

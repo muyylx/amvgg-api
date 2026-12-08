@@ -16,7 +16,9 @@ from tempfile import NamedTemporaryFile
 
 from amvgg_rules import (
     CALCULATOR_ASSET,
+    DECIMAL_ASSET,
     FORM_FIELDS,
+    MULTIPLIERS,
     RULES_ASSET,
     calculator_value,
     read_currency,
@@ -26,6 +28,7 @@ from amvgg_rules import (
 BASE_URL = "https://amvgg.com"
 CALCULATOR_PATH = "/calculator"
 CATEGORIES = {"pets": "pets", "food": "foods", "accessories": "petWear", "gifts": "gifts"}
+CATALOG_PATHS = {"pets": "pets", "food": "food", "accessories": "petwear", "gifts": "gifts"}
 DECODER = json.JSONDecoder()
 PUSH = re.compile(r"self\s*\.\s*__next_f\s*\.\s*push\s*\(\s*(?=\[)")
 ROW_ID = re.compile(rb"[0-9a-f]+:")
@@ -151,12 +154,31 @@ def source_time(row: dict) -> str | None:
     return None
 
 
-def pet_dates() -> dict:
+def catalog_rows(category: str) -> dict:
     rows = {}
-    for row in walk(fetch("/values/pets")):
-        if isinstance(row.get("id"), str) and "regularValue" in row:
-            rows[row["id"]] = row
+    price_field = "regularValue" if category == "pets" else "value"
+    for row in walk(fetch("/values/" + CATALOG_PATHS[category])):
+        if not isinstance(row.get("id"), str) or not isinstance(row.get("name"), str) or price_field not in row:
+            continue
+        item_id = row["id"]
+        if item_id in rows and row != rows[item_id]:
+            raise ValueError(f"{category} — противоречивые записи {item_id} в разделе цен")
+        rows[item_id] = row
     return rows
+
+
+def cross_check(category: str, rows: list, listed: dict) -> None:
+    ids = {row["id"] for row in rows}
+    if ids != listed.keys():
+        raise ValueError(f"{category} — состав калькулятора и раздела цен расходится")
+    for row in rows:
+        field_names = ("value",)
+        if category == "pets":
+            field_names = ("category", "regularValue", "neonValue", "megaValue")
+            if row["category"] == 13:
+                field_names = ("category", *FORM_FIELDS.values())
+        if any(row.get(field) != listed[row["id"]].get(field) for field in field_names):
+            raise ValueError(f"{category} — цена или категория {row['name']} расходится между страницами")
 
 
 def normalize(row: dict, category: str, dates: dict, ride_rate: float) -> dict:
@@ -173,12 +195,14 @@ def normalize(row: dict, category: str, dates: dict, ride_rate: float) -> dict:
         "id": item_id,
     }
     if category != "pets":
-        if item["base_value"] is None:
+        if item["base_value"] is None or item["base_value"] < 0:
             raise ValueError(f"{category} — отсутствует цена у {name}")
         item["ride_potion_value"] = ride_potion_value(item["base_value"], ride_rate)
         return item
 
-    if type(row.get("category")) is not int or not {"regularValue", "neonValue", "megaValue"} <= row.keys():
+    group = row.get("category")
+    if (type(group) is not int or (group != 13 and group not in MULTIPLIERS)
+            or not {"regularValue", "neonValue", "megaValue"} <= row.keys()):
         raise ValueError(f"Изменилась схема цен калькулятора для {name}")
     history = dates.get(item_id, {})
     forms, sources = {}, {}
@@ -186,7 +210,10 @@ def normalize(row: dict, category: str, dates: dict, ride_rate: float) -> dict:
         value, status, field = calculator_value(row, form)
         if value is not None and (not value.is_finite() or value < 0):
             raise ValueError(f"Недопустимая цена для {name}, {form}")
-        forms[form] = float(value) if value is not None else None
+        number = float(value) if value is not None else None
+        if number is not None and (not math.isfinite(number) or (number == 0 and value != 0)):
+            raise ValueError(f"Цена {name}, {form} выходит за допустимый диапазон")
+        forms[form] = number
         timestamp = None
         if value is not None and row.get(field) is not None and history.get(field) == row[field]:
             timestamp = source_time(history)
@@ -206,12 +233,12 @@ def normalize(row: dict, category: str, dates: dict, ride_rate: float) -> dict:
 
 def currency_asset(payload: bytes) -> str:
     assets = set(RULES_ASSET.findall(payload))
-    if CALCULATOR_ASSET.encode() not in payload or len(assets) != 1:
+    if len(assets) != 1 or any(asset.encode() not in payload for asset in (CALCULATOR_ASSET, DECIMAL_ASSET)):
         raise ValueError("Изменились файлы калькулятора AMVGG. Нужна повторная сверка формул.")
     return assets.pop().decode()
 
 
-def collect(payload: bytes, dates: dict, ride_rate: float) -> dict:
+def collect(payload: bytes, ride_rate: float) -> dict:
     catalogs = [
         row for row in walk(payload)
         if all(isinstance(row.get(key), list) for key in CATEGORIES.values())
@@ -220,7 +247,16 @@ def collect(payload: bytes, dates: dict, ride_rate: float) -> dict:
         raise ValueError("Изменилась структура каталогов калькулятора AMVGG")
     categories = {}
     for category, key in CATEGORIES.items():
-        items = [normalize(row, category, dates, ride_rate) for row in catalogs[0][key]]
+        source_rows = catalogs[0][key]
+        listed = catalog_rows(category)
+        items = [
+            normalize(row, category, listed, ride_rate)
+            for row in source_rows
+            if isinstance(row, dict)
+        ]
+        if len(items) != len(source_rows):
+            raise ValueError(f"{category} — повреждённая запись каталога")
+        cross_check(category, source_rows, listed)
         if not items or len({item["id"] for item in items}) != len(items):
             raise ValueError(f"{category} — пустой каталог или повторяются идентификаторы")
         categories[category] = sorted(items, key=lambda item: (item["name"].casefold(), item["id"]))
@@ -244,6 +280,23 @@ def check_coverage(previous: dict, categories: dict) -> None:
             for form, value in pet["forms"].items()
         ):
             raise ValueError(f"Пропала подтверждённая цена для {pet['name']}")
+
+
+def publication_data(snapshot: dict) -> dict:
+    """Исключает изменения времени и ссылок, не влияющие на данные API."""
+    data = {key: value for key, value in snapshot.items() if key not in ("updated_at", "source", "currency", "pets")}
+    data["currency"] = {key: value for key, value in snapshot.get("currency", {}).items() if key != "source"}
+    data["pets"] = [
+        {
+            **pet,
+            "form_sources": {
+                code: {key: value for key, value in fields.items() if key != "updated_at"}
+                for code, fields in pet.get("form_sources", {}).items()
+            },
+        }
+        for pet in snapshot.get("pets", [])
+    ]
+    return data
 
 
 def write_snapshot(output: Path, snapshot: dict) -> None:
@@ -294,14 +347,17 @@ def main() -> int:
             raw_files = {
                 args.raw_dir / "calculator.rsc": payload,
                 args.raw_dir / Path(rules_path).name: bundle,
+                **{
+                    args.raw_dir / Path(asset).name: fetch("/_next/" + asset, javascript=True)
+                    for asset in (CALCULATOR_ASSET, DECIMAL_ASSET)
+                },
             }
             if any(file.resolve() == args.output.resolve() for file in raw_files):
                 raise ValueError("--output совпадает с файлом из --raw-dir")
             args.raw_dir.mkdir(parents=True, exist_ok=True)
             for file, content in raw_files.items():
                 file.write_bytes(content)
-        dates = pet_dates()
-        categories = collect(payload, dates, currency["units_per_baseless"]["Ride Potion"])
+        categories = collect(payload, currency["units_per_baseless"]["Ride Potion"])
         check_coverage(previous, categories)
         counts = {category: len(items) for category, items in categories.items()}
         total = sum(counts.values())
@@ -317,7 +373,7 @@ def main() -> int:
             },
             "currency": currency,
         }
-        if previous and all(previous.get(key) == value for key, value in snapshot.items() if key != "updated_at"):
+        if previous and publication_data(previous) == publication_data(snapshot):
             print(f"[INFO] Данные не изменились — {args.output}")
         else:
             write_snapshot(args.output, snapshot)

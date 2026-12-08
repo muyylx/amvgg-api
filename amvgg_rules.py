@@ -6,6 +6,7 @@ from decimal import Decimal, ROUND_HALF_UP
 from hashlib import sha256
 
 CALCULATOR_ASSET = "static/chunks/app/calculator/page-fa566ca64e80328a.js"
+DECIMAL_ASSET = "static/chunks/7919-b73c5343db844c93.js"
 RULES_ASSET = re.compile(rb"static/chunks/6291-[0-9a-f]+\.js")
 FORM_FIELDS = {
     "Normal": "npRegularValue", "R": "rValue", "F": "fValue", "FR": "regularValue",

@@ -2,7 +2,7 @@ name: Update values
 
 on:
   schedule:
-    - cron: '0 */4 * * *'
+    - cron: '0 */12 * * *'
   workflow_dispatch:
 
 permissions:
@@ -19,14 +19,31 @@ jobs:
     timeout-minutes: 5
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
 
-      - name: Collect values
-        run: python3 scraper.py --output values.json
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+
+      - name: Test safety checks
+        run: python3 -B -m unittest discover -s tests
+
+      - name: Collect and verify values before publication
+        shell: bash
+        run: |
+          set -euo pipefail
+          candidate=$(mktemp -d "$PWD/.values-check.XXXXXX")
+          trap 'rm -r -- "$candidate"' EXIT
+          cp -- values.json "$candidate/values.json"
+          python3 -B scraper.py --raw-dir "$candidate" --output "$candidate/values.json"
+          node tests/verify_calculator.cjs "$candidate" "$candidate/values.json"
+          if ! cmp -s "$candidate/values.json" values.json; then
+            mv -- "$candidate/values.json" values.json
+          fi
 
       - name: Commit and push if changed
         shell: bash
