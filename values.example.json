@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08T20:27:56.347446+00:00",
+  "updated_at": "2026-12-08T20:57:35.257638+00:00",
   "counts": {
     "pets": 2,
     "food": 1,
@@ -14,6 +14,7 @@
       "demand": "High",
       "price_unit": "Value",
       "base_value": 5.64,
+      "id": "64b0ecfb3db9ca8b7596dc20",
       "forms": {
         "Normal": 5.64,
         "R": 5.575,
@@ -28,66 +29,200 @@
         "MF": 36.85,
         "MFR": 36.55
       },
-      "estimated_forms": []
+      "estimated_forms": [],
+      "form_sources": {
+        "Normal": {
+          "status": "source",
+          "field": "npRegularValue",
+          "updated_at": "2026-12-04T14:40:53.045000+00:00"
+        },
+        "R": {
+          "status": "source",
+          "field": "rValue",
+          "updated_at": "2026-12-04T14:40:53.045000+00:00"
+        },
+        "F": {
+          "status": "source",
+          "field": "fValue",
+          "updated_at": "2026-12-04T14:40:53.045000+00:00"
+        },
+        "FR": {
+          "status": "source",
+          "field": "regularValue",
+          "updated_at": "2026-12-04T14:40:53.045000+00:00"
+        },
+        "N": {
+          "status": "source",
+          "field": "npNeonValue",
+          "updated_at": "2026-12-04T14:40:53.045000+00:00"
+        },
+        "NR": {
+          "status": "source",
+          "field": "nrValue",
+          "updated_at": "2026-12-04T14:40:53.045000+00:00"
+        },
+        "NF": {
+          "status": "source",
+          "field": "nfValue",
+          "updated_at": "2026-12-04T14:40:53.045000+00:00"
+        },
+        "NFR": {
+          "status": "source",
+          "field": "neonValue",
+          "updated_at": "2026-12-04T14:40:53.045000+00:00"
+        },
+        "M": {
+          "status": "source",
+          "field": "npMegaValue",
+          "updated_at": "2026-12-04T14:40:53.045000+00:00"
+        },
+        "MR": {
+          "status": "source",
+          "field": "mrValue",
+          "updated_at": "2026-12-04T14:40:53.045000+00:00"
+        },
+        "MF": {
+          "status": "source",
+          "field": "mfValue",
+          "updated_at": "2026-12-04T14:40:53.045000+00:00"
+        },
+        "MFR": {
+          "status": "source",
+          "field": "megaValue",
+          "updated_at": "2026-12-04T14:40:53.045000+00:00"
+        }
+      }
     },
     {
       "name": "Poodle",
       "rarity": null,
       "demand": "Low",
       "price_unit": "Value",
-      "base_value": null,
+      "base_value": 9e-05,
+      "id": "64e6bb3cc83b453f63fbbe84",
       "forms": {
-        "Normal": 0.002484,
-        "R": 0.002609,
-        "F": 0.002857,
+        "Normal": 9e-05,
+        "R": 0.0015,
+        "F": 0.0018,
         "FR": 0.003,
-        "N": 0.004141,
-        "NR": 0.004348,
-        "NF": 0.004762,
+        "N": 0.0005,
+        "NR": 0.0028,
+        "NF": 0.0035,
         "NFR": 0.005,
-        "M": 0.008282,
-        "MR": 0.008696,
-        "MF": 0.009524,
+        "M": 0.003,
+        "MR": 0.006,
+        "MF": 0.007,
         "MFR": 0.01
       },
-      "estimated_forms": [
-        "Normal",
-        "R",
-        "F",
-        "N",
-        "NR",
-        "NF",
-        "M",
-        "MR",
-        "MF"
-      ]
+      "estimated_forms": [],
+      "form_sources": {
+        "Normal": {
+          "status": "calculated",
+          "field": "regularValue",
+          "updated_at": "2026-07-28T14:11:40.779000+00:00"
+        },
+        "R": {
+          "status": "calculated",
+          "field": "regularValue",
+          "updated_at": "2026-07-28T14:11:40.779000+00:00"
+        },
+        "F": {
+          "status": "calculated",
+          "field": "regularValue",
+          "updated_at": "2026-07-28T14:11:40.779000+00:00"
+        },
+        "FR": {
+          "status": "source",
+          "field": "regularValue",
+          "updated_at": "2026-07-28T14:11:40.779000+00:00"
+        },
+        "N": {
+          "status": "calculated",
+          "field": "neonValue",
+          "updated_at": "2026-07-28T14:11:40.779000+00:00"
+        },
+        "NR": {
+          "status": "calculated",
+          "field": "neonValue",
+          "updated_at": "2026-07-28T14:11:40.779000+00:00"
+        },
+        "NF": {
+          "status": "calculated",
+          "field": "neonValue",
+          "updated_at": "2026-07-28T14:11:40.779000+00:00"
+        },
+        "NFR": {
+          "status": "source",
+          "field": "neonValue",
+          "updated_at": "2026-07-28T14:11:40.779000+00:00"
+        },
+        "M": {
+          "status": "calculated",
+          "field": "megaValue",
+          "updated_at": "2026-07-28T14:11:40.779000+00:00"
+        },
+        "MR": {
+          "status": "calculated",
+          "field": "megaValue",
+          "updated_at": "2026-07-28T14:11:40.779000+00:00"
+        },
+        "MF": {
+          "status": "calculated",
+          "field": "megaValue",
+          "updated_at": "2026-07-28T14:11:40.779000+00:00"
+        },
+        "MFR": {
+          "status": "source",
+          "field": "megaValue",
+          "updated_at": "2026-07-28T14:11:40.779000+00:00"
+        }
+      }
     }
   ],
   "food": [
     {
-      "name": "Water Walking Potion",
+      "name": "2x Bucks Potion",
       "rarity": null,
       "demand": "Medium",
       "price_unit": "Value",
-      "base_value": 0.24
+      "base_value": 0.0015,
+      "id": "6b01704027f127cc0e89213a"
     }
   ],
   "accessories": [
     {
-      "name": "Panda Cap",
+      "name": "2022 Birthday 5 Badge",
       "rarity": null,
-      "demand": "Medium",
+      "demand": "Low",
       "price_unit": "Value",
-      "base_value": 8.5
+      "base_value": 0.006,
+      "id": "68d035335ddab6f21778bb49"
     }
   ],
   "gifts": [
     {
-      "name": "Premium Monkey Box",
+      "name": "1000 Bucks Silk Bag",
       "rarity": null,
       "demand": "Medium",
       "price_unit": "Value",
-      "base_value": 0.175
+      "base_value": 0.007,
+      "id": "65d0bd124d0a14b1f9e0587a"
     }
-  ]
+  ],
+  "source": {
+    "catalog": "https://amvgg.com/calculator",
+    "calculator": "https://amvgg.com/_next/static/chunks/app/calculator/page-fa566ca64e80328a.js",
+    "rules": "https://amvgg.com/_next/static/chunks/6291-a44a59398c3a7eb8.js",
+    "item_timestamps": "https://amvgg.com/values/pets"
+  },
+  "currency": {
+    "base": "Baseless",
+    "units_per_baseless": {
+      "Baseless": 1,
+      "Ride Potion": 143,
+      "Frost": 0.5555555555555556
+    },
+    "frost_in_baseless": 1.8,
+    "source": "https://amvgg.com/_next/static/chunks/6291-a44a59398c3a7eb8.js"
+  }
 }

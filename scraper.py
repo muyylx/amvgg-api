@@ -10,21 +10,15 @@ import subprocess
 import sys
 import time
 from datetime import datetime, timezone
+from decimal import InvalidOperation
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
+from amvgg_rules import CALCULATOR_ASSET, CURRENCIES, FORM_FIELDS, RULES_ASSET, calculator_value
+
 BASE_URL = "https://amvgg.com"
-CATEGORIES = {
-    "pets": "/values/pets",
-    "food": "/values/food",
-    "accessories": "/values/petwear",
-    "gifts": "/values/gifts",
-}
-TIERS = (("", "", 1), ("N", "neon", 3), ("M", "mega", 9))
-PERKS = (("", "", 1), ("R", "ride", 1.05), ("F", "fly", 1.15), ("FR", "flyride", 1.15 * 1.05))
-PERK_FACTORS = {code: factor for code, _, factor in PERKS}
-PERK_MASKS = {"": 0, "R": 1, "F": 2, "FR": 3}
-FORM_CODES = {tier + perk or "Normal" for tier, _, _ in TIERS for perk, _, _ in PERKS}
+CALCULATOR_PATH = "/calculator"
+CATEGORIES = {"pets": "pets", "food": "foods", "accessories": "petWear", "gifts": "gifts"}
 DECODER = json.JSONDecoder()
 PUSH = re.compile(r"self\s*\.\s*__next_f\s*\.\s*push\s*\(\s*(?=\[)")
 ROW_ID = re.compile(rb"[0-9a-f]+:")
@@ -124,123 +118,109 @@ def first_number(*candidates: object) -> float | None:
     return None
 
 
-def field_key(name: str) -> str:
-    return re.sub(r"[^a-z0-9]", "", name.lower())
-
-
-def aliases(long_name: str, short_name: str) -> tuple[str, ...]:
-    return (
-        long_name + "value", "value" + long_name,
-        short_name + "value", "value" + short_name,
-    )
-
-
-def form_value(fields: dict, nested: dict, code: str, candidates: tuple[str, ...]):
-    return first_number(nested.get(code), *(fields.get(name) for name in candidates))
-
-
-def pet_forms(fields: dict, nested: dict, base: float | None, amvgg_schema: bool):
-    forms = {}
-    estimates = []
-    for tier, tier_name, tier_factor in TIERS:
-        known = {}
-        for perk, perk_name, _ in PERKS:
-            code = tier + perk or "Normal"
-            short = (tier + perk).lower()
-            candidates = aliases(tier_name + perk_name, short)
-            if perk == "FR":
-                candidates += aliases(tier_name + "ridefly", short)
-                if amvgg_schema:
-                    candidates += (f"{tier_name or 'regular'}value",)
-            if amvgg_schema and tier and not perk:
-                candidates = (f"np{tier_name}value",)
-            known[perk] = base if code == "Normal" else form_value(fields, nested, code, candidates)
-
-        anchors = [code for code in ("", "F", "R", "FR") if known[code] is not None]
-        for perk, _, multiplier in PERKS:
-            code = tier + perk or "Normal"
-            value = known[perk]
-            if value is None:
-                if anchors:
-                    nearest = min(
-                        anchors, key=lambda source: (PERK_MASKS[source] ^ PERK_MASKS[perk]).bit_count()
-                    )
-                    estimate = known[nearest] * (multiplier / PERK_FACTORS[nearest])
-                elif tier and forms[perk or "Normal"] is not None:
-                    estimate = forms[perk or "Normal"] * tier_factor
-                else:
-                    estimate = None
-                value = first_number(estimate)
-                if value is not None:
-                    estimates.append(code)
-            forms[code] = value
-    return {code: round(value, 6) if value is not None else None for code, value in forms.items()}, estimates
-
-
-def first_text(*values: object) -> str | None:
-    for value in values:
-        if isinstance(value, str) and value.strip():
-            return value.strip()
-    return None
-
-
-def normalize(row: dict, category: str) -> dict | None:
-    name = first_text(row.get("name"))
-    if name is None:
-        return None
-    fields = {field_key(key): value for key, value in row.items()}
-    nested = row.get("forms")
-    nested = nested if isinstance(nested, dict) else {}
-    # В схеме AMVGG `np` означает No Potion. Без этого префикса
-    # regularValue, neonValue и megaValue обозначают варианты Fly + Ride.
-    amvgg_schema = category == "pets" and any(
-        key in fields for key in ("npregularvalue", "npneonvalue", "npmegavalue")
-    )
-    regular = None if amvgg_schema else first_number(fields.get("regularvalue"), fields.get("valueregular"))
-    base = first_number(
-        nested.get("Normal"), fields.get("npregularvalue"), fields.get("value"),
-        fields.get("basevalue"), fields.get("normalvalue"), fields.get("valuenormal"), regular,
-    )
-    item = {
-        "name": name,
-        "rarity": first_text(fields.get("rarity")),
-        "demand": first_text(fields.get("demand"), fields.get("npregulardemand"), fields.get("regulardemand")),
-        "price_unit": first_text(fields.get("priceunit"), fields.get("unit")) or "Value",
-        "base_value": base,
-    }
-    if category == "pets":
-        forms, estimates = pet_forms(fields, nested, base, amvgg_schema)
-        if not any(value is not None for value in forms.values()):
-            return None
-        item["forms"] = forms
-        item["estimated_forms"] = estimates
-    elif base is None:
-        return None
-    return item
-
-
-def collect(payload: bytes, category: str) -> list[dict]:
-    items = {}
+def walk(payload: bytes):
     pending = list(reversed(list(models(payload))))
     while pending:
         node = pending.pop()
-        if isinstance(node, list):
-            for row in node:
-                if not isinstance(row, dict) or "name" not in row:
-                    continue
-                item = normalize(row, category)
-                if item is None:
-                    continue
-                name = item["name"]
-                if name in items and items[name] != item:
-                    raise ValueError(f"{category} — противоречивые данные для {name!r}")
-                items[name] = item
-            pending.extend(reversed(node))
-        elif isinstance(node, dict):
+        if isinstance(node, dict):
+            yield node
             pending.extend(reversed(list(node.values())))
-    if not items:
-        raise ValueError(f"{category} — не найдено предметов с числовыми значениями")
-    return list(items.values())
+        elif isinstance(node, list):
+            pending.extend(reversed(node))
+
+
+def source_time(row: dict) -> str | None:
+    value = row.get("lastUpdatedAt")
+    if isinstance(value, str) and value.startswith("$D"):
+        return datetime.fromisoformat(value[2:]).isoformat()
+    return None
+
+
+def pet_dates() -> dict:
+    rows = {}
+    for row in walk(fetch("/values/pets")):
+        if isinstance(row.get("id"), str) and "regularValue" in row:
+            rows[row["id"]] = row
+    return rows
+
+
+def normalize(row: dict, category: str, dates: dict) -> dict:
+    item_id, name = row.get("id"), row.get("name")
+    if not isinstance(item_id, str) or not item_id or not isinstance(name, str) or not name.strip():
+        raise ValueError(f"{category} — запись без идентификатора или названия")
+
+    item = {
+        "name": name,
+        "rarity": row.get("rarity"),
+        "demand": row.get("demand") or row.get("npRegularDemand") or row.get("regularDemand"),
+        "price_unit": row.get("price_unit") or row.get("unit") or "Value",
+        "base_value": first_number(row.get("value")),
+        "id": item_id,
+    }
+    if category != "pets":
+        if item["base_value"] is None:
+            raise ValueError(f"{category} — отсутствует цена у {name}")
+        return item
+
+    if type(row.get("category")) is not int or not {"regularValue", "neonValue", "megaValue"} <= row.keys():
+        raise ValueError(f"Изменилась схема цен калькулятора для {name}")
+    history = dates.get(item_id, {})
+    forms, sources = {}, {}
+    for form in FORM_FIELDS:
+        value, status, field = calculator_value(row, form)
+        if value is not None and (not value.is_finite() or value < 0):
+            raise ValueError(f"Недопустимая цена для {name}, {form}")
+        forms[form] = float(value) if value is not None else None
+        timestamp = None
+        if value is not None and row.get(field) is not None and history.get(field) == row[field]:
+            timestamp = source_time(history)
+        sources[form] = {
+            "status": status,
+            "field": field,
+            "updated_at": timestamp,
+        }
+    item["base_value"] = forms["Normal"]
+    item["forms"] = forms
+    item["estimated_forms"] = []
+    item["form_sources"] = sources
+    return item
+
+
+def collect(payload: bytes, dates: dict) -> dict:
+    if any(asset.encode() not in payload for asset in (CALCULATOR_ASSET, RULES_ASSET)):
+        raise ValueError("Изменились файлы калькулятора AMVGG. Нужна повторная сверка формул.")
+    catalogs = [
+        row for row in walk(payload)
+        if all(isinstance(row.get(key), list) for key in CATEGORIES.values())
+    ]
+    if len(catalogs) != 1:
+        raise ValueError("Изменилась структура каталогов калькулятора AMVGG")
+    categories = {}
+    for category, key in CATEGORIES.items():
+        items = [normalize(row, category, dates) for row in catalogs[0][key]]
+        if not items or len({item["id"] for item in items}) != len(items):
+            raise ValueError(f"{category} — пустой каталог или повторяются идентификаторы")
+        categories[category] = sorted(items, key=lambda item: (item["name"].casefold(), item["id"]))
+    return categories
+
+
+def check_coverage(previous: dict, categories: dict) -> None:
+    for key, items in categories.items():
+        old = previous.get(key, [])
+        new_ids = {item["id"] for item in items}
+        new_names = {item["name"] for item in items}
+        if len(items) < len(old) or any(
+            (item["id"] not in new_ids if "id" in item else item["name"] not in new_names) for item in old
+        ):
+            raise ValueError(f"{key} — источник вернул неполный каталог")
+    previous_pets = {pet.get("id"): pet for pet in previous.get("pets", []) if pet.get("id")}
+    for pet in categories["pets"]:
+        old_sources = previous_pets.get(pet["id"], {}).get("form_sources", {})
+        if any(
+            old_sources.get(form, {}).get("status") in ("source", "calculated") and value is None
+            for form, value in pet["forms"].items()
+        ):
+            raise ValueError(f"Пропала подтверждённая цена для {pet['name']}")
 
 
 def write_snapshot(output: Path, snapshot: dict) -> None:
@@ -260,16 +240,6 @@ def write_snapshot(output: Path, snapshot: dict) -> None:
             temporary.unlink(missing_ok=True)
 
 
-def unchanged(output: Path, snapshot: dict) -> bool:
-    try:
-        previous = json.loads(output.read_bytes())
-    except (FileNotFoundError, ValueError):
-        return False
-    if not isinstance(previous, dict) or not isinstance(previous.get("updated_at"), str):
-        return False
-    return all(previous.get(key) == value for key, value in snapshot.items() if key != "updated_at")
-
-
 class ArgumentParser(argparse.ArgumentParser):
     def error(self, message: str) -> None:
         self.print_usage(sys.stdout)
@@ -283,42 +253,46 @@ def main() -> int:
     parser.add_argument("--debug", action="store_true")
     args = parser.parse_args()
     try:
-        raw_paths = {}
+        try:
+            previous = json.loads(args.output.read_bytes())
+        except FileNotFoundError:
+            previous = {}
+        if not isinstance(previous, dict):
+            raise ValueError("Прежний файл должен содержать объект JSON")
+
+        print("[INFO] Загрузка публичного калькулятора AMVGG", flush=True)
+        payload = fetch(CALCULATOR_PATH)
+        if args.debug:
+            print(payload.decode(errors="replace")[:2000], file=sys.stderr)
         if args.raw_dir is not None:
-            raw_paths = {category: args.raw_dir / f"{category}.rsc" for category in CATEGORIES}
-            if any(path.resolve() == args.output.resolve() for path in raw_paths.values()):
+            raw_file = args.raw_dir / "calculator.rsc"
+            if raw_file.resolve() == args.output.resolve():
                 raise ValueError("--output совпадает с файлом из --raw-dir")
             args.raw_dir.mkdir(parents=True, exist_ok=True)
-
-        categories = {}
-        for category, path in CATEGORIES.items():
-            print(f"[INFO] Загрузка {category}", flush=True)
-            payload = fetch(path)
-            if args.debug:
-                print(f"[INFO] {category} — первые 2000 символов:\n{payload.decode(errors='replace')[:2000]}",
-                      file=sys.stderr)
-            if category in raw_paths:
-                raw_paths[category].write_bytes(payload)
-            categories[category] = collect(payload, category)
-            print(f"[INFO] {category} — {len(categories[category])} предметов", flush=True)
-
+            raw_file.write_bytes(payload)
+        dates = pet_dates()
+        categories = collect(payload, dates)
+        check_coverage(previous, categories)
         counts = {category: len(items) for category, items in categories.items()}
         total = sum(counts.values())
-        if not total or any(not count for count in counts.values()):
-            raise ValueError("как минимум одна категория пуста")
-        if any(pet["forms"].keys() != FORM_CODES for pet in categories["pets"]):
-            raise ValueError("у питомца отсутствуют ключи форм")
         snapshot = {
             "updated_at": datetime.now(timezone.utc).isoformat(),
             "counts": {**counts, "total": total},
             **categories,
+            "source": {
+                "catalog": BASE_URL + CALCULATOR_PATH,
+                "calculator": BASE_URL + "/_next/" + CALCULATOR_ASSET,
+                "rules": BASE_URL + "/_next/" + RULES_ASSET,
+                "item_timestamps": BASE_URL + "/values/pets",
+            },
+            "currency": CURRENCIES,
         }
-        if unchanged(args.output, snapshot):
+        if previous and all(previous.get(key) == value for key, value in snapshot.items() if key != "updated_at"):
             print(f"[INFO] Данные не изменились — {args.output}")
         else:
             write_snapshot(args.output, snapshot)
             print(f"[INFO] Сохранён {args.output} — {total} предметов")
-    except (OSError, ValueError, RuntimeError) as exc:
+    except (OSError, ValueError, RuntimeError, InvalidOperation) as exc:
         print(f"[ERROR] {exc}")
         return 1
     return 0
