@@ -1,11 +1,17 @@
 {
-  "updated_at": "2026-12-08T21:10:40.483420+00:00",
+  "updated_at": "2026-12-08T22:27:06.685437+00:00",
   "counts": {
     "pets": 809,
     "food": 53,
     "accessories": 251,
     "gifts": 43,
-    "total": 1156
+    "eggs": 44,
+    "strollers": 76,
+    "vehicles": 199,
+    "toys": 150,
+    "stickers": 110,
+    "houses": 38,
+    "total": 1773
   },
   "pets": [
     {
@@ -84036,6 +84042,5571 @@
       "base_value": 0.0065,
       "id": "689e5a376c38d5e9f6f1370a",
       "ride_potion_value": 0.95
+    }
+  ],
+  "eggs": [
+    {
+      "name": "Admin Abuse Egg",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.0004,
+      "id": "69ac64d3fc680d64e0e86a8c",
+      "ride_potion_value": 0.05
+    },
+    {
+      "name": "Aussie Egg",
+      "rarity": null,
+      "demand": "High",
+      "price_unit": "Value",
+      "base_value": 0.0325,
+      "id": "64cbb91b3f8c3a7a78eede48",
+      "ride_potion_value": 4.65
+    },
+    {
+      "name": "Aztec Egg",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.00035,
+      "id": "68a0966771a354b4863276c1",
+      "ride_potion_value": 0.05
+    },
+    {
+      "name": "Basic Egg",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.00012,
+      "id": "68c5793af9a418ea3b4b0199",
+      "ride_potion_value": 0.017
+    },
+    {
+      "name": "Blue Egg",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.24,
+      "id": "64d49358110e894cb96c268f",
+      "ride_potion_value": 34.3
+    },
+    {
+      "name": "Christmas Egg",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.16,
+      "id": "64cbbca52446bd991c4ed3b5",
+      "ride_potion_value": 22.9
+    },
+    {
+      "name": "Christmas Future Egg",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.004,
+      "id": "689b9432011629b7bb7f1aab",
+      "ride_potion_value": 0.55
+    },
+    {
+      "name": "Cracked Egg",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0001,
+      "id": "68c6aed45ddab6f21778bb41",
+      "ride_potion_value": 0.014
+    },
+    {
+      "name": "Crystal Egg",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.0004,
+      "id": "68c578c3f9a418ea3b4b0198",
+      "ride_potion_value": 0.05
+    },
+    {
+      "name": "Danger Egg",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.006,
+      "id": "64cbbcd42446bd991c4ed3b6",
+      "ride_potion_value": 0.85
+    },
+    {
+      "name": "Desert Egg",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.002,
+      "id": "66dda98ae8981c25c181c9c5",
+      "ride_potion_value": 0.3
+    },
+    {
+      "name": "Diamond Egg",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0035,
+      "id": "64cbbcf72446bd991c4ed3b7",
+      "ride_potion_value": 0.5
+    },
+    {
+      "name": "Dylan",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.004,
+      "id": "6a0af3f541eb96d506308fc1",
+      "ride_potion_value": 0.55
+    },
+    {
+      "name": "Easter 2020 Egg",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.009,
+      "id": "64de16d37021949cb9ab9fba",
+      "ride_potion_value": 1.3
+    },
+    {
+      "name": "Endangered Egg",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0002,
+      "id": "69a333cefc680d64e0e8692b",
+      "ride_potion_value": 0.05
+    },
+    {
+      "name": "Fairytale Egg",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0002,
+      "id": "6a930e8027f127cc0e891064",
+      "ride_potion_value": 0.05
+    },
+    {
+      "name": "Farm Egg",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.475,
+      "id": "64cbbd122446bd991c4ed3b8",
+      "ride_potion_value": 67.95
+    },
+    {
+      "name": "Fool Egg",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.007,
+      "id": "64ccea262446bd991c4ed3c3",
+      "ride_potion_value": 1.0
+    },
+    {
+      "name": "Fossil Egg",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.005,
+      "id": "64cbbd472446bd991c4ed3b9",
+      "ride_potion_value": 0.7
+    },
+    {
+      "name": "Garden Egg",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0007,
+      "id": "66dda977e8981c25c181c9c4",
+      "ride_potion_value": 0.1
+    },
+    {
+      "name": "Gemstone Egg",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.0035,
+      "id": "6ab5296627f127cc0e8914de",
+      "ride_potion_value": 0.5
+    },
+    {
+      "name": "Golden Egg",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.002,
+      "id": "64cbbd692446bd991c4ed3ba",
+      "ride_potion_value": 0.3
+    },
+    {
+      "name": "Japan Egg",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.002,
+      "id": "64cce8022446bd991c4ed3c0",
+      "ride_potion_value": 0.3
+    },
+    {
+      "name": "Jungle Egg",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.5,
+      "id": "64cbbdc82446bd991c4ed3bb",
+      "ride_potion_value": 71.5
+    },
+    {
+      "name": "Moon Egg",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.00065,
+      "id": "67f0abb3abae89b678a25c95",
+      "ride_potion_value": 0.1
+    },
+    {
+      "name": "Mythic Egg",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.0035,
+      "id": "64cce77e2446bd991c4ed3bf",
+      "ride_potion_value": 0.5
+    },
+    {
+      "name": "Ocean Egg",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.0035,
+      "id": "64cbbe2e2446bd991c4ed3bc",
+      "ride_potion_value": 0.5
+    },
+    {
+      "name": "Pet Egg",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.00015,
+      "id": "66dda9cee8981c25c181c9c7",
+      "ride_potion_value": 0.021
+    },
+    {
+      "name": "Pink Egg",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.18,
+      "id": "64d4996f110e894cb96c2691",
+      "ride_potion_value": 25.75
+    },
+    {
+      "name": "Pistachio",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.004,
+      "id": "6a0af42d41eb96d506308fc2",
+      "ride_potion_value": 0.55
+    },
+    {
+      "name": "Retired Egg",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0002,
+      "id": "66dda9b8e8981c25c181c9c6",
+      "ride_potion_value": 0.05
+    },
+    {
+      "name": "River",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.004,
+      "id": "6a0af45941eb96d506308fc3",
+      "ride_potion_value": 0.55
+    },
+    {
+      "name": "Royal Aztec Egg",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.0065,
+      "id": "689b9016011629b7bb7f1aaa",
+      "ride_potion_value": 0.95
+    },
+    {
+      "name": "Royal Desert Egg",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.008,
+      "id": "670bd41a0932eb0782f3e0d2",
+      "ride_potion_value": 1.15
+    },
+    {
+      "name": "Royal Egg",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0003,
+      "id": "64cbbe822446bd991c4ed3be",
+      "ride_potion_value": 0.05
+    },
+    {
+      "name": "Royal Fairytale Egg",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0015,
+      "id": "6aa450fe27f127cc0e8912f1",
+      "ride_potion_value": 0.2
+    },
+    {
+      "name": "Royal Moon Egg",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.01,
+      "id": "67f0ab9dabae89b678a25c94",
+      "ride_potion_value": 1.45
+    },
+    {
+      "name": "Safari Egg",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 1.55,
+      "id": "64cbbe5e2446bd991c4ed3bd",
+      "ride_potion_value": 221.65
+    },
+    {
+      "name": "Southeast Asia Egg",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.0035,
+      "id": "64cce84c2446bd991c4ed3c1",
+      "ride_potion_value": 0.5
+    },
+    {
+      "name": "Throwback Egg",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.00013,
+      "id": "6aad165e27f127cc0e8913e4",
+      "ride_potion_value": 0.019
+    },
+    {
+      "name": "Urban Egg",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.0055,
+      "id": "6534e47c94eac817d6b67459",
+      "ride_potion_value": 0.8
+    },
+    {
+      "name": "Woodland Egg",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.0035,
+      "id": "64cce8b52446bd991c4ed3c2",
+      "ride_potion_value": 0.5
+    },
+    {
+      "name": "Wrapped Doll",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.005,
+      "id": "6a0af49c41eb96d506308fc4",
+      "ride_potion_value": 0.7
+    },
+    {
+      "name": "Zodiac Minion Egg",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.00175,
+      "id": "64df8af813794a76fe0bc03b",
+      "ride_potion_value": 0.25
+    }
+  ],
+  "strollers": [
+    {
+      "name": "Airplane Stroller",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.015,
+      "id": "6aca240727f127cc0e89179b",
+      "ride_potion_value": 2.15
+    },
+    {
+      "name": "Apple Barrel Stroller",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0005,
+      "id": "6aca280b27f127cc0e8917af",
+      "ride_potion_value": 0.05
+    },
+    {
+      "name": "Baby Basket Stroller",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.014,
+      "id": "681f01a1e86a204e8bb964ac",
+      "ride_potion_value": 2.0
+    },
+    {
+      "name": "Balloon Stroller",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0035,
+      "id": "68d17a005ddab6f21778bb51",
+      "ride_potion_value": 0.5
+    },
+    {
+      "name": "Banana Stroller",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.002,
+      "id": "689e5e3f6c38d5e9f6f1370e",
+      "ride_potion_value": 0.3
+    },
+    {
+      "name": "Bunny Stroller",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.013,
+      "id": "6822ab67623c4b2f9976d160",
+      "ride_potion_value": 1.85
+    },
+    {
+      "name": "Cannon Stroller",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0045,
+      "id": "68d28ba85ddab6f21778bb85",
+      "ride_potion_value": 0.65
+    },
+    {
+      "name": "Car Stroller",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0008,
+      "id": "6aca275027f127cc0e8917ab",
+      "ride_potion_value": 0.1
+    },
+    {
+      "name": "Catapult Stroller",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.00075,
+      "id": "6aca22df27f127cc0e891795",
+      "ride_potion_value": 0.1
+    },
+    {
+      "name": "Cauldron Stroller",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0065,
+      "id": "68a3a663c7cf3791aa9028e0",
+      "ride_potion_value": 0.95
+    },
+    {
+      "name": "Claw Machine Stroller",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.001,
+      "id": "6aca216b27f127cc0e89178e",
+      "ride_potion_value": 0.15
+    },
+    {
+      "name": "Cradle Stroller",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.015,
+      "id": "65cf991e7ca8946035cc572a",
+      "ride_potion_value": 2.15
+    },
+    {
+      "name": "Crate Stroller",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0004,
+      "id": "6aca282627f127cc0e8917b0",
+      "ride_potion_value": 0.05
+    },
+    {
+      "name": "Crystal Ball Stroller",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0005,
+      "id": "6aca267b27f127cc0e8917a5",
+      "ride_potion_value": 0.05
+    },
+    {
+      "name": "Dog House Stroller",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0015,
+      "id": "6aca24e527f127cc0e89179e",
+      "ride_potion_value": 0.2
+    },
+    {
+      "name": "Donut Stroller",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.001,
+      "id": "6aca207c27f127cc0e89178a",
+      "ride_potion_value": 0.15
+    },
+    {
+      "name": "Double Stroller",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0005,
+      "id": "6aca277927f127cc0e8917ac",
+      "ride_potion_value": 0.05
+    },
+    {
+      "name": "Drone Stroller",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.001,
+      "id": "6aca227f27f127cc0e891793",
+      "ride_potion_value": 0.15
+    },
+    {
+      "name": "Droplet Stroller",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.001,
+      "id": "6aca270227f127cc0e8917a9",
+      "ride_potion_value": 0.15
+    },
+    {
+      "name": "Duck Stroller",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0125,
+      "id": "6822aba7623c4b2f9976d162",
+      "ride_potion_value": 1.8
+    },
+    {
+      "name": "Easter Egg Stroller",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0125,
+      "id": "68281a61623c4b2f9976d163",
+      "ride_potion_value": 1.8
+    },
+    {
+      "name": "Egg Basket Stroller",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0015,
+      "id": "6aca24a627f127cc0e89179c",
+      "ride_potion_value": 0.2
+    },
+    {
+      "name": "Egg Stroller",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.26,
+      "id": "65cf91da7ca8946035cc5727",
+      "ride_potion_value": 37.2
+    },
+    {
+      "name": "Egyptian Chariot Stroller",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0005,
+      "id": "6aca20b427f127cc0e89178b",
+      "ride_potion_value": 0.05
+    },
+    {
+      "name": "Elephant Stroller",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0035,
+      "id": "68d2cbf45ddab6f21778bb88",
+      "ride_potion_value": 0.5
+    },
+    {
+      "name": "Fall Wheelbarrow Stroller",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0005,
+      "id": "6aca211627f127cc0e89178d",
+      "ride_potion_value": 0.05
+    },
+    {
+      "name": "Floating Hand Stroller",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0125,
+      "id": "684d8ba0f8879759774dcc09",
+      "ride_potion_value": 1.8
+    },
+    {
+      "name": "Flower Cart Stroller",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0006,
+      "id": "6aca25d227f127cc0e8917a1",
+      "ride_potion_value": 0.1
+    },
+    {
+      "name": "Flower Stroller",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0045,
+      "id": "688b9e30bb7d23b38231fc0c",
+      "ride_potion_value": 0.65
+    },
+    {
+      "name": "French Fries Stroller",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.006,
+      "id": "6822ab21623c4b2f9976d15d",
+      "ride_potion_value": 0.85
+    },
+    {
+      "name": "Froggy Stroller",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0005,
+      "id": "6aca27c027f127cc0e8917ad",
+      "ride_potion_value": 0.05
+    },
+    {
+      "name": "Half Egg Stroller",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0125,
+      "id": "684d4e5df8879759774dcbf8",
+      "ride_potion_value": 1.8
+    },
+    {
+      "name": "Halloween Black Witch Hat Stroller",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.001,
+      "id": "6aca250c27f127cc0e89179f",
+      "ride_potion_value": 0.15
+    },
+    {
+      "name": "Hatched Egg Stroller",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0015,
+      "id": "6aca24c627f127cc0e89179d",
+      "ride_potion_value": 0.2
+    },
+    {
+      "name": "Heart Stroller",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.045,
+      "id": "65cf930e7ca8946035cc5728",
+      "ride_potion_value": 6.45
+    },
+    {
+      "name": "High Heel Stroller",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.001,
+      "id": "6aca26dd27f127cc0e8917a8",
+      "ride_potion_value": 0.15
+    },
+    {
+      "name": "Hover Stroller",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.00075,
+      "id": "6aca230527f127cc0e891796",
+      "ride_potion_value": 0.1
+    },
+    {
+      "name": "Ice Cream Stroller",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.007,
+      "id": "68bf1638f9a418ea3b4b0191",
+      "ride_potion_value": 1.0
+    },
+    {
+      "name": "Kangaroo Stroller",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.004,
+      "id": "6822a2e7623c4b2f9976d15a",
+      "ride_potion_value": 0.55
+    },
+    {
+      "name": "Lunar New Year Rickshaw Stroller",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.001,
+      "id": "6aa4841627f127cc0e89132c",
+      "ride_potion_value": 0.15
+    },
+    {
+      "name": "Lunar Stroller",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.001,
+      "id": "6aca219227f127cc0e89178f",
+      "ride_potion_value": 0.15
+    },
+    {
+      "name": "Palanquin Stroller",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.002,
+      "id": "6aca205627f127cc0e891789",
+      "ride_potion_value": 0.3
+    },
+    {
+      "name": "Pea Pod Stroller",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.00075,
+      "id": "6aca232d27f127cc0e891797",
+      "ride_potion_value": 0.1
+    },
+    {
+      "name": "Pelican Stroller",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0004,
+      "id": "6aca285027f127cc0e8917b1",
+      "ride_potion_value": 0.05
+    },
+    {
+      "name": "Pirate Captain Stroller",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0005,
+      "id": "6aca269c27f127cc0e8917a6",
+      "ride_potion_value": 0.05
+    },
+    {
+      "name": "Pizza Stroller",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0075,
+      "id": "68d178a65ddab6f21778bb50",
+      "ride_potion_value": 1.05
+    },
+    {
+      "name": "Popsicle Stroller",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0055,
+      "id": "683fb0e108e3d3b12d3803ec",
+      "ride_potion_value": 0.8
+    },
+    {
+      "name": "Pumpkin Stroller",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0035,
+      "id": "68a030636c38d5e9f6f13717",
+      "ride_potion_value": 0.5
+    },
+    {
+      "name": "Quad Stroller",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.045,
+      "id": "65782628d92336c2891b6524",
+      "ride_potion_value": 6.45
+    },
+    {
+      "name": "Race Car Stroller",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0175,
+      "id": "6851b426f8879759774dcc3d",
+      "ride_potion_value": 2.5
+    },
+    {
+      "name": "Rainbow Stroller",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.008,
+      "id": "6822ab76623c4b2f9976d161",
+      "ride_potion_value": 1.15
+    },
+    {
+      "name": "Red Wagon Stroller",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.002,
+      "id": "6858bbadf8879759774dcc46",
+      "ride_potion_value": 0.3
+    },
+    {
+      "name": "Reindeer Stroller",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.003,
+      "id": "6851af94f8879759774dcc38",
+      "ride_potion_value": 0.45
+    },
+    {
+      "name": "Rocket Ship Stroller",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0008,
+      "id": "6aca25f427f127cc0e8917a2",
+      "ride_potion_value": 0.1
+    },
+    {
+      "name": "S'mores Stroller",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.00075,
+      "id": "6aca235627f127cc0e891798",
+      "ride_potion_value": 0.1
+    },
+    {
+      "name": "Santa's Helper Stroller",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0005,
+      "id": "6aca26bf27f127cc0e8917a7",
+      "ride_potion_value": 0.05
+    },
+    {
+      "name": "Scarebear Stroller",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.001,
+      "id": "6aa4845827f127cc0e89132d",
+      "ride_potion_value": 0.15
+    },
+    {
+      "name": "Snow Globe Stroller",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0005,
+      "id": "6aca272e27f127cc0e8917aa",
+      "ride_potion_value": 0.05
+    },
+    {
+      "name": "Snow Mobile Stroller",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0005,
+      "id": "6aca20e427f127cc0e89178c",
+      "ride_potion_value": 0.05
+    },
+    {
+      "name": "Snowman Stroller",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0005,
+      "id": "6aca27e627f127cc0e8917ae",
+      "ride_potion_value": 0.05
+    },
+    {
+      "name": "Stocking Stroller",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0005,
+      "id": "6aca262927f127cc0e8917a3",
+      "ride_potion_value": 0.05
+    },
+    {
+      "name": "Strawberry Stroller",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0035,
+      "id": "68d181085ddab6f21778bb52",
+      "ride_potion_value": 0.5
+    },
+    {
+      "name": "Swan Stroller",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.001,
+      "id": "6aca21b127f127cc0e891790",
+      "ride_potion_value": 0.15
+    },
+    {
+      "name": "Takoyaki Stroller",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0005,
+      "id": "6aca265e27f127cc0e8917a4",
+      "ride_potion_value": 0.05
+    },
+    {
+      "name": "Throne Stroller",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0015,
+      "id": "6aca253727f127cc0e8917a0",
+      "ride_potion_value": 0.2
+    },
+    {
+      "name": "Toilet Stroller",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.00075,
+      "id": "6aca237527f127cc0e891799",
+      "ride_potion_value": 0.1
+    },
+    {
+      "name": "Tractor Stroller",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.001,
+      "id": "6aca21d627f127cc0e891791",
+      "ride_potion_value": 0.15
+    },
+    {
+      "name": "Trike Stroller",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0045,
+      "id": "688b9e3dbb7d23b38231fc0d",
+      "ride_potion_value": 0.65
+    },
+    {
+      "name": "Triple Stroller",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0015,
+      "id": "684d8feef8879759774dcc0e",
+      "ride_potion_value": 0.2
+    },
+    {
+      "name": "Tulip Stroller",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.001,
+      "id": "6aa483ac27f127cc0e89132b",
+      "ride_potion_value": 0.15
+    },
+    {
+      "name": "UFO Stroller",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.00075,
+      "id": "6aca239d27f127cc0e89179a",
+      "ride_potion_value": 0.1
+    },
+    {
+      "name": "Unicorn Stroller",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.015,
+      "id": "6822ab31623c4b2f9976d15e",
+      "ride_potion_value": 2.15
+    },
+    {
+      "name": "Vampire Stroller",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.02,
+      "id": "65cf94587ca8946035cc5729",
+      "ride_potion_value": 2.85
+    },
+    {
+      "name": "Web Stroller",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0065,
+      "id": "6851b355f8879759774dcc3c",
+      "ride_potion_value": 0.95
+    },
+    {
+      "name": "Wheelbarrow Stroller",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0015,
+      "id": "6aca21f627f127cc0e891792",
+      "ride_potion_value": 0.2
+    },
+    {
+      "name": "Woodland Cradle Stroller",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.00075,
+      "id": "6aca22a727f127cc0e891794",
+      "ride_potion_value": 0.1
+    }
+  ],
+  "vehicles": [
+    {
+      "name": "Adopt Me Boy Scooter",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.01,
+      "id": "68d1b8255ddab6f21778bb65",
+      "ride_potion_value": 1.45
+    },
+    {
+      "name": "Adopt Me Girl Scooter",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.01,
+      "id": "68d1b8025ddab6f21778bb64",
+      "ride_potion_value": 1.45
+    },
+    {
+      "name": "Adopt Me Snowboard 1",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.019,
+      "id": "684f5f8bf8879759774dcc29",
+      "ride_potion_value": 2.7
+    },
+    {
+      "name": "Adopt Me Snowboard 2",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.019,
+      "id": "684f5f91f8879759774dcc2a",
+      "ride_potion_value": 2.7
+    },
+    {
+      "name": "Axel",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0025,
+      "id": "6713195b0932eb0782f3e0d4",
+      "ride_potion_value": 0.35
+    },
+    {
+      "name": "Banana Car",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0025,
+      "id": "6874881f482a5d99a3df6aa8",
+      "ride_potion_value": 0.35
+    },
+    {
+      "name": "Bathtub",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.04,
+      "id": "64e5d7e7dba250a806f0e0c9",
+      "ride_potion_value": 5.7
+    },
+    {
+      "name": "Beach Buggy",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.00125,
+      "id": "6aa454c327f127cc0e8912f8",
+      "ride_potion_value": 0.2
+    },
+    {
+      "name": "Beachgoer",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.00125,
+      "id": "6aa45d4e27f127cc0e891313",
+      "ride_potion_value": 0.2
+    },
+    {
+      "name": "Bee Shuttle",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.002,
+      "id": "6aa44f3d27f127cc0e8912ed",
+      "ride_potion_value": 0.3
+    },
+    {
+      "name": "Bethink Skateboard",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.006,
+      "id": "68d420275ddab6f21778bb8f",
+      "ride_potion_value": 0.85
+    },
+    {
+      "name": "Black Cab",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.003,
+      "id": "689ee9286c38d5e9f6f13714",
+      "ride_potion_value": 0.45
+    },
+    {
+      "name": "Black Scooter",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.0125,
+      "id": "68d427eb5ddab6f21778bb9e",
+      "ride_potion_value": 1.8
+    },
+    {
+      "name": "Black Skateboard",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0055,
+      "id": "68d4275d5ddab6f21778bb9d",
+      "ride_potion_value": 0.8
+    },
+    {
+      "name": "Black Snowboard",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0055,
+      "id": "68d4237a5ddab6f21778bb98",
+      "ride_potion_value": 0.8
+    },
+    {
+      "name": "Blue Neon Snowboard",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.045,
+      "id": "68430a7708e3d3b12d3803fc",
+      "ride_potion_value": 6.45
+    },
+    {
+      "name": "Blue Scooter",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0055,
+      "id": "68d4298b5ddab6f21778bba1",
+      "ride_potion_value": 0.8
+    },
+    {
+      "name": "Blue Skateboard",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0055,
+      "id": "68d426d25ddab6f21778bb9b",
+      "ride_potion_value": 0.8
+    },
+    {
+      "name": "Blue Snowboard",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0045,
+      "id": "684f60c6f8879759774dcc2b",
+      "ride_potion_value": 0.65
+    },
+    {
+      "name": "Bubble Car",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0035,
+      "id": "684d9161f8879759774dcc12",
+      "ride_potion_value": 0.5
+    },
+    {
+      "name": "Bumper Car",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.00125,
+      "id": "6aa458bf27f127cc0e891301",
+      "ride_potion_value": 0.2
+    },
+    {
+      "name": "Bunny Carriage",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.055,
+      "id": "67df6729abae89b678a25c8c",
+      "ride_potion_value": 7.85
+    },
+    {
+      "name": "Camper Van",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0015,
+      "id": "6aa45c6727f127cc0e89130e",
+      "ride_potion_value": 0.2
+    },
+    {
+      "name": "Camping Van",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0009,
+      "id": "6aa459d927f127cc0e891305",
+      "ride_potion_value": 0.15
+    },
+    {
+      "name": "Candy Camper",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.001,
+      "id": "6aa453c627f127cc0e8912f4",
+      "ride_potion_value": 0.15
+    },
+    {
+      "name": "Candy Snowmobile",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.002,
+      "id": "68a1191900b7a7359e9342cf",
+      "ride_potion_value": 0.3
+    },
+    {
+      "name": "Canine Cruiser",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0015,
+      "id": "6aa44d3b27f127cc0e8912e8",
+      "ride_potion_value": 0.2
+    },
+    {
+      "name": "Celestial Carrier",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.002,
+      "id": "6aa44efd27f127cc0e8912ec",
+      "ride_potion_value": 0.3
+    },
+    {
+      "name": "Chairlift",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0015,
+      "id": "6aa45cbe27f127cc0e891310",
+      "ride_potion_value": 0.2
+    },
+    {
+      "name": "Charon's Boat",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0015,
+      "id": "6aa4588327f127cc0e891300",
+      "ride_potion_value": 0.2
+    },
+    {
+      "name": "Choo Choo Train",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0025,
+      "id": "68c18921f9a418ea3b4b0193",
+      "ride_potion_value": 0.35
+    },
+    {
+      "name": "Classic American Car",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.00125,
+      "id": "6aa4549027f127cc0e8912f7",
+      "ride_potion_value": 0.2
+    },
+    {
+      "name": "Cloud Car",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.17,
+      "id": "654c6ee55f0e797d68ebba56",
+      "ride_potion_value": 24.3
+    },
+    {
+      "name": "Clown Car",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0015,
+      "id": "6aa45c8c27f127cc0e89130f",
+      "ride_potion_value": 0.2
+    },
+    {
+      "name": "Convertible",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.013,
+      "id": "684d8b1af8879759774dcc08",
+      "ride_potion_value": 1.85
+    },
+    {
+      "name": "Corsair Cruiser",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.001,
+      "id": "6aa45d1627f127cc0e891312",
+      "ride_potion_value": 0.15
+    },
+    {
+      "name": "Crabby Cruiser",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0055,
+      "id": "685f2e27d9913f89a9a6df6f",
+      "ride_potion_value": 0.8
+    },
+    {
+      "name": "Crescent Moon Car",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.025,
+      "id": "681c7311df6b075db726f0c2",
+      "ride_potion_value": 3.6
+    },
+    {
+      "name": "Cupcake Scooter",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.01,
+      "id": "68a0c5e000b7a7359e9342ba",
+      "ride_potion_value": 1.45
+    },
+    {
+      "name": "Cupid's Coupe",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.006,
+      "id": "689e1be36c38d5e9f6f13708",
+      "ride_potion_value": 0.85
+    },
+    {
+      "name": "Daisymobile",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0045,
+      "id": "68a115c800b7a7359e9342c7",
+      "ride_potion_value": 0.65
+    },
+    {
+      "name": "Dapper Friend Carrier",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.002,
+      "id": "6aa44fbb27f127cc0e8912ef",
+      "ride_potion_value": 0.3
+    },
+    {
+      "name": "Dino Truck",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.002,
+      "id": "6aa4502d27f127cc0e8912f0",
+      "ride_potion_value": 0.3
+    },
+    {
+      "name": "Doge Scooter",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.01,
+      "id": "68d1ae8d5ddab6f21778bb59",
+      "ride_potion_value": 1.45
+    },
+    {
+      "name": "Doge Skateboard",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.007,
+      "id": "68a0e36500b7a7359e9342bb",
+      "ride_potion_value": 1.0
+    },
+    {
+      "name": "Dogmobile",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.011,
+      "id": "684d8862f8879759774dcc04",
+      "ride_potion_value": 1.55
+    },
+    {
+      "name": "Dolphin Cruiser",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.00125,
+      "id": "689e5f8d6c38d5e9f6f13711",
+      "ride_potion_value": 0.2
+    },
+    {
+      "name": "Donut Cycle",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.008,
+      "id": "684d8e2df8879759774dcc0b",
+      "ride_potion_value": 1.15
+    },
+    {
+      "name": "Douglas",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0025,
+      "id": "687488cc482a5d99a3df6aa9",
+      "ride_potion_value": 0.35
+    },
+    {
+      "name": "Dragon Train",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.025,
+      "id": "683dddea08e3d3b12d3803e5",
+      "ride_potion_value": 3.6
+    },
+    {
+      "name": "Dragonster",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0025,
+      "id": "68a1169c00b7a7359e9342c9",
+      "ride_potion_value": 0.35
+    },
+    {
+      "name": "Duck Scooter",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0055,
+      "id": "68d164f25ddab6f21778bb4e",
+      "ride_potion_value": 0.8
+    },
+    {
+      "name": "Egg Delivery Machine",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.003,
+      "id": "689e1b516c38d5e9f6f13707",
+      "ride_potion_value": 0.45
+    },
+    {
+      "name": "Emoji Scooter",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.006,
+      "id": "68d1af395ddab6f21778bb5e",
+      "ride_potion_value": 0.85
+    },
+    {
+      "name": "Emperor's Chariot",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.004,
+      "id": "689e1aed6c38d5e9f6f13706",
+      "ride_potion_value": 0.55
+    },
+    {
+      "name": "Enchanted Broomstick",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.013,
+      "id": "683dddb208e3d3b12d3803e4",
+      "ride_potion_value": 1.85
+    },
+    {
+      "name": "Festive Deliveries Present Truck",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.005,
+      "id": "6aa4541527f127cc0e8912f5",
+      "ride_potion_value": 0.7
+    },
+    {
+      "name": "Festive Deliveries Sleigh",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.003,
+      "id": "6874874f482a5d99a3df6aa6",
+      "ride_potion_value": 0.45
+    },
+    {
+      "name": "Festive Wagon",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.002,
+      "id": "6a760ec841eb96d50630a015",
+      "ride_potion_value": 0.3
+    },
+    {
+      "name": "Fidget Skateboard",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.006,
+      "id": "68d421115ddab6f21778bb91",
+      "ride_potion_value": 0.85
+    },
+    {
+      "name": "Firework Cycle",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.004,
+      "id": "6aa44aa727f127cc0e8912e3",
+      "ride_potion_value": 0.55
+    },
+    {
+      "name": "Fissy Skateboard",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.006,
+      "id": "68d4205e5ddab6f21778bb90",
+      "ride_potion_value": 0.85
+    },
+    {
+      "name": "Flower Truck",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.02,
+      "id": "68d183775ddab6f21778bb53",
+      "ride_potion_value": 2.85
+    },
+    {
+      "name": "Flower Wagon",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.004,
+      "id": "689e1e6f6c38d5e9f6f13709",
+      "ride_potion_value": 0.55
+    },
+    {
+      "name": "Flying Cloud",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.011,
+      "id": "683c38ee08e3d3b12d3803d0",
+      "ride_potion_value": 1.55
+    },
+    {
+      "name": "Fossil Paw Helicopter",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0045,
+      "id": "68d85c405ddab6f21778bba9",
+      "ride_potion_value": 0.65
+    },
+    {
+      "name": "Galactic Hoverboard",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.001,
+      "id": "6aa45e6227f127cc0e891318",
+      "ride_potion_value": 0.15
+    },
+    {
+      "name": "Galleon",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.001,
+      "id": "6aa4576127f127cc0e8912fe",
+      "ride_potion_value": 0.15
+    },
+    {
+      "name": "Ghost Vehicle",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.19,
+      "id": "64fb063612a1eca080ae0b7b",
+      "ride_potion_value": 27.15
+    },
+    {
+      "name": "Ghoul Mobile",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.00125,
+      "id": "6ac4fcbf27f127cc0e8916c1",
+      "ride_potion_value": 0.2
+    },
+    {
+      "name": "Giant Cheetah Mount",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.075,
+      "id": "65d368924d0a14b1f9e0587d",
+      "ride_potion_value": 10.75
+    },
+    {
+      "name": "Giant Snowball",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0025,
+      "id": "68a118a500b7a7359e9342ce",
+      "ride_potion_value": 0.35
+    },
+    {
+      "name": "Gingerbread Sleigh",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.006,
+      "id": "689e1a046c38d5e9f6f13705",
+      "ride_potion_value": 0.85
+    },
+    {
+      "name": "Gingerbread Stunt Plane",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0015,
+      "id": "6aa45ba727f127cc0e89130c",
+      "ride_potion_value": 0.2
+    },
+    {
+      "name": "Glass Scooter",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.006,
+      "id": "68d422505ddab6f21778bb95",
+      "ride_potion_value": 0.85
+    },
+    {
+      "name": "Glass Skateboard",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.006,
+      "id": "68d421ab5ddab6f21778bb93",
+      "ride_potion_value": 0.85
+    },
+    {
+      "name": "Glass Snowboard",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.025,
+      "id": "68d422a25ddab6f21778bb96",
+      "ride_potion_value": 3.6
+    },
+    {
+      "name": "Glyptodon Van",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0005,
+      "id": "6aa4555227f127cc0e8912fa",
+      "ride_potion_value": 0.05
+    },
+    {
+      "name": "GoKart",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.04,
+      "id": "64d70a0411e8c106b47e7bc4",
+      "ride_potion_value": 5.7
+    },
+    {
+      "name": "Gold Scooter",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0055,
+      "id": "6aad172027f127cc0e8913e5",
+      "ride_potion_value": 0.8
+    },
+    {
+      "name": "Gold Skateboard",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.006,
+      "id": "68d421515ddab6f21778bb92",
+      "ride_potion_value": 0.85
+    },
+    {
+      "name": "Gold Snowboard",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.055,
+      "id": "68d286815ddab6f21778bb6e",
+      "ride_potion_value": 7.85
+    },
+    {
+      "name": "Green Neon Snowboard",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.0325,
+      "id": "68430a3408e3d3b12d3803fb",
+      "ride_potion_value": 4.65
+    },
+    {
+      "name": "Gummy Biplane",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0015,
+      "id": "69d2cd51d677162ac1d6e84f",
+      "ride_potion_value": 0.2
+    },
+    {
+      "name": "Gyrocopter",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0125,
+      "id": "68d85cf45ddab6f21778bbab",
+      "ride_potion_value": 1.8
+    },
+    {
+      "name": "Halloween Black Ponycycle",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0045,
+      "id": "687486ff482a5d99a3df6aa5",
+      "ride_potion_value": 0.65
+    },
+    {
+      "name": "Harvest Truck",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.001,
+      "id": "6aa4598b27f127cc0e891304",
+      "ride_potion_value": 0.15
+    },
+    {
+      "name": "Headless Horseman's Biplane",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0045,
+      "id": "68d85d4a5ddab6f21778bbac",
+      "ride_potion_value": 0.65
+    },
+    {
+      "name": "Heart Hoverboard",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0015,
+      "id": "689e5eca6c38d5e9f6f1370f",
+      "ride_potion_value": 0.2
+    },
+    {
+      "name": "Horse And Carriage",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.035,
+      "id": "683dde2608e3d3b12d3803e6",
+      "ride_potion_value": 5.0
+    },
+    {
+      "name": "Horse Cycle",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.02,
+      "id": "684d8839f8879759774dcc03",
+      "ride_potion_value": 2.85
+    },
+    {
+      "name": "Hot Air Balloon",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.00125,
+      "id": "6aa45afe27f127cc0e891309",
+      "ride_potion_value": 0.2
+    },
+    {
+      "name": "Hot Rod Sleigh",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0015,
+      "id": "68d2899f5ddab6f21778bb7d",
+      "ride_potion_value": 0.2
+    },
+    {
+      "name": "Hot Tub Muscle Car",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.0125,
+      "id": "65d367df4d0a14b1f9e0587c",
+      "ride_potion_value": 1.8
+    },
+    {
+      "name": "Hoverboard",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0035,
+      "id": "684d8c21f8879759774dcc0a",
+      "ride_potion_value": 0.5
+    },
+    {
+      "name": "Hovercar",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.002,
+      "id": "68a183c000b7a7359e9342d0",
+      "ride_potion_value": 0.3
+    },
+    {
+      "name": "Hovertible",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0025,
+      "id": "68d288405ddab6f21778bb77",
+      "ride_potion_value": 0.35
+    },
+    {
+      "name": "Husky Sled",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0045,
+      "id": "68c18851f9a418ea3b4b0192",
+      "ride_potion_value": 0.65
+    },
+    {
+      "name": "Ice Cream Truck",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.005,
+      "id": "684d8a76f8879759774dcc07",
+      "ride_potion_value": 0.7
+    },
+    {
+      "name": "Ice Plane",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0055,
+      "id": "68d85c985ddab6f21778bbaa",
+      "ride_potion_value": 0.8
+    },
+    {
+      "name": "Ice Queen Sleigh",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0025,
+      "id": "68d1ba455ddab6f21778bb69",
+      "ride_potion_value": 0.35
+    },
+    {
+      "name": "Ice Scooter",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.006,
+      "id": "68c2e36bf9a418ea3b4b0194",
+      "ride_potion_value": 0.85
+    },
+    {
+      "name": "Ice Snowboard",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.05,
+      "id": "68d286585ddab6f21778bb6d",
+      "ride_potion_value": 7.15
+    },
+    {
+      "name": "Imagination Box",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.002,
+      "id": "689e5f1a6c38d5e9f6f13710",
+      "ride_potion_value": 0.3
+    },
+    {
+      "name": "Inspector Sherbet Bus",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0015,
+      "id": "69d2ccf0d677162ac1d6e84e",
+      "ride_potion_value": 0.2
+    },
+    {
+      "name": "Ketchup and Mustard Jetpack",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.012,
+      "id": "6a3ec0f241eb96d506309714",
+      "ride_potion_value": 1.7
+    },
+    {
+      "name": "Landsailer",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.001,
+      "id": "6aa45b6427f127cc0e89130b",
+      "ride_potion_value": 0.15
+    },
+    {
+      "name": "Latte Motorcycle",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.00125,
+      "id": "69de21e2d677162ac1d6e9da",
+      "ride_potion_value": 0.2
+    },
+    {
+      "name": "Lava Racer",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0035,
+      "id": "68fd0c0397da5e8391352482",
+      "ride_potion_value": 0.5
+    },
+    {
+      "name": "Lavender Teapot Carriage",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.004,
+      "id": "6858c1f0f8879759774dcc4d",
+      "ride_potion_value": 0.55
+    },
+    {
+      "name": "Lunar Muscle Car",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0015,
+      "id": "6aa4584227f127cc0e8912ff",
+      "ride_potion_value": 0.2
+    },
+    {
+      "name": "Magical Girl Car",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0035,
+      "id": "6aa44e3627f127cc0e8912eb",
+      "ride_potion_value": 0.5
+    },
+    {
+      "name": "Medieval Wagon",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0008,
+      "id": "6aa45d9727f127cc0e891314",
+      "ride_potion_value": 0.1
+    },
+    {
+      "name": "Melon Skateboard",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0055,
+      "id": "6aa45e3a27f127cc0e891317",
+      "ride_potion_value": 0.8
+    },
+    {
+      "name": "Micro Car",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0015,
+      "id": "697d13d3fc680d64e0e8633a",
+      "ride_potion_value": 0.2
+    },
+    {
+      "name": "Mono-Moped",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.02,
+      "id": "65408b56e4e5e6a8f626cc26",
+      "ride_potion_value": 2.85
+    },
+    {
+      "name": "Monocycle",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.01,
+      "id": "684d8e5df8879759774dcc0c",
+      "ride_potion_value": 1.45
+    },
+    {
+      "name": "Moped",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.011,
+      "id": "684d8824f8879759774dcc02",
+      "ride_potion_value": 1.55
+    },
+    {
+      "name": "Motorized Sofa",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0015,
+      "id": "6aa44bf127f127cc0e8912e5",
+      "ride_potion_value": 0.2
+    },
+    {
+      "name": "Neon Black Scooter",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 2.5,
+      "id": "64e5d94cdba250a806f0e0ca",
+      "ride_potion_value": 357.5
+    },
+    {
+      "name": "Neon Black Skateboard",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.025,
+      "id": "68d162a25ddab6f21778bb4d",
+      "ride_potion_value": 3.6
+    },
+    {
+      "name": "Neon Blue Scooter",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.012,
+      "id": "65100dc09ccf8f2d16cbf241",
+      "ride_potion_value": 1.7
+    },
+    {
+      "name": "Neon Blue Skateboard",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.013,
+      "id": "68d41ea55ddab6f21778bb8b",
+      "ride_potion_value": 1.85
+    },
+    {
+      "name": "Neon Green Scooter",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.012,
+      "id": "6510100e2a91e4fd3a9b3260",
+      "ride_potion_value": 1.7
+    },
+    {
+      "name": "Neon Green Skateboard",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.013,
+      "id": "68d41e705ddab6f21778bb8a",
+      "ride_potion_value": 1.85
+    },
+    {
+      "name": "Neon Orange Scooter",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0125,
+      "id": "6510106a2a91e4fd3a9b3262",
+      "ride_potion_value": 1.8
+    },
+    {
+      "name": "Neon Orange Skateboard",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.013,
+      "id": "68d41dbe5ddab6f21778bb89",
+      "ride_potion_value": 1.85
+    },
+    {
+      "name": "Neon Pink Scooter",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.012,
+      "id": "65100d579ccf8f2d16cbf240",
+      "ride_potion_value": 1.7
+    },
+    {
+      "name": "Neon Pink Skateboard",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.013,
+      "id": "68d41ece5ddab6f21778bb8c",
+      "ride_potion_value": 1.85
+    },
+    {
+      "name": "Neon Red Scooter",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.012,
+      "id": "651010502a91e4fd3a9b3261",
+      "ride_potion_value": 1.7
+    },
+    {
+      "name": "Neon Red Skateboard",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.013,
+      "id": "68d41ef95ddab6f21778bb8d",
+      "ride_potion_value": 1.85
+    },
+    {
+      "name": "Neon White Scooter",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0175,
+      "id": "65100ff12a91e4fd3a9b325f",
+      "ride_potion_value": 2.5
+    },
+    {
+      "name": "Neon White Skateboard",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0175,
+      "id": "68d41fbe5ddab6f21778bb8e",
+      "ride_potion_value": 2.5
+    },
+    {
+      "name": "Orange Neon Snowboard",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.02,
+      "id": "68430ac008e3d3b12d3803fd",
+      "ride_potion_value": 2.85
+    },
+    {
+      "name": "Paint Roller Truck",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0025,
+      "id": "68d1badf5ddab6f21778bb6a",
+      "ride_potion_value": 0.35
+    },
+    {
+      "name": "Personal Cannon Launcher",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.00125,
+      "id": "6aa4545327f127cc0e8912f6",
+      "ride_potion_value": 0.2
+    },
+    {
+      "name": "Pink Neon Snowboard",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.045,
+      "id": "684309ff08e3d3b12d3803fa",
+      "ride_potion_value": 6.45
+    },
+    {
+      "name": "Pink Scooter",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.005,
+      "id": "68d429025ddab6f21778bba0",
+      "ride_potion_value": 0.7
+    },
+    {
+      "name": "Pink Skateboard",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0055,
+      "id": "68d426aa5ddab6f21778bb9a",
+      "ride_potion_value": 0.8
+    },
+    {
+      "name": "Postie Van",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.002,
+      "id": "6aa44ca627f127cc0e8912e7",
+      "ride_potion_value": 0.3
+    },
+    {
+      "name": "Powerbike",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.00125,
+      "id": "6aa4559627f127cc0e8912fb",
+      "ride_potion_value": 0.2
+    },
+    {
+      "name": "Prehistoric Car",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0055,
+      "id": "6aa44c5b27f127cc0e8912e6",
+      "ride_potion_value": 0.8
+    },
+    {
+      "name": "Prince Carriage",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.003,
+      "id": "684f672af8879759774dcc2f",
+      "ride_potion_value": 0.45
+    },
+    {
+      "name": "Princess Carriage",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.003,
+      "id": "684f63daf8879759774dcc2d",
+      "ride_potion_value": 0.45
+    },
+    {
+      "name": "Pumpkin Carriage",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.009,
+      "id": "670b6b810932eb0782f3e0d1",
+      "ride_potion_value": 1.3
+    },
+    {
+      "name": "Rabbit Helicopter",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.012,
+      "id": "68d28a7b5ddab6f21778bb7f",
+      "ride_potion_value": 1.7
+    },
+    {
+      "name": "Regal Roller",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.006,
+      "id": "6a3bcd8d41eb96d50630969d",
+      "ride_potion_value": 0.85
+    },
+    {
+      "name": "RGB Monster Truck",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.00125,
+      "id": "68d151905ddab6f21778bb4c",
+      "ride_potion_value": 0.2
+    },
+    {
+      "name": "RGB UFO",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.00125,
+      "id": "68d1506f5ddab6f21778bb4a",
+      "ride_potion_value": 0.2
+    },
+    {
+      "name": "Ribcage Carriage",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0025,
+      "id": "6858c1f6f8879759774dcc4e",
+      "ride_potion_value": 0.35
+    },
+    {
+      "name": "Rift Rider",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.001,
+      "id": "6aa45e0727f127cc0e891316",
+      "ride_potion_value": 0.15
+    },
+    {
+      "name": "Roblox Snowboard",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.05,
+      "id": "681f0146e86a204e8bb964ab",
+      "ride_potion_value": 7.15
+    },
+    {
+      "name": "Rocket Sled",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.14,
+      "id": "64e177c672ae2045fa3ce7f5",
+      "ride_potion_value": 20.0
+    },
+    {
+      "name": "Rose Petal Carriage",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.006,
+      "id": "6858c234f8879759774dcc4f",
+      "ride_potion_value": 0.85
+    },
+    {
+      "name": "Royal Carriage",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.003,
+      "id": "684f63d2f8879759774dcc2c",
+      "ride_potion_value": 0.45
+    },
+    {
+      "name": "Royal Crown Carriage",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.006,
+      "id": "684f6479f8879759774dcc2e",
+      "ride_potion_value": 0.85
+    },
+    {
+      "name": "Ruddy Duck Waddler",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0006,
+      "id": "6aa4550427f127cc0e8912f9",
+      "ride_potion_value": 0.1
+    },
+    {
+      "name": "Santa Copter",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0035,
+      "id": "693c74dedd8870be9ddcd255",
+      "ride_potion_value": 0.5
+    },
+    {
+      "name": "Santa's Sleigh",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.003,
+      "id": "6851d81bf8879759774dcc3e",
+      "ride_potion_value": 0.45
+    },
+    {
+      "name": "Shadow Dragon Skateboard",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0025,
+      "id": "68d1b7975ddab6f21778bb62",
+      "ride_potion_value": 0.35
+    },
+    {
+      "name": "Shadow Rider",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.005,
+      "id": "68748676482a5d99a3df6aa4",
+      "ride_potion_value": 0.7
+    },
+    {
+      "name": "Shooting Star Board",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.0325,
+      "id": "683ddda408e3d3b12d3803e3",
+      "ride_potion_value": 4.65
+    },
+    {
+      "name": "Snow Globetrotter",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.00125,
+      "id": "6aa4538927f127cc0e8912f3",
+      "ride_potion_value": 0.2
+    },
+    {
+      "name": "Snow Plow",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0015,
+      "id": "68a1185e00b7a7359e9342cd",
+      "ride_potion_value": 0.2
+    },
+    {
+      "name": "Snow Snowboard",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.055,
+      "id": "68a1177900b7a7359e9342ca",
+      "ride_potion_value": 7.85
+    },
+    {
+      "name": "Snowblower Toboggan",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.004,
+      "id": "68a1182600b7a7359e9342cc",
+      "ride_potion_value": 0.55
+    },
+    {
+      "name": "Snowmobile",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0055,
+      "id": "68a117a400b7a7359e9342cb",
+      "ride_potion_value": 0.8
+    },
+    {
+      "name": "Soccer Car",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.001,
+      "id": "6aa45dc527f127cc0e891315",
+      "ride_potion_value": 0.15
+    },
+    {
+      "name": "Speedboat",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.00125,
+      "id": "6aa45e9d27f127cc0e891319",
+      "ride_potion_value": 0.2
+    },
+    {
+      "name": "Spinning Teacup Vehicle",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.00125,
+      "id": "6aa45a8b27f127cc0e891307",
+      "ride_potion_value": 0.2
+    },
+    {
+      "name": "Squirrel Car",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0015,
+      "id": "687485e9482a5d99a3df6aa3",
+      "ride_potion_value": 0.2
+    },
+    {
+      "name": "Stocked Santa Sleigh",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0008,
+      "id": "6aa4531b27f127cc0e8912f2",
+      "ride_potion_value": 0.1
+    },
+    {
+      "name": "Street Drifter",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.006,
+      "id": "6a3bcdbe41eb96d50630969e",
+      "ride_potion_value": 0.85
+    },
+    {
+      "name": "Summer Spectacle",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.007,
+      "id": "6aa44b1927f127cc0e8912e4",
+      "ride_potion_value": 1.0
+    },
+    {
+      "name": "Sunshine Chariot",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0015,
+      "id": "6aa45a0827f127cc0e891306",
+      "ride_potion_value": 0.2
+    },
+    {
+      "name": "Super Jetpack",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.14,
+      "id": "65d36a9e4d0a14b1f9e0587e",
+      "ride_potion_value": 20.0
+    },
+    {
+      "name": "SUV",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0015,
+      "id": "687487ca482a5d99a3df6aa7",
+      "ride_potion_value": 0.2
+    },
+    {
+      "name": "Tiffany",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0025,
+      "id": "687489e0482a5d99a3df6aab",
+      "ride_potion_value": 0.35
+    },
+    {
+      "name": "Toxic Barrel",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.006,
+      "id": "68d1fcf6744bf82d9b7eb687",
+      "ride_potion_value": 0.85
+    },
+    {
+      "name": "Toy Rescue Helicopter",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.012,
+      "id": "68d85c045ddab6f21778bba8",
+      "ride_potion_value": 1.7
+    },
+    {
+      "name": "Tractor",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.001,
+      "id": "6aa4595027f127cc0e891303",
+      "ride_potion_value": 0.15
+    },
+    {
+      "name": "Traveling House",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0025,
+      "id": "689e62cd6c38d5e9f6f13713",
+      "ride_potion_value": 0.35
+    },
+    {
+      "name": "Trireme",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.001,
+      "id": "6aa45abb27f127cc0e891308",
+      "ride_potion_value": 0.15
+    },
+    {
+      "name": "Tundra Exploration Machine",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.001,
+      "id": "6aa456b127f127cc0e8912fc",
+      "ride_potion_value": 0.15
+    },
+    {
+      "name": "Unicorn Cycle",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.02,
+      "id": "681c7345df6b075db726f0c3",
+      "ride_potion_value": 2.85
+    },
+    {
+      "name": "Unicorn Zombie Ponycycle",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0025,
+      "id": "68a1163200b7a7359e9342c8",
+      "ride_potion_value": 0.35
+    },
+    {
+      "name": "Unstable Triangle Car",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.002,
+      "id": "6aa4590c27f127cc0e891302",
+      "ride_potion_value": 0.3
+    },
+    {
+      "name": "Waffle Wagon",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.00125,
+      "id": "6aa45cec27f127cc0e891311",
+      "ride_potion_value": 0.2
+    },
+    {
+      "name": "White Neon Snowboard",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.045,
+      "id": "68430b2408e3d3b12d3803fe",
+      "ride_potion_value": 6.45
+    },
+    {
+      "name": "White Scooter",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.005,
+      "id": "68d428815ddab6f21778bb9f",
+      "ride_potion_value": 0.7
+    },
+    {
+      "name": "White Skateboard",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0055,
+      "id": "68d427335ddab6f21778bb9c",
+      "ride_potion_value": 0.8
+    },
+    {
+      "name": "White Snowboard",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0055,
+      "id": "68d4243b5ddab6f21778bb99",
+      "ride_potion_value": 0.8
+    },
+    {
+      "name": "Wing Trunk Car",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0035,
+      "id": "68748931482a5d99a3df6aaa",
+      "ride_potion_value": 0.5
+    },
+    {
+      "name": "Witch's Caravan",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0008,
+      "id": "6aa44d6c27f127cc0e8912e9",
+      "ride_potion_value": 0.1
+    },
+    {
+      "name": "Wizard Caravan",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.002,
+      "id": "6aa44f8727f127cc0e8912ee",
+      "ride_potion_value": 0.3
+    },
+    {
+      "name": "Wood Scooter",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.005,
+      "id": "68d422e95ddab6f21778bb97",
+      "ride_potion_value": 0.7
+    },
+    {
+      "name": "Wood Skateboard",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.006,
+      "id": "68d421f25ddab6f21778bb94",
+      "ride_potion_value": 0.85
+    },
+    {
+      "name": "Yellow Taxi Cab",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.003,
+      "id": "68a0e56800b7a7359e9342bc",
+      "ride_potion_value": 0.45
+    },
+    {
+      "name": "Zamboni",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0015,
+      "id": "6aa45b3127f127cc0e89130a",
+      "ride_potion_value": 0.2
+    }
+  ],
+  "toys": [
+    {
+      "name": "Aestus Kite",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0005,
+      "id": "6aca19bd27f127cc0e891770",
+      "ride_potion_value": 0.05
+    },
+    {
+      "name": "Amethyst Skies Mega Neon Paint",
+      "rarity": null,
+      "demand": "High",
+      "price_unit": "Value",
+      "base_value": 0.0045,
+      "id": "68cdb8f35ddab6f21778bb46",
+      "ride_potion_value": 0.65
+    },
+    {
+      "name": "Anna Rattle",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0045,
+      "id": "68a10e2e00b7a7359e9342bf",
+      "ride_potion_value": 0.65
+    },
+    {
+      "name": "Axe Rattle",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.003,
+      "id": "68a1104400b7a7359e9342c2",
+      "ride_potion_value": 0.45
+    },
+    {
+      "name": "Balloon",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0025,
+      "id": "6aca188c27f127cc0e89176a",
+      "ride_potion_value": 0.35
+    },
+    {
+      "name": "Balloons",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.003,
+      "id": "6aca1bcd27f127cc0e891777",
+      "ride_potion_value": 0.45
+    },
+    {
+      "name": "Banana Plush",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0015,
+      "id": "6858bccaf8879759774dcc49",
+      "ride_potion_value": 0.2
+    },
+    {
+      "name": "Banana Pogo",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0025,
+      "id": "6aca1c2e27f127cc0e891779",
+      "ride_potion_value": 0.35
+    },
+    {
+      "name": "Banjo",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.005,
+      "id": "6abe4aa027f127cc0e89160b",
+      "ride_potion_value": 0.7
+    },
+    {
+      "name": "Blue Boohoo Mega Neon Paint",
+      "rarity": null,
+      "demand": "High",
+      "price_unit": "Value",
+      "base_value": 0.0055,
+      "id": "6ad49bd327f127cc0e891952",
+      "ride_potion_value": 0.8
+    },
+    {
+      "name": "Briefcase Ingredient",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.00125,
+      "id": "6aca197227f127cc0e89176e",
+      "ride_potion_value": 0.2
+    },
+    {
+      "name": "Bunny Plush",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.004,
+      "id": "68d28f635ddab6f21778bb87",
+      "ride_potion_value": 0.55
+    },
+    {
+      "name": "Campfire Stories Mega Neon Paint",
+      "rarity": null,
+      "demand": "High",
+      "price_unit": "Value",
+      "base_value": 0.007,
+      "id": "6a3ec00a41eb96d506309711",
+      "ride_potion_value": 1.0
+    },
+    {
+      "name": "Camping Tent",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0008,
+      "id": "6aca1dae27f127cc0e891780",
+      "ride_potion_value": 0.1
+    },
+    {
+      "name": "Candle",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0015,
+      "id": "6aca1f2027f127cc0e891787",
+      "ride_potion_value": 0.2
+    },
+    {
+      "name": "Candy Cannon",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 1.3,
+      "id": "64d44aaf110e894cb96c2689",
+      "ride_potion_value": 185.9
+    },
+    {
+      "name": "Candy Flare Mega Neon Paint",
+      "rarity": null,
+      "demand": "High",
+      "price_unit": "Value",
+      "base_value": 0.0045,
+      "id": "68cdb97d5ddab6f21778bb48",
+      "ride_potion_value": 0.65
+    },
+    {
+      "name": "Candyfloss Mega Neon Paint",
+      "rarity": null,
+      "demand": "High",
+      "price_unit": "Value",
+      "base_value": 0.007,
+      "id": "69be50f2cd7e6c4941e2a518",
+      "ride_potion_value": 1.0
+    },
+    {
+      "name": "Carrot Friend Plushie",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0005,
+      "id": "6aca1f6227f127cc0e891788",
+      "ride_potion_value": 0.05
+    },
+    {
+      "name": "Carrot Rattle",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.002,
+      "id": "6aca1c7427f127cc0e89177a",
+      "ride_potion_value": 0.3
+    },
+    {
+      "name": "Cat Plush",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0065,
+      "id": "684d4ec5f8879759774dcbfb",
+      "ride_potion_value": 0.95
+    },
+    {
+      "name": "Caticorn Rattle",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.003,
+      "id": "68a1116b00b7a7359e9342c3",
+      "ride_potion_value": 0.45
+    },
+    {
+      "name": "Celebration Firework Launcher",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0065,
+      "id": "68507568f8879759774dcc34",
+      "ride_potion_value": 0.95
+    },
+    {
+      "name": "Cherry Blossom Hang Glider",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.036,
+      "id": "689e5acf6c38d5e9f6f1370b",
+      "ride_potion_value": 5.15
+    },
+    {
+      "name": "Chick Plush",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.004,
+      "id": "696aa3e10e2d3da220d65f50",
+      "ride_potion_value": 0.55
+    },
+    {
+      "name": "Chinese Lantern",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.05,
+      "id": "64d726ca11e8c106b47e7bc5",
+      "ride_potion_value": 7.15
+    },
+    {
+      "name": "Chocolate Bunny Balloon",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.003,
+      "id": "6aca184727f127cc0e891769",
+      "ride_potion_value": 0.45
+    },
+    {
+      "name": "Christmas Cat Rattle",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.003,
+      "id": "68a1120300b7a7359e9342c4",
+      "ride_potion_value": 0.45
+    },
+    {
+      "name": "Christmas Doge Rattle",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.003,
+      "id": "68a114f200b7a7359e9342c6",
+      "ride_potion_value": 0.45
+    },
+    {
+      "name": "Classic Trade Stand",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.003,
+      "id": "684e1901f8879759774dcc1f",
+      "ride_potion_value": 0.45
+    },
+    {
+      "name": "Compass",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.004,
+      "id": "6aa4832a27f127cc0e89132a",
+      "ride_potion_value": 0.55
+    },
+    {
+      "name": "Cookie Dough Plush",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.002,
+      "id": "6858c1e2f8879759774dcc4b",
+      "ride_potion_value": 0.3
+    },
+    {
+      "name": "Cotton Candy Stand",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0035,
+      "id": "6853151ef8879759774dcc43",
+      "ride_potion_value": 0.5
+    },
+    {
+      "name": "Creator Rattle (Bethink)",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.006,
+      "id": "68a10dc200b7a7359e9342bd",
+      "ride_potion_value": 0.85
+    },
+    {
+      "name": "Creator Rattle (NewFissy)",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.006,
+      "id": "68a10e0300b7a7359e9342be",
+      "ride_potion_value": 0.85
+    },
+    {
+      "name": "Creepy Balloon",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0025,
+      "id": "6abe4adb27f127cc0e89160c",
+      "ride_potion_value": 0.35
+    },
+    {
+      "name": "Crimson Heatwave Mega Neon Paint",
+      "rarity": null,
+      "demand": "High",
+      "price_unit": "Value",
+      "base_value": 0.006,
+      "id": "6b09aefd27f127cc0e8922c4",
+      "ride_potion_value": 0.85
+    },
+    {
+      "name": "Croc Plush",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.004,
+      "id": "684e154ff8879759774dcc18",
+      "ride_potion_value": 0.55
+    },
+    {
+      "name": "Crossbow Grappling Hook",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.004,
+      "id": "6abe497d27f127cc0e891608",
+      "ride_potion_value": 0.55
+    },
+    {
+      "name": "Cymbal Ingredient",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.00125,
+      "id": "6aca198f27f127cc0e89176f",
+      "ride_potion_value": 0.2
+    },
+    {
+      "name": "Dance Arcade Stand",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.005,
+      "id": "68531539f8879759774dcc44",
+      "ride_potion_value": 0.7
+    },
+    {
+      "name": "Dandelion Propeller",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0025,
+      "id": "6aca160c27f127cc0e89175f",
+      "ride_potion_value": 0.35
+    },
+    {
+      "name": "Discosplosion",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.0045,
+      "id": "6858c327f8879759774dcc51",
+      "ride_potion_value": 0.65
+    },
+    {
+      "name": "Donut Rattle",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.001,
+      "id": "6aca1d4d27f127cc0e89177e",
+      "ride_potion_value": 0.15
+    },
+    {
+      "name": "Donut Throw Toy",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0035,
+      "id": "6aca156c27f127cc0e89175d",
+      "ride_potion_value": 0.5
+    },
+    {
+      "name": "Dragon Balloon",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0015,
+      "id": "68d1b7d05ddab6f21778bb63",
+      "ride_potion_value": 0.2
+    },
+    {
+      "name": "Duck Balloon",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.001,
+      "id": "6aca19f127f127cc0e891771",
+      "ride_potion_value": 0.15
+    },
+    {
+      "name": "Easter Bunny Plush",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.004,
+      "id": "684e1628f8879759774dcc1b",
+      "ride_potion_value": 0.55
+    },
+    {
+      "name": "Egg Rattle",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.003,
+      "id": "68a10efa00b7a7359e9342c1",
+      "ride_potion_value": 0.45
+    },
+    {
+      "name": "Electric Tide Mega Neon Paint",
+      "rarity": null,
+      "demand": "High",
+      "price_unit": "Value",
+      "base_value": 0.0045,
+      "id": "68cdb9375ddab6f21778bb47",
+      "ride_potion_value": 0.65
+    },
+    {
+      "name": "Elephant Plush",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.004,
+      "id": "684e1544f8879759774dcc17",
+      "ride_potion_value": 0.55
+    },
+    {
+      "name": "Elf Plush",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0015,
+      "id": "6aca1e5e27f127cc0e891783",
+      "ride_potion_value": 0.2
+    },
+    {
+      "name": "Elf Rattle",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.001,
+      "id": "6aca1d1827f127cc0e89177d",
+      "ride_potion_value": 0.15
+    },
+    {
+      "name": "Fall Corn Grappling Hook",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.002,
+      "id": "6858c41cf8879759774dcc52",
+      "ride_potion_value": 0.3
+    },
+    {
+      "name": "Fancy Balloon",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.003,
+      "id": "6aca1bfc27f127cc0e891778",
+      "ride_potion_value": 0.45
+    },
+    {
+      "name": "Fancy Umbrella",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.004,
+      "id": "6aca178227f127cc0e891766",
+      "ride_potion_value": 0.55
+    },
+    {
+      "name": "Ferris Wheel Propeller",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0035,
+      "id": "6abe4a1b27f127cc0e891609",
+      "ride_potion_value": 0.5
+    },
+    {
+      "name": "Festive Bells Balloon",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.002,
+      "id": "6aca18fa27f127cc0e89176c",
+      "ride_potion_value": 0.3
+    },
+    {
+      "name": "Flying Broomstick",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.51,
+      "id": "64d5056c53f0d49edb9f1be7",
+      "ride_potion_value": 72.95
+    },
+    {
+      "name": "Football Throw Toy",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0035,
+      "id": "6aca17de27f127cc0e891767",
+      "ride_potion_value": 0.5
+    },
+    {
+      "name": "Frosty Glow Mega Neon Paint",
+      "rarity": null,
+      "demand": "High",
+      "price_unit": "Value",
+      "base_value": 0.007,
+      "id": "693c4777dd8870be9ddcd251",
+      "ride_potion_value": 1.0
+    },
+    {
+      "name": "Gift Throw Toy",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.001,
+      "id": "6aca1e1527f127cc0e891782",
+      "ride_potion_value": 0.15
+    },
+    {
+      "name": "Glider",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.013,
+      "id": "681b735ddf6b075db726f0bb",
+      "ride_potion_value": 1.85
+    },
+    {
+      "name": "Golden Goblet",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0065,
+      "id": "6aca136827f127cc0e891756",
+      "ride_potion_value": 0.95
+    },
+    {
+      "name": "Halloween Slime Mega Neon Paint",
+      "rarity": null,
+      "demand": "High",
+      "price_unit": "Value",
+      "base_value": 0.006,
+      "id": "68ea2404c2b440326ceec7b9",
+      "ride_potion_value": 0.85
+    },
+    {
+      "name": "Heart Balloon",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0015,
+      "id": "684d4e16f8879759774dcbf6",
+      "ride_potion_value": 0.2
+    },
+    {
+      "name": "Heart Plushie",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.002,
+      "id": "689e61276c38d5e9f6f13712",
+      "ride_potion_value": 0.3
+    },
+    {
+      "name": "Heart Rattle",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.02,
+      "id": "689e95cd2eb5b0faad552ca0",
+      "ride_potion_value": 2.85
+    },
+    {
+      "name": "Homeing Rocket",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.006,
+      "id": "6850756df8879759774dcc35",
+      "ride_potion_value": 0.85
+    },
+    {
+      "name": "Hooray Pink Mega Neon Paint",
+      "rarity": null,
+      "demand": "High",
+      "price_unit": "Value",
+      "base_value": 0.006,
+      "id": "6b09af1427f127cc0e8922c5",
+      "ride_potion_value": 0.85
+    },
+    {
+      "name": "Horse Plush",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.003,
+      "id": "6aca1ee827f127cc0e891786",
+      "ride_potion_value": 0.45
+    },
+    {
+      "name": "Hot Cocoa Stand",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.0065,
+      "id": "6851aefbf8879759774dcc37",
+      "ride_potion_value": 0.95
+    },
+    {
+      "name": "Hotdog Stand",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.002,
+      "id": "65d8b95a4d0a14b1f9e05881",
+      "ride_potion_value": 0.3
+    },
+    {
+      "name": "Hugging Egg",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.015,
+      "id": "65895ce1d677a0140255eeaa",
+      "ride_potion_value": 2.15
+    },
+    {
+      "name": "Ice Cream Plush",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.001,
+      "id": "6aca1d7327f127cc0e89177f",
+      "ride_potion_value": 0.15
+    },
+    {
+      "name": "Ice Grapple",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.00275,
+      "id": "6aca142627f127cc0e891759",
+      "ride_potion_value": 0.4
+    },
+    {
+      "name": "Ice Saber",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0045,
+      "id": "683dde3d08e3d3b12d3803e7",
+      "ride_potion_value": 0.65
+    },
+    {
+      "name": "Inflatable Sword",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.003,
+      "id": "6aca1b1827f127cc0e891776",
+      "ride_potion_value": 0.45
+    },
+    {
+      "name": "Jackhammer",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.005,
+      "id": "6aca174227f127cc0e891765",
+      "ride_potion_value": 0.7
+    },
+    {
+      "name": "Kangaroo Pogo",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.001,
+      "id": "6aca1a1927f127cc0e891772",
+      "ride_potion_value": 0.15
+    },
+    {
+      "name": "Lemonade Stand",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0015,
+      "id": "65d8bd004d0a14b1f9e05882",
+      "ride_potion_value": 0.2
+    },
+    {
+      "name": "Llama Plush",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.004,
+      "id": "684d4d29f8879759774dcbf5",
+      "ride_potion_value": 0.55
+    },
+    {
+      "name": "Magic House Door",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.005,
+      "id": "684d9037f8879759774dcc0f",
+      "ride_potion_value": 0.7
+    },
+    {
+      "name": "Marsh Balloon",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0015,
+      "id": "6aca163227f127cc0e891760",
+      "ride_potion_value": 0.2
+    },
+    {
+      "name": "Marsh Plush",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.003,
+      "id": "684d850df8879759774dcc00",
+      "ride_potion_value": 0.45
+    },
+    {
+      "name": "Marshmallow Stand",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.003,
+      "id": "6aca15b727f127cc0e89175e",
+      "ride_potion_value": 0.45
+    },
+    {
+      "name": "Mermaid Splash Mega Neon Paint",
+      "rarity": null,
+      "demand": "High",
+      "price_unit": "Value",
+      "base_value": 0.006,
+      "id": "6b143ca627f127cc0e892424",
+      "ride_potion_value": 0.85
+    },
+    {
+      "name": "Money Rattle",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0025,
+      "id": "68a10e6100b7a7359e9342c0",
+      "ride_potion_value": 0.35
+    },
+    {
+      "name": "Moon Viewing Bench",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0015,
+      "id": "6aca168427f127cc0e891761",
+      "ride_potion_value": 0.2
+    },
+    {
+      "name": "Netzooka",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0035,
+      "id": "6858c1e8f8879759774dcc4c",
+      "ride_potion_value": 0.5
+    },
+    {
+      "name": "Noob Balloon",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.003,
+      "id": "6aca180d27f127cc0e891768",
+      "ride_potion_value": 0.45
+    },
+    {
+      "name": "Octopus Plush",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.003,
+      "id": "684d88a3f8879759774dcc05",
+      "ride_potion_value": 0.45
+    },
+    {
+      "name": "Orbweaver Glider",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.002,
+      "id": "6ac4fc0c27f127cc0e8916c0",
+      "ride_potion_value": 0.3
+    },
+    {
+      "name": "Ornament Throw Toy",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0015,
+      "id": "6aca1cd927f127cc0e89177b",
+      "ride_potion_value": 0.2
+    },
+    {
+      "name": "Paint Sealer",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.00055,
+      "id": "68cdadb05ddab6f21778bb42",
+      "ride_potion_value": 0.1
+    },
+    {
+      "name": "Panda Pal",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.0125,
+      "id": "684d8435f8879759774dcbff",
+      "ride_potion_value": 1.8
+    },
+    {
+      "name": "Phoenix Plush",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.004,
+      "id": "684d93e3f8879759774dcc15",
+      "ride_potion_value": 0.55
+    },
+    {
+      "name": "Polar Bear Plush",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.003,
+      "id": "685314aef8879759774dcc40",
+      "ride_potion_value": 0.45
+    },
+    {
+      "name": "Premium Camping Tent",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0025,
+      "id": "6aca16c027f127cc0e891762",
+      "ride_potion_value": 0.35
+    },
+    {
+      "name": "Premium Fire Pit",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0015,
+      "id": "6aca16de27f127cc0e891763",
+      "ride_potion_value": 0.2
+    },
+    {
+      "name": "Pro Ghost Blaster",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.003,
+      "id": "6aca124b27f127cc0e891755",
+      "ride_potion_value": 0.45
+    },
+    {
+      "name": "Pumpkin",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.075,
+      "id": "6588f785d677a0140255eea7",
+      "ride_potion_value": 10.75
+    },
+    {
+      "name": "Pumpkin Rattle",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.01,
+      "id": "68d28ce75ddab6f21778bb86",
+      "ride_potion_value": 1.45
+    },
+    {
+      "name": "Puppy Plush",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.004,
+      "id": "685314a2f8879759774dcc3f",
+      "ride_potion_value": 0.55
+    },
+    {
+      "name": "Rainbow Rattle",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 11.75,
+      "id": "64d44b63110e894cb96c268a",
+      "ride_potion_value": 1680.25
+    },
+    {
+      "name": "Rainbow Wand",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0035,
+      "id": "68b0bb89bf89349218f57954",
+      "ride_potion_value": 0.5
+    },
+    {
+      "name": "Reindeer Plush",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.002,
+      "id": "6858c7e0f8879759774dcc54",
+      "ride_potion_value": 0.3
+    },
+    {
+      "name": "Rib Guitar",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.003,
+      "id": "6aca170327f127cc0e891764",
+      "ride_potion_value": 0.45
+    },
+    {
+      "name": "Rocket Pogo",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0025,
+      "id": "6aca18bb27f127cc0e89176b",
+      "ride_potion_value": 0.35
+    },
+    {
+      "name": "Rose Quartz Glow Mega Neon Paint",
+      "rarity": null,
+      "demand": "High",
+      "price_unit": "Value",
+      "base_value": 0.0045,
+      "id": "68cdb7d15ddab6f21778bb43",
+      "ride_potion_value": 0.65
+    },
+    {
+      "name": "S'mores Pogo Stick",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0005,
+      "id": "6aca1a9d27f127cc0e891774",
+      "ride_potion_value": 0.05
+    },
+    {
+      "name": "Santa Rattle",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.001,
+      "id": "6aca1cf527f127cc0e89177c",
+      "ride_potion_value": 0.15
+    },
+    {
+      "name": "Santa Throne",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.005,
+      "id": "684d87bef8879759774dcc01",
+      "ride_potion_value": 0.7
+    },
+    {
+      "name": "Scarab Crossbow Grappling Hook",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.003,
+      "id": "6aca13ec27f127cc0e891758",
+      "ride_potion_value": 0.45
+    },
+    {
+      "name": "Skeleton Pogo Stick",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.003,
+      "id": "6abe4a6627f127cc0e89160a",
+      "ride_potion_value": 0.45
+    },
+    {
+      "name": "Skeleton Winged Glider",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.0125,
+      "id": "68fd0cab97da5e8391352483",
+      "ride_potion_value": 1.8
+    },
+    {
+      "name": "Skull Drum",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.003,
+      "id": "6aca153827f127cc0e89175c",
+      "ride_potion_value": 0.45
+    },
+    {
+      "name": "Sleigh Bells Rattle",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.001,
+      "id": "6aca1a5f27f127cc0e891773",
+      "ride_potion_value": 0.15
+    },
+    {
+      "name": "Slimingo Feather Teleporter",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.0025,
+      "id": "68fd0b8997da5e8391352481",
+      "ride_potion_value": 0.35
+    },
+    {
+      "name": "Snow Cone Stand",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.003,
+      "id": "6853150ff8879759774dcc42",
+      "ride_potion_value": 0.45
+    },
+    {
+      "name": "Snowball Launcher",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0008,
+      "id": "6aca1e8a27f127cc0e891784",
+      "ride_potion_value": 0.1
+    },
+    {
+      "name": "Sock Chew Toy",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.001,
+      "id": "6aca1eb527f127cc0e891785",
+      "ride_potion_value": 0.15
+    },
+    {
+      "name": "Solar Burst Mega Neon Paint",
+      "rarity": null,
+      "demand": "High",
+      "price_unit": "Value",
+      "base_value": 0.006,
+      "id": "6b01712027f127cc0e89213b",
+      "ride_potion_value": 0.85
+    },
+    {
+      "name": "Sour Glider",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.002,
+      "id": "69b53bccfc680d64e0e86b1f",
+      "ride_potion_value": 0.3
+    },
+    {
+      "name": "Squid Plush",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0025,
+      "id": "6aca1def27f127cc0e891781",
+      "ride_potion_value": 0.35
+    },
+    {
+      "name": "Staff Ingredient",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0065,
+      "id": "66b85ae396790598c3407220",
+      "ride_potion_value": 0.95
+    },
+    {
+      "name": "Starpower Wand",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0035,
+      "id": "6aa482d727f127cc0e891329",
+      "ride_potion_value": 0.5
+    },
+    {
+      "name": "Strawberry Toast Flying Disc",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.001,
+      "id": "6858cbadf8879759774dcc5a",
+      "ride_potion_value": 0.15
+    },
+    {
+      "name": "Stygian Hang Glider",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.002,
+      "id": "6a3ec06041eb96d506309712",
+      "ride_potion_value": 0.3
+    },
+    {
+      "name": "Sunrise Hang Glider",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.0125,
+      "id": "69383a214f9018125d13c790",
+      "ride_potion_value": 1.8
+    },
+    {
+      "name": "Tea Party Chair",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.015,
+      "id": "681ca7b5e86a204e8bb964aa",
+      "ride_potion_value": 2.15
+    },
+    {
+      "name": "Tea Party Set",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.025,
+      "id": "681c7376df6b075db726f0c4",
+      "ride_potion_value": 3.6
+    },
+    {
+      "name": "Teddy Bear",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0005,
+      "id": "685314def8879759774dcc41",
+      "ride_potion_value": 0.05
+    },
+    {
+      "name": "Teddy Skele",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.025,
+      "id": "6851b10df8879759774dcc39",
+      "ride_potion_value": 3.6
+    },
+    {
+      "name": "Telescope Pogo",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.002,
+      "id": "6aca192027f127cc0e89176d",
+      "ride_potion_value": 0.3
+    },
+    {
+      "name": "Throwing Pumpkin",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0025,
+      "id": "68d287525ddab6f21778bb72",
+      "ride_potion_value": 0.35
+    },
+    {
+      "name": "Tombstone Ghostify",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.26,
+      "id": "64d5058953f0d49edb9f1be8",
+      "ride_potion_value": 37.2
+    },
+    {
+      "name": "Tropical Surge Mega Neon Paint",
+      "rarity": null,
+      "demand": "High",
+      "price_unit": "Value",
+      "base_value": 0.0045,
+      "id": "68cdb8315ddab6f21778bb44",
+      "ride_potion_value": 0.65
+    },
+    {
+      "name": "Turkey Plush",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.002,
+      "id": "684e15a3f8879759774dcc19",
+      "ride_potion_value": 0.3
+    },
+    {
+      "name": "Ukulele",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.003,
+      "id": "6aca149f27f127cc0e89175a",
+      "ride_potion_value": 0.45
+    },
+    {
+      "name": "Unicorn Leash",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0035,
+      "id": "697d1beefc680d64e0e86343",
+      "ride_potion_value": 0.5
+    },
+    {
+      "name": "Unicorn Plush",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.015,
+      "id": "684d9495f8879759774dcc16",
+      "ride_potion_value": 2.15
+    },
+    {
+      "name": "Vampire Teeth Grappling Hook",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0025,
+      "id": "6aca14e227f127cc0e89175b",
+      "ride_potion_value": 0.35
+    },
+    {
+      "name": "Velvet Fuchsia Mega Neon Paint",
+      "rarity": null,
+      "demand": "High",
+      "price_unit": "Value",
+      "base_value": 0.0045,
+      "id": "68cdb8a05ddab6f21778bb45",
+      "ride_potion_value": 0.65
+    },
+    {
+      "name": "Wallet Chew Toy",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0001,
+      "id": "6aa480d727f127cc0e891324",
+      "ride_potion_value": 0.014
+    },
+    {
+      "name": "Whoopee Cushion",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.004,
+      "id": "6aca13ae27f127cc0e891757",
+      "ride_potion_value": 0.55
+    },
+    {
+      "name": "Wing Hang Glider",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.015,
+      "id": "693839ea4f9018125d13c78f",
+      "ride_potion_value": 2.15
+    },
+    {
+      "name": "Witches Wand",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.01,
+      "id": "68d288675ddab6f21778bb78",
+      "ride_potion_value": 1.45
+    },
+    {
+      "name": "Wooden Pogo",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.003,
+      "id": "6aca1ae127f127cc0e891775",
+      "ride_potion_value": 0.45
+    },
+    {
+      "name": "Zombie Buffalo Plush",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0065,
+      "id": "684e1600f8879759774dcc1a",
+      "ride_potion_value": 0.95
+    }
+  ],
+  "stickers": [
+    {
+      "name": "African Painted Dog Sticker",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0015,
+      "id": "693ee6c70e2d3da220d656ed",
+      "ride_potion_value": 0.2
+    },
+    {
+      "name": "Arctic Dusk Dragon Sticker",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0004,
+      "id": "6ac9392927f127cc0e89172e",
+      "ride_potion_value": 0.05
+    },
+    {
+      "name": "Aurora Fox Sticker",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0004,
+      "id": "6ac93de127f127cc0e89174a",
+      "ride_potion_value": 0.05
+    },
+    {
+      "name": "Balloon Unicorn Sticker",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.003,
+      "id": "685a03d9f8879759774dcc63",
+      "ride_potion_value": 0.45
+    },
+    {
+      "name": "Bat Dragon Cuddle Animated Sticker",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.175,
+      "id": "66f69ddc3bbcc2d89332158a",
+      "ride_potion_value": 25.05
+    },
+    {
+      "name": "Bat Dragon Sticker",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.0035,
+      "id": "685a018af8879759774dcc5e",
+      "ride_potion_value": 0.5
+    },
+    {
+      "name": "Blazing Lion Animated Sticker",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.04,
+      "id": "68281ac4623c4b2f9976d165",
+      "ride_potion_value": 5.7
+    },
+    {
+      "name": "Blue Betta Fish Sticker",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0004,
+      "id": "6ac93a6927f127cc0e891736",
+      "ride_potion_value": 0.05
+    },
+    {
+      "name": "Candicorn Sticker",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0004,
+      "id": "6ac93ab127f127cc0e891738",
+      "ride_potion_value": 0.05
+    },
+    {
+      "name": "Candyfloss Chick Sticker",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0007,
+      "id": "693ee99a0e2d3da220d656f2",
+      "ride_potion_value": 0.1
+    },
+    {
+      "name": "Cherry Blossom Flower Sticker",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.00025,
+      "id": "693ee9610e2d3da220d656f1",
+      "ride_potion_value": 0.05
+    },
+    {
+      "name": "Cherry Blossom Tree Sticker",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.00025,
+      "id": "693ee94a0e2d3da220d656f0",
+      "ride_potion_value": 0.05
+    },
+    {
+      "name": "Christmas Dog Sticker",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0004,
+      "id": "6ac9390327f127cc0e89172d",
+      "ride_potion_value": 0.05
+    },
+    {
+      "name": "Cocoadile Sticker",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0004,
+      "id": "6ac93a8427f127cc0e891737",
+      "ride_potion_value": 0.05
+    },
+    {
+      "name": "Coconut Friend Sticker",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0004,
+      "id": "6ac939f527f127cc0e891733",
+      "ride_potion_value": 0.05
+    },
+    {
+      "name": "Cow Loves This Sticker",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.003,
+      "id": "69d4fdd9d677162ac1d6e87b",
+      "ride_potion_value": 0.45
+    },
+    {
+      "name": "Cow Sticker",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0015,
+      "id": "693ee0d50e2d3da220d656d0",
+      "ride_potion_value": 0.2
+    },
+    {
+      "name": "Dalmatian Sticker",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0015,
+      "id": "693ee0a90e2d3da220d656cf",
+      "ride_potion_value": 0.2
+    },
+    {
+      "name": "Dimorphodon Sticker",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0004,
+      "id": "6ac941eb27f127cc0e89174d",
+      "ride_potion_value": 0.05
+    },
+    {
+      "name": "Dinner Discourse Cat Sticker",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.003,
+      "id": "68a24b4bc7cf3791aa9028df",
+      "ride_potion_value": 0.45
+    },
+    {
+      "name": "Dodo Sticker",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0004,
+      "id": "6ac9420927f127cc0e89174e",
+      "ride_potion_value": 0.05
+    },
+    {
+      "name": "Dragon Breath Animated Sticker",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.011,
+      "id": "66f6a2173bbcc2d89332158b",
+      "ride_potion_value": 1.55
+    },
+    {
+      "name": "Elephant Sticker",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0015,
+      "id": "693ee0870e2d3da220d656ce",
+      "ride_potion_value": 0.2
+    },
+    {
+      "name": "Evil Unicorn Sticker",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0004,
+      "id": "6ac93d3827f127cc0e891749",
+      "ride_potion_value": 0.05
+    },
+    {
+      "name": "Fairy Bat Dragon Sticker",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0015,
+      "id": "693ee5020e2d3da220d656e8",
+      "ride_potion_value": 0.2
+    },
+    {
+      "name": "Fire Dimension Sticker Pack",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.00035,
+      "id": "693efe180e2d3da220d656f7",
+      "ride_potion_value": 0.05
+    },
+    {
+      "name": "Flaming Fox Sticker",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0004,
+      "id": "6ac93c4c27f127cc0e891742",
+      "ride_potion_value": 0.05
+    },
+    {
+      "name": "Flamingo Sticker",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0015,
+      "id": "693ee04e0e2d3da220d656cd",
+      "ride_potion_value": 0.2
+    },
+    {
+      "name": "Fossil Sticker Pack",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0003,
+      "id": "693efe5b0e2d3da220d656f8",
+      "ride_potion_value": 0.05
+    },
+    {
+      "name": "Fox Sticker",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0008,
+      "id": "693ee3ca0e2d3da220d656e5",
+      "ride_potion_value": 0.1
+    },
+    {
+      "name": "Frog Sticker",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0006,
+      "id": "693ee3b00e2d3da220d656e4",
+      "ride_potion_value": 0.1
+    },
+    {
+      "name": "Frostbite Bear and Cub Animated Sticker",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0035,
+      "id": "684d4e36f8879759774dcbf7",
+      "ride_potion_value": 0.5
+    },
+    {
+      "name": "Frostclaw Animated Sticker",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.009,
+      "id": "68584491f8879759774dcc45",
+      "ride_potion_value": 1.3
+    },
+    {
+      "name": "Ginger Cat Sticker",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0008,
+      "id": "693ee2ba0e2d3da220d656dd",
+      "ride_potion_value": 0.1
+    },
+    {
+      "name": "Grim Dragon Sticker",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0004,
+      "id": "6ac93d1927f127cc0e891748",
+      "ride_potion_value": 0.05
+    },
+    {
+      "name": "Halloween 2024 Sticker Pack",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0009,
+      "id": "693eff080e2d3da220d656fb",
+      "ride_potion_value": 0.15
+    },
+    {
+      "name": "Hamster Selfie Sticker",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.003,
+      "id": "6858c96cf8879759774dcc58",
+      "ride_potion_value": 0.45
+    },
+    {
+      "name": "Hot Doggo Sticker",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0015,
+      "id": "693ee5720e2d3da220d656e9",
+      "ride_potion_value": 0.2
+    },
+    {
+      "name": "Jekyll Hydra Animated Sticker",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.025,
+      "id": "68281aa6623c4b2f9976d164",
+      "ride_potion_value": 3.6
+    },
+    {
+      "name": "Jimothy",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0007,
+      "id": "6a68f4da41eb96d506309c79",
+      "ride_potion_value": 0.1
+    },
+    {
+      "name": "Jousting Horse Sticker",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0004,
+      "id": "6ac93cfb27f127cc0e891747",
+      "ride_potion_value": 0.05
+    },
+    {
+      "name": "Kappakid Sticker",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0004,
+      "id": "6ac93b5727f127cc0e89173c",
+      "ride_potion_value": 0.05
+    },
+    {
+      "name": "Kelp Captain Sticker",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0004,
+      "id": "6ac9399127f127cc0e891731",
+      "ride_potion_value": 0.05
+    },
+    {
+      "name": "Kitsune Sticker",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.002,
+      "id": "693edf860e2d3da220d656ca",
+      "ride_potion_value": 0.3
+    },
+    {
+      "name": "Koala Sticker",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0008,
+      "id": "693ee29b0e2d3da220d656dc",
+      "ride_potion_value": 0.1
+    },
+    {
+      "name": "Kraken Sticker",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0004,
+      "id": "6ac93bda27f127cc0e89173f",
+      "ride_potion_value": 0.05
+    },
+    {
+      "name": "Lava Dragon Sticker",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0004,
+      "id": "6ac93ccc27f127cc0e891745",
+      "ride_potion_value": 0.05
+    },
+    {
+      "name": "Leviathan Sticker",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0004,
+      "id": "6ac93a3e27f127cc0e891735",
+      "ride_potion_value": 0.05
+    },
+    {
+      "name": "Long Ermine Sticker",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.003,
+      "id": "69d4fd78d677162ac1d6e879",
+      "ride_potion_value": 0.45
+    },
+    {
+      "name": "Majestic Pony Sticker",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0004,
+      "id": "6ac93a0f27f127cc0e891734",
+      "ride_potion_value": 0.05
+    },
+    {
+      "name": "Mermicorn Animated Sticker",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.009,
+      "id": "68b1af05b302dc5fde751e5d",
+      "ride_potion_value": 1.3
+    },
+    {
+      "name": "Mighty Haetyphoon Animated Sticker",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.005,
+      "id": "6aeeeae227f127cc0e891e22",
+      "ride_potion_value": 0.7
+    },
+    {
+      "name": "Mini Pig Sticker",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.001,
+      "id": "693ee5fc0e2d3da220d656eb",
+      "ride_potion_value": 0.15
+    },
+    {
+      "name": "Mochi Meow Tumble Animated Sticker",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.0055,
+      "id": "69c03b37cd7e6c4941e2a537",
+      "ride_potion_value": 0.8
+    },
+    {
+      "name": "Naughty Mistletroll Sticker",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0004,
+      "id": "6ac9395627f127cc0e89172f",
+      "ride_potion_value": 0.05
+    },
+    {
+      "name": "Nautilus Sticker",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0004,
+      "id": "6ac93b1f27f127cc0e89173a",
+      "ride_potion_value": 0.05
+    },
+    {
+      "name": "Octopus Sticker",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0004,
+      "id": "6ac93bbf27f127cc0e89173e",
+      "ride_potion_value": 0.05
+    },
+    {
+      "name": "Orange Butterfly Sticker",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.001,
+      "id": "693ee70c0e2d3da220d656ef",
+      "ride_potion_value": 0.15
+    },
+    {
+      "name": "Otter Sticker",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0006,
+      "id": "693ee3920e2d3da220d656e3",
+      "ride_potion_value": 0.1
+    },
+    {
+      "name": "Panda Sticker",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.001,
+      "id": "693ee0200e2d3da220d656cc",
+      "ride_potion_value": 0.15
+    },
+    {
+      "name": "Parrot Sticker",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.003,
+      "id": "693edf5b0e2d3da220d656c9",
+      "ride_potion_value": 0.45
+    },
+    {
+      "name": "Pelican Sticker",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0015,
+      "id": "693ee6da0e2d3da220d656ee",
+      "ride_potion_value": 0.2
+    },
+    {
+      "name": "Peppermint Penguin Sticker",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.001,
+      "id": "693ee4e90e2d3da220d656e7",
+      "ride_potion_value": 0.15
+    },
+    {
+      "name": "Pet Rock Sticker",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0008,
+      "id": "693ee2790e2d3da220d656db",
+      "ride_potion_value": 0.1
+    },
+    {
+      "name": "Pets Plus Sticker Pack",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.0075,
+      "id": "693efc9c0e2d3da220d656f5",
+      "ride_potion_value": 1.05
+    },
+    {
+      "name": "Phantom Dragon Sticker",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0004,
+      "id": "6ac93cb427f127cc0e891744",
+      "ride_potion_value": 0.05
+    },
+    {
+      "name": "Phoenix Sticker",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.002,
+      "id": "693edf350e2d3da220d656c8",
+      "ride_potion_value": 0.3
+    },
+    {
+      "name": "Pig Sticker",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0008,
+      "id": "693ee2330e2d3da220d656d9",
+      "ride_potion_value": 0.1
+    },
+    {
+      "name": "Pirate Dog Sticker",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0004,
+      "id": "6ac9397227f127cc0e891730",
+      "ride_potion_value": 0.05
+    },
+    {
+      "name": "Poodle Sticker",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0008,
+      "id": "693ee20c0e2d3da220d656d8",
+      "ride_potion_value": 0.1
+    },
+    {
+      "name": "Premium Sticker Pack",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.0045,
+      "id": "693ee4000e2d3da220d656e6",
+      "ride_potion_value": 0.65
+    },
+    {
+      "name": "Pretty Please Snowball Sticker",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.0035,
+      "id": "685a02b7f8879759774dcc61",
+      "ride_potion_value": 0.5
+    },
+    {
+      "name": "Priceless Shrimp Sticker",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0004,
+      "id": "6ac939d927f127cc0e891732",
+      "ride_potion_value": 0.05
+    },
+    {
+      "name": "Rat Sticker",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0006,
+      "id": "693ee3710e2d3da220d656e2",
+      "ride_potion_value": 0.1
+    },
+    {
+      "name": "Round Fallow Deer Sticker",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.003,
+      "id": "69d4fda8d677162ac1d6e87a",
+      "ride_potion_value": 0.45
+    },
+    {
+      "name": "Sakura Spirit Sticker",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0004,
+      "id": "6ac93b4127f127cc0e89173b",
+      "ride_potion_value": 0.05
+    },
+    {
+      "name": "Santa Pet Rock Sticker",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0004,
+      "id": "6ac938b627f127cc0e89172c",
+      "ride_potion_value": 0.05
+    },
+    {
+      "name": "Sasquatch Sticker",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0008,
+      "id": "693ee1f10e2d3da220d656d7",
+      "ride_potion_value": 0.1
+    },
+    {
+      "name": "Scarebear Sticker",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0004,
+      "id": "6ac93ce527f127cc0e891746",
+      "ride_potion_value": 0.05
+    },
+    {
+      "name": "Scorching Kaijunior Sticker",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0004,
+      "id": "6ac93b0427f127cc0e891739",
+      "ride_potion_value": 0.05
+    },
+    {
+      "name": "Seagull Yell Animated Sticker",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.1,
+      "id": "66f6a2e53bbcc2d89332158c",
+      "ride_potion_value": 14.3
+    },
+    {
+      "name": "Shadow Dragon Animated Sticker",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.0075,
+      "id": "68efb66384e2f0b23e5c0161",
+      "ride_potion_value": 1.05
+    },
+    {
+      "name": "Shark Puppy Sticker",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0015,
+      "id": "693ee5c00e2d3da220d656ea",
+      "ride_potion_value": 0.2
+    },
+    {
+      "name": "Shark Sticker",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0004,
+      "id": "6ac93ba727f127cc0e89173d",
+      "ride_potion_value": 0.05
+    },
+    {
+      "name": "Shiba Inu Sticker",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0006,
+      "id": "693ee3070e2d3da220d656df",
+      "ride_potion_value": 0.1
+    },
+    {
+      "name": "Skele-Rex Sticker",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0004,
+      "id": "6ac93c9927f127cc0e891743",
+      "ride_potion_value": 0.05
+    },
+    {
+      "name": "Sledding Penguin Sticker",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0004,
+      "id": "6ac9389627f127cc0e89172b",
+      "ride_potion_value": 0.05
+    },
+    {
+      "name": "Slothula Transformation Animated Sticker",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0025,
+      "id": "6adb7ea627f127cc0e891aa1",
+      "ride_potion_value": 0.35
+    },
+    {
+      "name": "Solaris Animated Sticker",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.0055,
+      "id": "6a3ec09441eb96d506309713",
+      "ride_potion_value": 0.8
+    },
+    {
+      "name": "Soulfire Animated Sticker",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.001,
+      "id": "6ac9353127f127cc0e891723",
+      "ride_potion_value": 0.15
+    },
+    {
+      "name": "Space Whale Sticker",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.002,
+      "id": "693edeed0e2d3da220d656c7",
+      "ride_potion_value": 0.3
+    },
+    {
+      "name": "Spinning Cat Animated Sticker",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.12,
+      "id": "69d4fb64d677162ac1d6e874",
+      "ride_potion_value": 17.15
+    },
+    {
+      "name": "Squished Red Pandorama Sticker",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.002,
+      "id": "693ee6710e2d3da220d656ec",
+      "ride_potion_value": 0.3
+    },
+    {
+      "name": "State Fair Sticker Pack",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0005,
+      "id": "693efff10e2d3da220d656fd",
+      "ride_potion_value": 0.05
+    },
+    {
+      "name": "Strawberry Shortcake Bat Dragon Sticker",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.004,
+      "id": "685a01c3f8879759774dcc5f",
+      "ride_potion_value": 0.55
+    },
+    {
+      "name": "Sunrise Duckling Sticker",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0004,
+      "id": "6ac93e6427f127cc0e89174c",
+      "ride_potion_value": 0.05
+    },
+    {
+      "name": "Super Saru Animated Sticker",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.01,
+      "id": "68b1aea6b302dc5fde751e5c",
+      "ride_potion_value": 1.45
+    },
+    {
+      "name": "T-Rex Sticker",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0004,
+      "id": "6ac93e1a27f127cc0e89174b",
+      "ride_potion_value": 0.05
+    },
+    {
+      "name": "Toasty Red Panda Sticker",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0004,
+      "id": "6ac93c3427f127cc0e891741",
+      "ride_potion_value": 0.05
+    },
+    {
+      "name": "Tree Decorating Animated Sticker",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.006,
+      "id": "693c7465dd8870be9ddcd254",
+      "ride_potion_value": 0.85
+    },
+    {
+      "name": "Turtle Sticker",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0015,
+      "id": "693edfff0e2d3da220d656cb",
+      "ride_potion_value": 0.2
+    },
+    {
+      "name": "Vol. 2 Pets Plus Sticker Pack",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.0065,
+      "id": "69d4fc46d677162ac1d6e875",
+      "ride_potion_value": 0.95
+    },
+    {
+      "name": "Volcanic Rhino Sticker",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0004,
+      "id": "6ac93bf127f127cc0e891740",
+      "ride_potion_value": 0.05
+    },
+    {
+      "name": "Wailing Mr. Whiskerpips Sticker",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.003,
+      "id": "69d4fd39d677162ac1d6e878",
+      "ride_potion_value": 0.45
+    },
+    {
+      "name": "Walrus Sticker",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0006,
+      "id": "693ee2e60e2d3da220d656de",
+      "ride_potion_value": 0.1
+    },
+    {
+      "name": "Well, Actually Walrus Sticker",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.0035,
+      "id": "69d4fd17d677162ac1d6e877",
+      "ride_potion_value": 0.5
+    },
+    {
+      "name": "Wet Owl Sticker",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.003,
+      "id": "685a026ff8879759774dcc60",
+      "ride_potion_value": 0.45
+    },
+    {
+      "name": "Winged Horse Sticker",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.002,
+      "id": "693edeb60e2d3da220d656c6",
+      "ride_potion_value": 0.3
+    },
+    {
+      "name": "Winter 2024 Sticker Pack",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0009,
+      "id": "693eff850e2d3da220d656fc",
+      "ride_potion_value": 0.15
+    },
+    {
+      "name": "Winter Deer Family Sticker",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.003,
+      "id": "69d4fcf4d677162ac1d6e876",
+      "ride_potion_value": 0.45
+    }
+  ],
+  "houses": [
+    {
+      "name": "Beehive House",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0008,
+      "id": "6a63dbda41eb96d506309b84",
+      "ride_potion_value": 0.1
+    },
+    {
+      "name": "Biodome Home",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.02,
+      "id": "68e12e261b26f21c101afa8f",
+      "ride_potion_value": 2.85
+    },
+    {
+      "name": "Celebrity Mansion",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.02,
+      "id": "68e12e261b26f21c101afa83",
+      "ride_potion_value": 2.85
+    },
+    {
+      "name": "Christmas Pudding House",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0008,
+      "id": "697603f0fc680d64e0e861fb",
+      "ride_potion_value": 0.1
+    },
+    {
+      "name": "Cozy Cabin",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.045,
+      "id": "68e12e261b26f21c101afa87",
+      "ride_potion_value": 6.45
+    },
+    {
+      "name": "Crooked House",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0006,
+      "id": "68e50ed807c3fcbaa65f19c7",
+      "ride_potion_value": 0.1
+    },
+    {
+      "name": "Dragon's Castle",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.001,
+      "id": "68e5095307c3fcbaa65f19bf",
+      "ride_potion_value": 0.15
+    },
+    {
+      "name": "Eco Natural Earth House",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.03,
+      "id": "68e12e261b26f21c101afa86",
+      "ride_potion_value": 4.3
+    },
+    {
+      "name": "Expandable Dino House",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.025,
+      "id": "68e12e261b26f21c101afa8c",
+      "ride_potion_value": 3.6
+    },
+    {
+      "name": "Expandable Luxury Mansion",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.0175,
+      "id": "68e12e261b26f21c101afa8b",
+      "ride_potion_value": 2.5
+    },
+    {
+      "name": "Fairytale Castle",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.003,
+      "id": "6a9ae57527f127cc0e8911a2",
+      "ride_potion_value": 0.45
+    },
+    {
+      "name": "Futuristic House",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0008,
+      "id": "68e50e4207c3fcbaa65f19c4",
+      "ride_potion_value": 0.1
+    },
+    {
+      "name": "Gingerbread Mansion",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.004,
+      "id": "6b09af4727f127cc0e8922c6",
+      "ride_potion_value": 0.55
+    },
+    {
+      "name": "Halloween Hotel",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0025,
+      "id": "68e1ee8e44a655a9099bc1d4",
+      "ride_potion_value": 0.35
+    },
+    {
+      "name": "Haunted House",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0006,
+      "id": "68e50f4e07c3fcbaa65f19c9",
+      "ride_potion_value": 0.1
+    },
+    {
+      "name": "Hollywood House",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0015,
+      "id": "68e50d9307c3fcbaa65f19c1",
+      "ride_potion_value": 0.2
+    },
+    {
+      "name": "Hospital Home",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.0125,
+      "id": "68e12e261b26f21c101afa89",
+      "ride_potion_value": 1.8
+    },
+    {
+      "name": "Igloo Home",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.001,
+      "id": "68e50ddc07c3fcbaa65f19c2",
+      "ride_potion_value": 0.15
+    },
+    {
+      "name": "Lunar House",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0006,
+      "id": "68e50f0d07c3fcbaa65f19c8",
+      "ride_potion_value": 0.1
+    },
+    {
+      "name": "Luxury Apartments",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.003,
+      "id": "68e1ee9d44a655a9099bc1d6",
+      "ride_potion_value": 0.45
+    },
+    {
+      "name": "Mansion",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.0025,
+      "id": "68e511c107c3fcbaa65f19cd",
+      "ride_potion_value": 0.35
+    },
+    {
+      "name": "Mermaid Mansion",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.0225,
+      "id": "68e12e261b26f21c101afa85",
+      "ride_potion_value": 3.2
+    },
+    {
+      "name": "Millionaire Mansion",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.025,
+      "id": "68e12e261b26f21c101afa84",
+      "ride_potion_value": 3.6
+    },
+    {
+      "name": "Modern Mansion",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.01,
+      "id": "68e12e261b26f21c101afa82",
+      "ride_potion_value": 1.45
+    },
+    {
+      "name": "Monster Mansion",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0035,
+      "id": "6ab6a84c27f127cc0e89151f",
+      "ride_potion_value": 0.5
+    },
+    {
+      "name": "Mountain House",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.001,
+      "id": "68e1eea944a655a9099bc1d8",
+      "ride_potion_value": 0.15
+    },
+    {
+      "name": "Party House",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.00125,
+      "id": "68e50c9807c3fcbaa65f19c0",
+      "ride_potion_value": 0.2
+    },
+    {
+      "name": "Pirate Ship House",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.0065,
+      "id": "68e510f807c3fcbaa65f19cc",
+      "ride_potion_value": 0.95
+    },
+    {
+      "name": "Racetrack House",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0006,
+      "id": "68e50ead07c3fcbaa65f19c6",
+      "ride_potion_value": 0.1
+    },
+    {
+      "name": "Royal Palace",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0009,
+      "id": "68e50e0b07c3fcbaa65f19c3",
+      "ride_potion_value": 0.15
+    },
+    {
+      "name": "Ruler's Castle",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.0175,
+      "id": "68e12e261b26f21c101afa8e",
+      "ride_potion_value": 2.5
+    },
+    {
+      "name": "Safari Home",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0007,
+      "id": "68e5100e07c3fcbaa65f19cb",
+      "ride_potion_value": 0.1
+    },
+    {
+      "name": "Sandbox Island",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.0007,
+      "id": "68e50e7607c3fcbaa65f19c5",
+      "ride_potion_value": 0.1
+    },
+    {
+      "name": "Scary House",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": 0.001,
+      "id": "68e50f6b07c3fcbaa65f19ca",
+      "ride_potion_value": 0.15
+    },
+    {
+      "name": "Schoolhouse Home",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.015,
+      "id": "68e12e261b26f21c101afa8a",
+      "ride_potion_value": 2.15
+    },
+    {
+      "name": "Soccer Stadium",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.01,
+      "id": "68e12e261b26f21c101afa8d",
+      "ride_potion_value": 1.45
+    },
+    {
+      "name": "Space Fleet House",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.0275,
+      "id": "68e12e261b26f21c101afa88",
+      "ride_potion_value": 3.95
+    },
+    {
+      "name": "Toyshop House",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.0275,
+      "id": "68e12e261b26f21c101afa81",
+      "ride_potion_value": 3.95
     }
   ],
   "source": {
