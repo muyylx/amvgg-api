@@ -1,0 +1,93 @@
+{
+  "updated_at": "2026-12-08T20:27:56.347446+00:00",
+  "counts": {
+    "pets": 2,
+    "food": 1,
+    "accessories": 1,
+    "gifts": 1,
+    "total": 5
+  },
+  "pets": [
+    {
+      "name": "Bat Dragon",
+      "rarity": null,
+      "demand": "High",
+      "price_unit": "Value",
+      "base_value": 5.64,
+      "forms": {
+        "Normal": 5.64,
+        "R": 5.575,
+        "F": 5.575,
+        "FR": 5.575,
+        "N": 13.5,
+        "NR": 13.05,
+        "NF": 13.1,
+        "NFR": 12.85,
+        "M": 41.05,
+        "MR": 36.75,
+        "MF": 36.85,
+        "MFR": 36.55
+      },
+      "estimated_forms": []
+    },
+    {
+      "name": "Poodle",
+      "rarity": null,
+      "demand": "Low",
+      "price_unit": "Value",
+      "base_value": null,
+      "forms": {
+        "Normal": 0.002484,
+        "R": 0.002609,
+        "F": 0.002857,
+        "FR": 0.003,
+        "N": 0.004141,
+        "NR": 0.004348,
+        "NF": 0.004762,
+        "NFR": 0.005,
+        "M": 0.008282,
+        "MR": 0.008696,
+        "MF": 0.009524,
+        "MFR": 0.01
+      },
+      "estimated_forms": [
+        "Normal",
+        "R",
+        "F",
+        "N",
+        "NR",
+        "NF",
+        "M",
+        "MR",
+        "MF"
+      ]
+    }
+  ],
+  "food": [
+    {
+      "name": "Water Walking Potion",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.24
+    }
+  ],
+  "accessories": [
+    {
+      "name": "Panda Cap",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 8.5
+    }
+  ],
+  "gifts": [
+    {
+      "name": "Premium Monkey Box",
+      "rarity": null,
+      "demand": "Medium",
+      "price_unit": "Value",
+      "base_value": 0.175
+    }
+  ]
+}
