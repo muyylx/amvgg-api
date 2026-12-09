@@ -49,7 +49,7 @@ load.d = (exports, descriptors) => {
   }
 };
 const page = readAsset(
-  'page-fa566ca64e80328a.js', 'fddb6c2ef248ca4be0924a84d9f6a9fc0671fe588bb3755310f56c2b2e75fd91'
+  'page-db4bbc369e72cdeb.js', '007e27723c597b312e83cedecbdef889ae276bfa8a5e0ad3136a49065aca7665'
 );
 const derived = page.match(/eD=\(0,l.useCallback\)\((.*?)\,\[w\]\),eI=/s)[1];
 const price = page.match(/eB=\(0,l.useCallback\)\((.*?)\,\[_,eD\]\),eR=/s)[1];

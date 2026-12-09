@@ -5,9 +5,9 @@ import re
 from decimal import Decimal, ROUND_HALF_UP
 from hashlib import sha256
 
-CALCULATOR_ASSET = "static/chunks/app/calculator/page-fa566ca64e80328a.js"
+CALCULATOR_ASSET = "static/chunks/app/calculator/page-db4bbc369e72cdeb.js"
 DECIMAL_ASSET = "static/chunks/7919-b73c5343db844c93.js"
-RULES_ASSET = re.compile(rb"static/chunks/6291-[0-9a-f]+\.js")
+RULES_ASSET = re.compile(rb"static/chunks/8385-[0-9a-f]+\.js")
 FORM_FIELDS = {
     "Normal": "npRegularValue", "R": "rValue", "F": "fValue", "FR": "regularValue",
     "N": "npNeonValue", "NR": "nrValue", "NF": "nfValue", "NFR": "neonValue",
@@ -76,7 +76,7 @@ CURRENCY_LITERALS = (
     rb'"ridePotion"===e\?(\d+(?:\.\d+)?):"frostDragon"===e\?o:1',
     rb'b=e=>\{let t=(\d+(?:\.\d+)?)\*e,a=Math\.abs\(t\)',
 )
-RULES_WITHOUT_RATES = "7cc768a12a4f64e7fb393c4d79a46b7c09abb995364850cd397e704b6565b17e"
+RULES_WITHOUT_RATES = "74b9cc5133d98ee964a7f0a96cb8472ac2a3e6986327b788779a0002a81de647"
 
 
 def read_currency(bundle: bytes, source: str) -> dict:
