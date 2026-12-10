@@ -117,6 +117,7 @@ for (let offset = 0; offset < raw.length; offset += 18) {
   const exchange = [];
   for (const [index, row] of raw.slice(offset, offset + 18).entries()) {
     const pet = pets.get(row.id);
+    assert.equal(pet.name,row.name,'pet name '+row.id);
     assert.deepEqual(Object.keys(pet.forms), forms);
     assert.deepEqual(Object.keys(pet.ride_potion_forms), forms);
     for (const code of forms) {
@@ -150,6 +151,7 @@ for (const [category, key] of Object.entries(categories)) {
   for (const row of catalog[key]) {
     const item = items.get(row.id);
     const expected = evaluate(row, 'remove', {});
+    assert.equal(item.name,row.name,'item name '+row.id);
     assert.notEqual(expected,null,'Missing non-pet original price '+row.id);
     assert.notEqual(expected,undefined,'Missing non-pet original price '+row.id);
     distance(item.base_value,Number(expected),'base',row.id+' '+row.name+' Baseless');
@@ -159,6 +161,17 @@ for (const [category, key] of Object.entries(categories)) {
     allPairs.push([item.base_value, expected, item.ride_potion_value]);
     pairNames.push({id:row.id,name:row.name,form:'Normal',category});
   }
+}
+if(process.env.ITEM_REPORT){
+  const records=allPairs.map((pair,i)=>{
+    const identity=pairNames[i];
+    const exported=snapshot[identity.category].find(x=>x.id===identity.id);
+    const source=identity.category==='pets'?exported.price_sources?.[identity.form]??exported.price_sources?.forms?.[identity.form]??null:null;
+    return {...identity,original_base:Number(pair[1]),exported_base:pair[0],
+      original_converted:Number(units.M$(Number(pair[1]))),exported_converted:pair[2],
+      provenance:source,result:'equal'};
+  });
+  fs.writeFileSync(process.env.ITEM_REPORT,JSON.stringify({base:'Baseless',converted:'Ride Potion',records}));
 }
 const petTrades = trades.slice();
 for (let offset = 0; offset < otherItems.length; offset += 3) {
