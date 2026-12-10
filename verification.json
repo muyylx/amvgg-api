@@ -1,0 +1,72 @@
+{
+  "report_version": 2,
+  "verification_status": "passed",
+  "sha256": "e601ddaeb2509b9c46c6d3b1648480878b7dfe578438bf7ca2e1f9d9007f751e",
+  "bytes": 1708136,
+  "checked_at": "2026-12-10T21:22:20.808794+00:00",
+  "source": {
+    "catalog": "https://amvgg.com/calculator",
+    "calculator": "https://amvgg.com/_next/static/chunks/app/calculator/page-db4bbc369e72cdeb.js",
+    "rules": "https://amvgg.com/_next/static/chunks/8385-dde5a58b940a7d9a.js",
+    "item_timestamps": "https://amvgg.com/values/pets"
+  },
+  "currency": {
+    "base": "Baseless",
+    "units_per_baseless": {
+      "Baseless": 1,
+      "Ride Potion": 143,
+      "Frost": 0.547945205479452
+    },
+    "frost_in_baseless": 1.825,
+    "source": "https://amvgg.com/_next/static/chunks/8385-dde5a58b940a7d9a.js"
+  },
+  "counts": {
+    "pets": 809,
+    "food": 53,
+    "accessories": 251,
+    "gifts": 43,
+    "eggs": 44,
+    "strollers": 76,
+    "vehicles": 199,
+    "toys": 150,
+    "stickers": 110,
+    "houses": 38,
+    "total": 1773
+  },
+  "price_revision": "f6f7a91500c2f82ccaa3a084bd9bfa847a5b9481bda1c55aaf537600169695d6",
+  "metadata_revision": "126edd1c2a3bf030e8ed562acf95960479114431b94202454f9490c9b36cda45",
+  "etag": "W/\"f6f7a91500c2f82ccaa3a084bd9bfa847a5b9481bda1c55aaf537600169695d6-126edd1c2a3bf030e8ed562acf95960479114431b94202454f9490c9b36cda45\"",
+  "schema_version": "2.1",
+  "formula_version": "amvgg-74b9cc5133d98ee964a7f0a96cb8472ac2a3e6986327b788779a0002a81de647",
+  "api_version": "3.1",
+  "worker_version": "3.2.1",
+  "item_verification": {
+    "checks": 10672,
+    "mismatch": 0,
+    "unknown": 0,
+    "maxBaseAbs": 0,
+    "maxBaseRel": 0,
+    "maxDisplayAbs": 0,
+    "maxDisplayRel": 0,
+    "currency": {
+      "Baseless": 1,
+      "Ride Potion": 143,
+      "Frost": 0.547945205479452
+    }
+  },
+  "trade_verification": null,
+  "worker_body_sha256": "e601ddaeb2509b9c46c6d3b1648480878b7dfe578438bf7ca2e1f9d9007f751e",
+  "verification_coverage": {
+    "individual_prices": "passed",
+    "trade_components": "not_run",
+    "extended_100000_trade_audit": "not_run",
+    "extended_audit_on_same_candidate": false,
+    "worker_mock_origin": "passed",
+    "worker_live_authenticated": "not_run",
+    "original_ui_profit_wfl": "not_verified"
+  },
+  "scope": "Exact verified candidate bytes through repository Worker with mocked origin; not a live authenticated HTTP request",
+  "ui_profit_and_wfl": "not_independently_verified",
+  "run_id": "48650541790",
+  "generator_commit": "eca02d912372462f5be543ef52e79ea4c1960003"
+}
