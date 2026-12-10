@@ -101,6 +101,15 @@ assert.deepEqual(actualFormulaCases, formulaCases.map(row => forms.map(code => N
 const raw = catalog.pets;
 const trades = [];
 const allPairs = [];
+const pairNames = [];
+let maxBaseAbs=0,maxBaseRel=0,maxDisplayAbs=0,maxDisplayRel=0;
+function distance(actual,expected,kind,label){
+  if(actual===null||expected===null){assert.equal(actual,expected,label);return;}
+  const abs=Math.abs(actual-expected),rel=expected===0?(abs===0?0:Infinity):abs/Math.abs(expected);
+  if(kind==='base'){maxBaseAbs=Math.max(maxBaseAbs,abs);maxBaseRel=Math.max(maxBaseRel,rel);}else{maxDisplayAbs=Math.max(maxDisplayAbs,abs);maxDisplayRel=Math.max(maxDisplayRel,rel);}
+  if(actual!==expected)console.error('PRICE_MISMATCH '+JSON.stringify({label,kind,actual,expected,abs,rel}));
+  assert.equal(actual,expected,label);
+}
 assert.equal(pets.size, raw.length);
 assert.equal(snapshot.counts.pets, pets.size);
 let count = 0;
@@ -113,10 +122,11 @@ for (let offset = 0; offset < raw.length; offset += 18) {
     for (const code of forms) {
       const expected = evaluate({...row, type: code === 'Normal' ? '' : code.toLowerCase()}, 'remove', {});
       const price = expected == null ? null : Number(expected);
-      assert.equal(pet.forms[code], price, `${row.name} ${code} Baseless`);
-      assert.equal(pet.ride_potion_forms[code], price === null ? null : Number(units.M$(price)),
-        `${row.name} ${code} Ride Pot`);
+      const label=`${row.id} ${row.name} ${code}`;
+      distance(pet.forms[code], price, 'base', label+' Baseless');
+      distance(pet.ride_potion_forms[code], price===null?null:Number(units.M$(price)), 'display', label+' Ride Potion');
       allPairs.push([pet.forms[code], expected, pet.ride_potion_forms[code]]);
+      pairNames.push({id:row.id,name:row.name,form:code,category:'pets'});
       count++;
     }
     const code = forms[(offset + index) % forms.length];
@@ -140,11 +150,14 @@ for (const [category, key] of Object.entries(categories)) {
   for (const row of catalog[key]) {
     const item = items.get(row.id);
     const expected = evaluate(row, 'remove', {});
-    assert.equal(item.base_value, Number(expected), `${row.name} Baseless`);
-    assert.equal(item.ride_potion_value, Number(units.M$(Number(expected))), `${row.name} Ride Pot`);
+    assert.notEqual(expected,null,'Missing non-pet original price '+row.id);
+    assert.notEqual(expected,undefined,'Missing non-pet original price '+row.id);
+    distance(item.base_value,Number(expected),'base',row.id+' '+row.name+' Baseless');
+    distance(item.ride_potion_value,Number(units.M$(Number(expected))),'display',row.id+' '+row.name+' Ride Potion');
     itemChecks++;
     otherItems.push([item.base_value, expected]);
     allPairs.push([item.base_value, expected, item.ride_potion_value]);
+    pairNames.push({id:row.id,name:row.name,form:'Normal',category});
   }
 }
 const petTrades = trades.slice();
@@ -208,6 +221,7 @@ for (const [label, key] of Object.entries({Baseless:'baseless', 'Ride Potion':'r
 }
 console.log(`${raw.length} pets, ${count} forms, ${itemChecks} other items, ${trades.length} trade sums, ${edges.length} rounding cases, ${formulaCases.length * forms.length} formula cases.`);
 
+console.log('ITEM_PARITY '+JSON.stringify({checks:count+itemChecks,mismatch:0,unknown:allPairs.filter(p=>p[0]===null).length,maxBaseAbs,maxBaseRel,maxDisplayAbs,maxDisplayRel,currency:snapshot.currency.units_per_baseless}));
 // Seeded differential exercise: original item evaluator + original display module
 // vs independent Python Decimal accumulation and exported JSON prices.
 // This is not a claim about the unextracted React profit/percentage UI.
@@ -218,7 +232,9 @@ if (process.env.PARITY_STRESS === '1') {
   assert.equal(complete.length, allPairs.length, 'Unknown forms need explicit handling; do not substitute zero');
   const N = 100000, batch = 1000;
   let wrongOld = 0, tested = 0, sumMismatch = 0, displayMismatch = 0;
-  let example = null;
+  let example = null,maxOldAbs=0,maxOldRel=0,maxNewAbs=0,maxNewRel=0,orderMismatch=0,maxOrderAbs=0,oldWorst=null;
+  const sorted=complete.map((p,i)=>i).sort((a,b)=>complete[a][0]-complete[b][0]);
+  const min=sorted[0],max=sorted.at(-1);
   const pool = complete.map(p => p[0]);
   for (let offset = 0; offset < N; offset += batch) {
     const samples = [];
@@ -230,6 +246,7 @@ if (process.env.PARITY_STRESS === '1') {
         const len = j % 7 === 0 ? 18 : j % 7 === 1 ? 1 : random(19);
         const same = random(complete.length);
         const indices = Array.from({length:len}, () => j % 7 === 0 ? same : random(complete.length));
+        if(j%29===0&&indices.length>1){indices[0]=min;indices[1]=max;}
         let sequential = 0, precise = new Big(0), old = new Big(0);
         for (const idx of indices) {
           const p = complete[idx];
@@ -238,7 +255,15 @@ if (process.env.PARITY_STRESS === '1') {
           old = old.plus(p[2]);
         }
         const result = [sequential, precise.toNumber(), Number(units.M$(sequential)), old.toNumber()];
-        if (result[2] !== result[3]) wrongOld++;
+        if (result[2] !== result[3]) {
+          wrongOld++;
+          const abs=Math.abs(result[2]-result[3]),rel=result[2]===0?null:abs/Math.abs(result[2]);
+          if(abs>maxOldAbs){maxOldAbs=abs;oldWorst={items:indices.map(i=>pairNames[i]),expected:result[2],actual:result[3]};}
+          if(rel!==null)maxOldRel=Math.max(maxOldRel,rel);
+        }
+        let reversed=0;
+        for(const idx of [...indices].reverse())reversed=new Big(reversed).plus(complete[idx][1]).toNumber();
+        if(reversed!==sequential){orderMismatch++;maxOrderAbs=Math.max(maxOrderAbs,Math.abs(reversed-sequential));}
         sides.push(indices);results.push(result);
       }
       samples.push(sides);oracle.push(results);
@@ -257,11 +282,13 @@ print(json.dumps([[[float(total),ride_potion_value(float(total),rate)] for total
         const [total,display]=actual[i][s], [seq,exact,expectedDisplay]=oracle[i][s];
         assert.equal(total,exact,'Decimal exported total vs original Big total');
         if(total!==seq)sumMismatch++;
-        if(display!==expectedDisplay){displayMismatch++;example??={indices:samples[i][s],total,seq,display,expectedDisplay};}
+        const abs=Math.abs(display-expectedDisplay),rel=expectedDisplay===0?0:abs/Math.abs(expectedDisplay);
+        maxNewAbs=Math.max(maxNewAbs,abs);maxNewRel=Math.max(maxNewRel,rel);
+        if(display!==expectedDisplay){displayMismatch++;example??={items:samples[i][s].map(k=>pairNames[k]),total,seq,display,expectedDisplay};}
       }
       tested++;
     }
   }
-  console.log('PARITY_STRESS '+JSON.stringify({trades:tested,sides:tested*2,itemPositions:complete.length,oldDisplaySumMismatch:wrongOld,sequentialBinary64TotalMismatch:sumMismatch,displayMismatch,example}));
+  console.log('PARITY_STRESS '+JSON.stringify({trades:tested,sides:tested*2,itemPositions:complete.length,oldDisplaySumMismatch:wrongOld,sequentialBinary64TotalMismatch:sumMismatch,displayMismatch,example,maxOldAbs,maxOldRel,maxNewAbs,maxNewRel,orderMismatch,maxOrderAbs,oldWorst}));
   assert.equal(displayMismatch,0,'Sequential original Big->Number vs independent Decimal displayed Ride Pot');
 }

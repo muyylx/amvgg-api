@@ -31,9 +31,10 @@ jobs:
           candidate=$(mktemp -d)
           cp values.json "$candidate/values.json"
           python3 -B scraper.py --raw-dir "$candidate" --output "$candidate/values.json"
-          node tests/verify_calculator.cjs "$candidate" "$candidate/values.json"
+          node tests/verify_calculator.cjs "$candidate" "$candidate/values.json" | tee "$candidate/oracle.log"
           python3 -B -c 'import sys; from pathlib import Path; p=Path(sys.argv[1]); assert p.stat().st_size <= 16*1024*1024; print("Candidate size:",p.stat().st_size)' "$candidate/values.json"
           CANDIDATE_JSON="$candidate/values.json" node --test tests/worker.test.mjs
+          node tests/publication_report.mjs "$candidate/values.json" "$candidate/oracle.log" "$candidate/verification.json"
 
   original-oracle-audit:
     runs-on: ubuntu-latest

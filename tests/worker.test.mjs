@@ -44,9 +44,19 @@ test('real catalogue, conditional requests, revision stability, validation, fall
     mode='304';await cron(w,env);assert.ok(conditionalSeen);
     mode='ok';d.updated_at=d.checked_at=new Date(Date.now()+1000).toISOString();upstreamTag='"up2"';await cron(w,env);
     const c=await w.fetch(req({'If-None-Match':tag}),env);assert.equal(c.status,304);assert.equal(c.headers.get('X-Data-Checked-At'),d.checked_at);assert.equal(c.headers.get('X-Price-Revision'),pr);
-    const good=clone(d);d.pets[0].forms.R+=1;await assert.rejects(cron(w,env),/INVALID_SCHEMA/);d=good;
+    const good=clone(d);
+    const rateOnly=clone(good);
+    rateOnly.currency.frost_in_baseless=good.currency.frost_in_baseless*2;
+    rateOnly.currency.units_per_baseless.Frost=1/rateOnly.currency.frost_in_baseless;
+    rateOnly.updated_at=rateOnly.checked_at=rateOnly.data_updated_at=new Date(Date.now()+2000).toISOString();
+    d=rateOnly;upstreamTag='"rate-only"';await cron(w,env);
+    const rateResponse=await w.fetch(req({'If-None-Match':tag}),env);
+    assert.equal(rateResponse.status,200);
+    assert.notEqual(rateResponse.headers.get('X-Price-Revision'),pr);
+    assert.equal((await rateResponse.json()).currency.frost_in_baseless,rateOnly.currency.frost_in_baseless);
+    d=clone(rateOnly);d.pets[0].forms.R+=1;await assert.rejects(cron(w,env),/INVALID_SCHEMA/);d=rateOnly;
     // Duplicate an ID across categories without changing numeric data.
-    const bad=clone(good);bad.food[0].id=bad.pets[0].id;d=bad;await assert.rejects(cron(w,env),/INVALID_SCHEMA/);d=good;
+    const bad=clone(rateOnly);bad.food[0].id=bad.pets[0].id;d=bad;await assert.rejects(cron(w,env),/INVALID_SCHEMA/);d=rateOnly;
     // Older, otherwise valid snapshot is not served or written.
     d=stamp(clone(good),Date.now()-10000);await assert.rejects(cron(w,env),/SOURCE_ROLLBACK/);d=good;
     // New process with expired fetch age attempts upstream, then uses reserve.
