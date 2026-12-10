@@ -10,9 +10,11 @@ import subprocess
 import sys
 import time
 from datetime import datetime, timezone
-from decimal import InvalidOperation
+from decimal import Decimal, InvalidOperation
 from pathlib import Path
 from tempfile import NamedTemporaryFile
+
+from integrity import strict_loads, strict_decoder, validate_snapshot, anomalies, price_map, validate_times, rate_changed
 
 from amvgg_rules import (
     CALCULATOR_ASSET,
@@ -40,7 +42,7 @@ CATEGORIES = {
     "houses": "houses",
 }
 CATALOG_PATH_OVERRIDES = {"accessories": "petwear"}
-DECODER = json.JSONDecoder()
+DECODER = strict_decoder()
 PUSH = re.compile(r"self\s*\.\s*__next_f\s*\.\s*push\s*\(\s*(?=\[)")
 ROW_ID = re.compile(rb"[0-9a-f]+:")
 SIZED_ROW = re.compile(rb"[TAOoUSsLlGgMmV]([0-9a-f]+),")
@@ -116,7 +118,7 @@ def flight_models(payload: bytes):
         line = payload[start:end].strip()
         position = end + 1
         if line.startswith((b"[", b"{")):
-            yield json.loads(line)
+            yield strict_loads(line)
 
 
 def flight_payload(payload: bytes) -> bytes:
@@ -187,6 +189,21 @@ def cross_check(category: str, rows: list, listed: dict) -> None:
     if ids != listed.keys():
         raise ValueError(f"{category} — состав калькулятора и раздела цен расходится")
     for row in rows:
+        reference = listed[row["id"]]
+        if row.get("name") != reference.get("name"):
+            raise ValueError(f"{category} — name mismatch for {row['id']}")
+        # Compare metadata when both sources explicitly provide it. Do not
+        # treat an omitted field as a conflicting value.
+        metadata = {"rarity", "demand"} | {
+            key for key in row.keys() & reference.keys() if key.casefold().endswith("demand")
+        }
+        for key in metadata:
+            if row.get(key) is not None and reference.get(key) is not None and row[key] != reference[key]:
+                raise ValueError(f"{category} — {key} mismatch for {row['id']}")
+        left_unit = row.get("price_unit") or row.get("unit")
+        right_unit = reference.get("price_unit") or reference.get("unit")
+        if left_unit is not None and right_unit is not None and left_unit != right_unit:
+            raise ValueError(f"{category} — currency mismatch for {row['id']}")
         field_names = ("value",)
         if category == "pets":
             field_names = ("category", "regularValue", "neonValue", "megaValue")
@@ -220,7 +237,7 @@ def normalize(row: dict, category: str, dates: dict, ride_rate: float) -> dict:
             or not {"regularValue", "neonValue", "megaValue"} <= row.keys()):
         raise ValueError(f"Изменилась схема цен калькулятора для {name}")
     history = dates.get(item_id, {})
-    forms, sources = {}, {}
+    forms, sources, exact_forms = {}, {}, {}
     for form in FORM_FIELDS:
         value, status, field = calculator_value(row, form)
         if value is not None and (not value.is_finite() or value < 0):
@@ -229,6 +246,9 @@ def normalize(row: dict, category: str, dates: dict, ride_rate: float) -> dict:
         if number is not None and (not math.isfinite(number) or (number == 0 and value != 0)):
             raise ValueError(f"Цена {name}, {form} выходит за допустимый диапазон")
         forms[form] = number
+        exact_forms[form] = str(value) if value is not None else None
+        if value is not None and Decimal(str(number)) != value:
+            print(f"[WARN] Decimal precision loss for {item_id} {form}", flush=True)
         timestamp = None
         if value is not None and row.get(field) is not None and history.get(field) == row[field]:
             timestamp = source_time(history)
@@ -239,8 +259,14 @@ def normalize(row: dict, category: str, dates: dict, ride_rate: float) -> dict:
         }
     item["base_value"] = forms["Normal"]
     item["forms"] = forms
+    item["exact_forms_decimal"] = exact_forms
     item["ride_potion_forms"] = {form: ride_potion_value(value, ride_rate) for form, value in forms.items()}
     item["ride_potion_value"] = item["ride_potion_forms"]["Normal"]
+    # Keep the original demand label, and expose only explicitly supplied fields.
+    item["demand_fields"] = {
+        key: val for key, val in row.items()
+        if key.casefold().endswith("demand") and isinstance(val, str) and val.strip()
+    }
     item["estimated_forms"] = []
     item["form_sources"] = sources
     return item
@@ -278,15 +304,19 @@ def collect(payload: bytes, ride_rate: float) -> dict:
     return categories
 
 
-def check_coverage(previous: dict, categories: dict) -> None:
+def check_coverage(previous: dict, categories: dict, approved_removals=()) -> None:
+    approved = set(approved_removals)
     for key, items in categories.items():
         old = previous.get(key, [])
         new_ids = {item["id"] for item in items}
         new_names = {item["name"] for item in items}
-        if len(items) < len(old) or any(
-            (item["id"] not in new_ids if "id" in item else item["name"] not in new_names) for item in old
-        ):
-            raise ValueError(f"{key} — источник вернул неполный каталог")
+        missing = [
+            item for item in old
+            if (item["id"] not in new_ids if "id" in item else item["name"] not in new_names)
+            and f'{key}:{item.get("id", "")}' not in approved
+        ]
+        if missing:
+            raise ValueError(f"{key} — пропали ID: {[item.get('id', item['name']) for item in missing]}")
     previous_pets = {pet.get("id"): pet for pet in previous.get("pets", []) if pet.get("id")}
     for pet in categories["pets"]:
         old_sources = previous_pets.get(pet["id"], {}).get("form_sources", {})
@@ -299,7 +329,7 @@ def check_coverage(previous: dict, categories: dict) -> None:
 
 def publication_data(snapshot: dict) -> dict:
     """Исключает изменения времени и ссылок, не влияющие на данные API."""
-    data = {key: value for key, value in snapshot.items() if key not in ("updated_at", "source", "currency", "pets")}
+    data = {key: value for key, value in snapshot.items() if key not in ("updated_at", "checked_at", "data_updated_at", "source", "currency", "pets")}
     data["currency"] = {key: value for key, value in snapshot.get("currency", {}).items() if key != "source"}
     data["pets"] = [
         {
@@ -342,10 +372,12 @@ def main() -> int:
     parser.add_argument("--output", type=Path, default=Path("values.json"))
     parser.add_argument("--raw-dir", type=Path)
     parser.add_argument("--debug", action="store_true")
+    parser.add_argument("--allow-removal", action="append", default=[], metavar="CATEGORY:ID",
+                        help="Allow only explicitly reviewed missing IDs for this run")
     args = parser.parse_args()
     try:
         try:
-            previous = json.loads(args.output.read_bytes())
+            previous = strict_loads(args.output.read_bytes())
         except FileNotFoundError:
             previous = {}
         if not isinstance(previous, dict):
@@ -373,11 +405,39 @@ def main() -> int:
             for file, content in raw_files.items():
                 file.write_bytes(content)
         categories = collect(payload, currency["units_per_baseless"]["Ride Potion"])
-        check_coverage(previous, categories)
+        flagged = anomalies(previous, categories, CATEGORIES)
+        changed_rate = rate_changed(previous.get("currency"), currency)
+        if flagged or changed_rate:
+            print(f"[WARN] {len(flagged)} unusual price changes; rate changed={changed_rate}; re-fetching both source pages", flush=True)
+            again = flight_payload(fetch(CALCULATOR_PATH))
+            again_rules = "/_next/" + currency_asset(again)
+            again_currency = read_currency(fetch(again_rules, javascript=True), BASE_URL + again_rules)
+            if again_currency != currency:
+                raise ValueError("Currency changed during anomaly confirmation")
+            confirmed = collect(again, currency["units_per_baseless"]["Ride Potion"])
+            if price_map(confirmed) != price_map(categories):
+                raise ValueError("Price catalog changed during anomaly confirmation; retry next run")
+            print("[INFO] Unusual prices confirmed by repeated source collection", flush=True)
+        if any(not any(token.startswith(key + ":") and token[len(key)+1:] for key in CATEGORIES)
+               for token in args.allow_removal):
+            raise ValueError("Invalid --allow-removal CATEGORY:ID")
+        check_coverage(previous, categories, args.allow_removal)
         counts = {category: len(items) for category, items in categories.items()}
         total = sum(counts.values())
+        checked_at = datetime.now(timezone.utc).isoformat()
         snapshot = {
-            "updated_at": datetime.now(timezone.utc).isoformat(),
+            "updated_at": checked_at,
+            "checked_at": checked_at,
+            "data_updated_at": checked_at,
+            "calculation": {
+                "base_unit": "Baseless",
+                "item_value": "base_value",
+                "pet_form_value": "forms",
+                "display_only_fields": ["ride_potion_value", "ride_potion_forms"],
+                "ride_potion_total": "sum_baseless_then_convert_and_round",
+                "unknown_price": "incomplete_trade_not_zero",
+                "item_date_meaning": "source_record_timestamp_not_last_verified",
+            },
             "counts": {**counts, "total": total},
             **categories,
             "source": {
@@ -389,10 +449,12 @@ def main() -> int:
             "currency": currency,
         }
         if previous and publication_data(previous) == publication_data(snapshot):
-            print(f"[INFO] Данные не изменились — {args.output}")
-        else:
-            write_snapshot(args.output, snapshot)
-            print(f"[INFO] Сохранён {args.output} — {total} предметов")
+            snapshot["data_updated_at"] = previous.get("data_updated_at", previous.get("updated_at", checked_at))
+            print(f"[INFO] Цены не изменились; проверка подтверждена — {args.output}")
+        validate_times(snapshot, previous)
+        validate_snapshot(snapshot, CATEGORIES, FORM_FIELDS, ride_potion_value)
+        write_snapshot(args.output, snapshot)
+        print(f"[INFO] Сохранён {args.output} — {total} предметов")
     except (OSError, ValueError, RuntimeError, InvalidOperation) as exc:
         print(f"[ERROR] {exc}")
         return 1

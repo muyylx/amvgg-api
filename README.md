@@ -1,6 +1,6 @@
 # amvgg-api
 
-`values.json` содержит текущие значения публичного калькулятора AMVGG в Baseless. Запуск вручную: `python3 scraper.py`. GitHub Actions проверяет AMVGG каждый час на 7-й минуте по UTC и публикует файл при изменении данных.
+`values.json` содержит текущие значения публичного калькулятора AMVGG в Baseless. Запуск вручную: `python3 scraper.py`. GitHub Actions проверяет AMVGG каждый час на 7-й минуте по UTC и публикует файл после успешной проверки данных.
 
 У питомцев есть стабильный `id`, 12 числовых или пустых значений в `forms` и сведения о каждом значении в `form_sources`. Статус `source` означает прямое поле калькулятора, `calculated` означает результат его формулы, `unknown` соответствует `null`. Поле `estimated_forms` сохранено для совместимости. `base_value` у питомцев соответствует `Normal`. Время в `form_sources` относится к обновлению исходной записи на странице Pets, если найдено совпадающее поле. Корневое `updated_at` относится к публикации снимка.
 
@@ -26,4 +26,16 @@ node tests/verify_calculator.cjs "$reference" "$reference/values.json"
 
 Тест сверяет хеши эталонных файлов, запускает функции опубликованного калькулятора локально и сравнивает каждую форму по ID питомца. Дополнительно он сверяет цены остальных предметов, суммы обменов до 18 предметов, валютные коэффициенты, всю таблицу множителей и пограничные случаи округления. Эталонные хеши относятся к проверенной версии калькулятора. Валютный файл может обновляться автоматически при изменении только числовых курсов.
 
-Перед публикацией GitHub Actions собирает кандидат во временной папке и сверяет его с оригинальными функциями AMVGG. Сборщик читает данные из публичной HTML-страницы калькулятора. Состав и поля цен сверяются по ID с отдельной HTML-страницей каждой категории. Если проверка выявит расхождение, новый файл не публикуется. Изменение только отметок времени или ссылок на источник не создаёт коммит.
+Перед публикацией GitHub Actions собирает кандидат во временной папке и сверяет его с оригинальными функциями AMVGG. Сборщик читает данные из публичной HTML-страницы калькулятора. Состав и поля цен сверяются по ID с отдельной HTML-страницей каждой категории. Если проверка выявит расхождение, новый файл не публикуется. Успешная проверка без изменения цен создаёт коммит метаданных актуальности.
+
+## API freshness and computation contract
+
+Successful verified checks now publish `updated_at` and `checked_at` even when values are unchanged; `data_updated_at` preserves the last content-change time. A metadata-only commit is expected. The `calculation` object explicitly distinguishes calculation values from display-only Ride Pot fields. Pet `demand_fields` exposes original string-valued demand keys without guessing their semantics; `demand` remains unchanged. Do not map Decent to a different label without source verification.
+
+A genuine source deletion can be accepted only after review using `python3 scraper.py --allow-removal CATEGORY:ID` (repeat the option for each ID). The independent category cross-check still runs. All other unexpected deletions remain blocked. The scheduled workflow does not automatically authorize removals.
+
+## Additional publication safeguards
+
+The obsolete values_collector.py is disabled; it cannot write any catalog. Duplicate JSON keys and non-standard numeric constants are rejected during source and prior-snapshot parsing. The final validator enforces the existing Worker schema and display conversion. Price changes of at least 5× (or nonzero-to-zero transitions) cause a second full source collection; stable prices are accepted, not capped. Source metadata is republished on every successful check even when the price-comparison projection excludes timestamps. Missing metadata is not invented. An older per-form timestamp is a source record timestamp, not evidence of an obsolete price. Cross-source metadata comparison is limited to fields explicitly present on both pages. Trade difference regression checks base-unit arithmetic only; original profit-percent UI is not verified.
+
+Currency-only changes also trigger a second fetch. Coordinated moves of 10% or more affecting at least 10% of comparable items (minimum 20 distinct IDs) trigger confirmation. Clock rollback, inconsistent timestamps and dates more than five minutes in the future are rejected. Exact decimal form strings are retained alongside unchanged numeric fields for clients that support decimal arithmetic. The PR workflow generates a temporary candidate from live source and executes the existing original-calculator verifier without pushing values. Unknown pet prices remain blocked by the current numeric Worker contract; a coordinated API/client migration is needed before publishing null pet forms.

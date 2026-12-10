@@ -70,6 +70,27 @@ class IntegrityTests(unittest.TestCase):
         self.assertEqual(ride_potion_value(0.002, 143), 0.3)
         self.assertEqual(ride_potion_value(0.004, 143), 0.55)
 
+    def test_fire_horse_apple_rounds_only_trade_total(self):
+        from decimal import Decimal
+        total = sum([Decimal("0.0002")] * 18)
+        self.assertEqual(ride_potion_value(float(total), 143), 0.5)
+        self.assertEqual(ride_potion_value(0.0002, 143), 0.05)
+
+    def test_explicit_removal_only(self):
+        from scraper import CATEGORIES
+        previous = {key: [] for key in CATEGORIES}
+        current = {key: [] for key in CATEGORIES}
+        previous["food"] = [{"id": "a", "name": "A"}, {"id": "b", "name": "B"}]
+        current["food"] = [{"id": "b", "name": "B"}]
+        check_coverage(previous, current, ["food:a"])
+        with self.assertRaises(ValueError):
+            check_coverage(previous, current, ["food:b"])
+
+    def test_freshness_metadata_does_not_change_data(self):
+        old = {"updated_at": "old", "checked_at": "old", "data_updated_at": "old"}
+        new = {"updated_at": "new", "checked_at": "new", "data_updated_at": "old"}
+        self.assertEqual(publication_data(old), publication_data(new))
+
     def test_failed_save_preserves_file_and_cleans_partial_output(self):
         with tempfile.TemporaryDirectory() as directory:
             output = Path(directory) / "values.json"
@@ -89,3 +110,48 @@ class IntegrityTests(unittest.TestCase):
                 with patch("scraper.fetch", return_value=b"changed calculator"):
                     self.assertEqual(main(), 1)
             self.assertEqual(output.read_bytes(), original)
+
+class StrictPublicationTests(unittest.TestCase):
+    def test_duplicate_keys_and_constants(self):
+        from integrity import strict_loads
+        for raw in ('{"x":1,"x":1}', '{"x":{"y":1,"y":2}}', '{"x":NaN}'):
+            with self.subTest(raw=raw), self.assertRaises(ValueError):
+                strict_loads(raw)
+
+    def test_metadata_crosscheck(self):
+        row = {"id": "1", "name": "A", "value": 1, "demand": "Low"}
+        for patch in ({"name": "B"}, {"demand": "High"}):
+            with self.assertRaises(ValueError):
+                cross_check("food", [row], {"1": {**row, **patch}})
+
+    def test_anomaly_detection(self):
+        from integrity import anomalies
+        old = {"food": [{"id": "1", "base_value": 1}]}
+        for value, expected in ((6, True), (2, False), (0, True)):
+            new = {"food": [{"id": "1", "base_value": value}]}
+            self.assertEqual(bool(anomalies(old, new, ["food"])), expected)
+
+class CurrencyAndTimeTests(unittest.TestCase):
+    def test_rate_only(self):
+        from integrity import rate_changed
+        self.assertTrue(rate_changed({"units_per_baseless": {"Ride Potion": 143}},
+                                     {"units_per_baseless": {"Ride Potion": 144}}))
+        self.assertFalse(rate_changed(None, {"units_per_baseless": {"Ride Potion": 144}}))
+
+    def test_mass_shift(self):
+        from integrity import anomalies
+        old = {"food": [{"id": str(i), "base_value": 1} for i in range(30)]}
+        new = {"food": [{"id": str(i), "base_value": 1.2} for i in range(30)]}
+        self.assertEqual(len(anomalies(old, new, ["food"])), 30)
+
+    def test_time_order_and_rollback(self):
+        from integrity import validate_times
+        stamp = "2026-01-02T00:00:00+00:00"
+        data = {"updated_at": stamp, "checked_at": stamp, "data_updated_at": stamp}
+        self.assertTrue(validate_times(data))
+        with self.assertRaises(ValueError):
+            validate_times({**data, "data_updated_at": "2026-01-03T00:00:00+00:00"})
+        with self.assertRaises(ValueError):
+            validate_times(data, {"updated_at": "2026-01-03T00:00:00+00:00"})
+        with self.assertRaises(ValueError):
+            validate_times({key: "2099-01-01T00:00:00+00:00" for key in data})
