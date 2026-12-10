@@ -175,14 +175,17 @@ if (apple) {
   assert.equal(exportedSum.toNumber(), originalSum);
   tradeTotals.push(originalSum);
 }
-// Compare two-sided differences in the base unit, independent of formatting.
-for (let i = 1; i < tradeTotals.length; i++) {
-  const a = tradeTotals[i - 1], b = tradeTotals[i];
-  const actualA = trades[i - 1]?.reduce((s, [v]) => s.plus(v), new Big(0));
-  const actualB = trades[i]?.reduce((s, [v]) => s.plus(v), new Big(0));
-  if (actualA && actualB) {
-    assert.equal(actualB.minus(actualA).toNumber(), new Big(b).minus(a).toNumber());
-  }
+// Compare both sides using original item results, without assuming the UI's
+// profit convention or rounding. Percentage below is relative to the given side.
+const exactSum = (trade, side) => trade.reduce((sum, pair) => sum.plus(pair[side]), new Big(0));
+for (let i = 1; i < trades.length; i++) {
+  const actualA = exactSum(trades[i - 1], 0), actualB = exactSum(trades[i], 0);
+  const expectedA = exactSum(trades[i - 1], 1), expectedB = exactSum(trades[i], 1);
+  const actualDiff = actualB.minus(actualA), expectedDiff = expectedB.minus(expectedA);
+  assert.equal(actualDiff.toNumber(), expectedDiff.toNumber());
+  const actualPct = actualA.eq(0) ? null : actualDiff.div(actualA).times(100).toNumber();
+  const expectedPct = expectedA.eq(0) ? null : expectedDiff.div(expectedA).times(100).toNumber();
+  assert.equal(actualPct, expectedPct);
 }
 const rate = units.ji('ridePotion');
 const edges = [0, ...[0.00001, 0.0001, 0.001, 0.01, 0.025, 0.075, 0.125, 1.025]
