@@ -52,9 +52,9 @@ def fetch(path: str, *, javascript: bool = False) -> bytes:
         headers = ["--header", "Accept: application/javascript, text/javascript"]
         url = f"{BASE_URL}{path}"
     else:
-        media_types = (b"text/x-component",)
-        headers = ["--header", "RSC: 1", "--header", "Accept: text/x-component"]
-        url = f"{BASE_URL}{path}?_rsc=values"
+        media_types = (b"text/html",)
+        headers = ["--header", "Accept: text/html"]
+        url = f"{BASE_URL}{path}"
     command = [
         "curl", "-q", "--silent", "--show-error",
         "--connect-timeout", "4", "--max-time", "7",
@@ -74,8 +74,8 @@ def fetch(path: str, *, javascript: bool = False) -> bytes:
             status, _, headers = metadata.partition(b"\t")
             media, _, mitigation = headers.partition(b"\t")
             media = media.split(b";", 1)[0].strip().lower()
-            if mitigation.strip().lower() == b"challenge" or media == b"text/html":
-                raise ValueError(f"{path} — HTTP {status.decode()}, получена HTML-страница или челлендж")
+            if mitigation.strip().lower() == b"challenge":
+                raise ValueError(f"{path} — HTTP {status.decode()}, сервер вернул челлендж")
             if status in (b"401", b"403", b"429"):
                 raise ValueError(f"{path} — доступ ограничен, HTTP {status.decode()}")
             if result.returncode:
@@ -119,20 +119,23 @@ def flight_models(payload: bytes):
             yield json.loads(line)
 
 
+def flight_payload(payload: bytes) -> bytes:
+    text = payload.decode("utf-8")
+    chunks = []
+    for match in PUSH.finditer(text):
+        entry, end = DECODER.raw_decode(text, match.end())
+        if (isinstance(entry, list) and len(entry) == 2 and entry[0] == 1
+                and isinstance(entry[1], str) and text[end:].lstrip().startswith(")")):
+            chunks.append(entry[1])
+    if not chunks:
+        raise ValueError("В HTML-странице AMVGG отсутствуют данные каталога")
+    return "".join(chunks).encode("utf-8")
+
+
 def models(payload: bytes):
     if b"self.__next_f.push" in payload:
-        text = payload.decode("utf-8")
-        chunks = []
-        for match in PUSH.finditer(text):
-            entry, end = DECODER.raw_decode(text, match.end())
-            if text[end:].lstrip().startswith(")") and len(entry) == 2:
-                if entry[0] == 1 and isinstance(entry[1], str):
-                    chunks.append(entry[1])
-        if chunks:
-            yield from flight_models("".join(chunks).encode("utf-8"))
-            return
+        payload = flight_payload(payload)
     yield from flight_models(payload)
-
 
 def first_number(*candidates: object) -> float | None:
     for candidate in candidates:
@@ -168,7 +171,8 @@ def source_time(row: dict) -> str | None:
 def catalog_rows(category: str) -> dict:
     rows = {}
     price_field = "regularValue" if category == "pets" else "value"
-    for row in walk(fetch("/values/" + CATALOG_PATH_OVERRIDES.get(category, category))):
+    path = "/values/" + CATALOG_PATH_OVERRIDES.get(category, category)
+    for row in walk(flight_payload(fetch(path))):
         if not isinstance(row.get("id"), str) or not isinstance(row.get("name"), str) or price_field not in row:
             continue
         item_id = row["id"]
@@ -348,7 +352,7 @@ def main() -> int:
             raise ValueError("Прежний файл должен содержать объект JSON")
 
         print("[INFO] Загрузка публичного калькулятора AMVGG", flush=True)
-        payload = fetch(CALCULATOR_PATH)
+        payload = flight_payload(fetch(CALCULATOR_PATH))
         rules_path = "/_next/" + currency_asset(payload)
         bundle = fetch(rules_path, javascript=True)
         currency = read_currency(bundle, BASE_URL + rules_path)
