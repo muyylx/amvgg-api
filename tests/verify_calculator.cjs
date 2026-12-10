@@ -153,6 +153,20 @@ const tradeTotals = trades.map(trade => {
   assert.equal(actualTotal.toNumber(), expectedTotal);
   return expectedTotal;
 });
+// Regression: real trade with repeated identical items. Never sum display prices.
+const apple = snapshot.food.find(item => item.name === 'Fire Horse Apple');
+if (apple) {
+  const rawApple = catalog[categories.food].find(item => item.id === apple.id);
+  const original = evaluate(rawApple, 'remove', {});
+  let originalSum = 0;
+  let exportedSum = new Big(0);
+  for (let i = 0; i < 18; i++) {
+    originalSum = new Big(originalSum).plus(original).toNumber();
+    exportedSum = exportedSum.plus(apple.base_value);
+  }
+  assert.equal(exportedSum.toNumber(), originalSum);
+  tradeTotals.push(originalSum);
+}
 const rate = units.ji('ridePotion');
 const edges = [0, ...[0.00001, 0.0001, 0.001, 0.01, 0.025, 0.075, 0.125, 1.025]
   .flatMap(value => [value - 1e-15, value, value + 1e-15].map(price => price / rate))];

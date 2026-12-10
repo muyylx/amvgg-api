@@ -70,6 +70,24 @@ class IntegrityTests(unittest.TestCase):
         self.assertEqual(ride_potion_value(0.002, 143), 0.3)
         self.assertEqual(ride_potion_value(0.004, 143), 0.55)
 
+    def test_fire_horse_apple_rounds_only_trade_total(self):
+        from decimal import Decimal
+        total = sum([Decimal("0.0002")] * 18)
+        self.assertEqual(ride_potion_value(float(total), 143), 0.5)
+        self.assertEqual(ride_potion_value(0.0002, 143), 0.05)
+
+    def test_explicit_removal_only(self):
+        previous = {"food": [{"id": "a", "name": "A"}, {"id": "b", "name": "B"}]}
+        current = {"food": [{"id": "b", "name": "B"}]}
+        check_coverage(previous, current, ["food:a"])
+        with self.assertRaises(ValueError):
+            check_coverage(previous, current, ["food:b"])
+
+    def test_freshness_metadata_does_not_change_data(self):
+        old = {"updated_at": "old", "checked_at": "old", "data_updated_at": "old"}
+        new = {"updated_at": "new", "checked_at": "new", "data_updated_at": "old"}
+        self.assertEqual(publication_data(old), publication_data(new))
+
     def test_failed_save_preserves_file_and_cleans_partial_output(self):
         with tempfile.TemporaryDirectory() as directory:
             output = Path(directory) / "values.json"

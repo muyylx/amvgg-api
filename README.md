@@ -1,6 +1,6 @@
 # amvgg-api
 
-`values.json` содержит текущие значения публичного калькулятора AMVGG в Baseless. Запуск вручную: `python3 scraper.py`. GitHub Actions проверяет AMVGG каждый час на 7-й минуте по UTC и публикует файл при изменении данных.
+`values.json` содержит текущие значения публичного калькулятора AMVGG в Baseless. Запуск вручную: `python3 scraper.py`. GitHub Actions проверяет AMVGG каждый час на 7-й минуте по UTC и публикует файл после успешной проверки данных.
 
 У питомцев есть стабильный `id`, 12 числовых или пустых значений в `forms` и сведения о каждом значении в `form_sources`. Статус `source` означает прямое поле калькулятора, `calculated` означает результат его формулы, `unknown` соответствует `null`. Поле `estimated_forms` сохранено для совместимости. `base_value` у питомцев соответствует `Normal`. Время в `form_sources` относится к обновлению исходной записи на странице Pets, если найдено совпадающее поле. Корневое `updated_at` относится к публикации снимка.
 
@@ -26,4 +26,10 @@ node tests/verify_calculator.cjs "$reference" "$reference/values.json"
 
 Тест сверяет хеши эталонных файлов, запускает функции опубликованного калькулятора локально и сравнивает каждую форму по ID питомца. Дополнительно он сверяет цены остальных предметов, суммы обменов до 18 предметов, валютные коэффициенты, всю таблицу множителей и пограничные случаи округления. Эталонные хеши относятся к проверенной версии калькулятора. Валютный файл может обновляться автоматически при изменении только числовых курсов.
 
-Перед публикацией GitHub Actions собирает кандидат во временной папке и сверяет его с оригинальными функциями AMVGG. Сборщик читает данные из публичной HTML-страницы калькулятора. Состав и поля цен сверяются по ID с отдельной HTML-страницей каждой категории. Если проверка выявит расхождение, новый файл не публикуется. Изменение только отметок времени или ссылок на источник не создаёт коммит.
+Перед публикацией GitHub Actions собирает кандидат во временной папке и сверяет его с оригинальными функциями AMVGG. Сборщик читает данные из публичной HTML-страницы калькулятора. Состав и поля цен сверяются по ID с отдельной HTML-страницей каждой категории. Если проверка выявит расхождение, новый файл не публикуется. Успешная проверка без изменения цен создаёт коммит метаданных актуальности.
+
+## API freshness and computation contract
+
+Successful verified checks now publish `updated_at` and `checked_at` even when values are unchanged; `data_updated_at` preserves the last content-change time. A metadata-only commit is expected. The `calculation` object explicitly distinguishes calculation values from display-only Ride Pot fields. Pet `demand_fields` exposes original string-valued demand keys without guessing their semantics; `demand` remains unchanged. Do not map Decent to a different label without source verification.
+
+A genuine source deletion can be accepted only after review using `python3 scraper.py --allow-removal CATEGORY:ID` (repeat the option for each ID). The independent category cross-check still runs. All other unexpected deletions remain blocked. The scheduled workflow does not automatically authorize removals.

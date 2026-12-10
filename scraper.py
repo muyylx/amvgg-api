@@ -241,6 +241,11 @@ def normalize(row: dict, category: str, dates: dict, ride_rate: float) -> dict:
     item["forms"] = forms
     item["ride_potion_forms"] = {form: ride_potion_value(value, ride_rate) for form, value in forms.items()}
     item["ride_potion_value"] = item["ride_potion_forms"]["Normal"]
+    # Keep the original demand label, and expose only explicitly supplied fields.
+    item["demand_fields"] = {
+        key: val for key, val in row.items()
+        if key.casefold().endswith("demand") and isinstance(val, str) and val.strip()
+    }
     item["estimated_forms"] = []
     item["form_sources"] = sources
     return item
@@ -278,15 +283,19 @@ def collect(payload: bytes, ride_rate: float) -> dict:
     return categories
 
 
-def check_coverage(previous: dict, categories: dict) -> None:
+def check_coverage(previous: dict, categories: dict, approved_removals=()) -> None:
+    approved = set(approved_removals)
     for key, items in categories.items():
         old = previous.get(key, [])
         new_ids = {item["id"] for item in items}
         new_names = {item["name"] for item in items}
-        if len(items) < len(old) or any(
-            (item["id"] not in new_ids if "id" in item else item["name"] not in new_names) for item in old
-        ):
-            raise ValueError(f"{key} — источник вернул неполный каталог")
+        missing = [
+            item for item in old
+            if (item["id"] not in new_ids if "id" in item else item["name"] not in new_names)
+            and f'{key}:{item.get("id", "")}' not in approved
+        ]
+        if missing:
+            raise ValueError(f"{key} — пропали ID: {[item.get('id', item['name']) for item in missing]}")
     previous_pets = {pet.get("id"): pet for pet in previous.get("pets", []) if pet.get("id")}
     for pet in categories["pets"]:
         old_sources = previous_pets.get(pet["id"], {}).get("form_sources", {})
@@ -299,7 +308,7 @@ def check_coverage(previous: dict, categories: dict) -> None:
 
 def publication_data(snapshot: dict) -> dict:
     """Исключает изменения времени и ссылок, не влияющие на данные API."""
-    data = {key: value for key, value in snapshot.items() if key not in ("updated_at", "source", "currency", "pets")}
+    data = {key: value for key, value in snapshot.items() if key not in ("updated_at", "checked_at", "data_updated_at", "source", "currency", "pets")}
     data["currency"] = {key: value for key, value in snapshot.get("currency", {}).items() if key != "source"}
     data["pets"] = [
         {
@@ -342,6 +351,8 @@ def main() -> int:
     parser.add_argument("--output", type=Path, default=Path("values.json"))
     parser.add_argument("--raw-dir", type=Path)
     parser.add_argument("--debug", action="store_true")
+    parser.add_argument("--allow-removal", action="append", default=[], metavar="CATEGORY:ID",
+                        help="Allow only explicitly reviewed missing IDs for this run")
     args = parser.parse_args()
     try:
         try:
@@ -373,11 +384,24 @@ def main() -> int:
             for file, content in raw_files.items():
                 file.write_bytes(content)
         categories = collect(payload, currency["units_per_baseless"]["Ride Potion"])
-        check_coverage(previous, categories)
+        if any(not any(token.startswith(key + ":") and token[len(key)+1:] for key in CATEGORIES)
+               for token in args.allow_removal):
+            raise ValueError("Invalid --allow-removal CATEGORY:ID")
+        check_coverage(previous, categories, args.allow_removal)
         counts = {category: len(items) for category, items in categories.items()}
         total = sum(counts.values())
+        checked_at = datetime.now(timezone.utc).isoformat()
         snapshot = {
-            "updated_at": datetime.now(timezone.utc).isoformat(),
+            "updated_at": checked_at,
+            "checked_at": checked_at,
+            "data_updated_at": checked_at,
+            "calculation": {
+                "base_unit": "Baseless",
+                "item_value": "base_value",
+                "pet_form_value": "forms",
+                "display_only_fields": ["ride_potion_value", "ride_potion_forms"],
+                "ride_potion_total": "sum_baseless_then_convert_and_round",
+            },
             "counts": {**counts, "total": total},
             **categories,
             "source": {
@@ -389,10 +413,10 @@ def main() -> int:
             "currency": currency,
         }
         if previous and publication_data(previous) == publication_data(snapshot):
-            print(f"[INFO] Данные не изменились — {args.output}")
-        else:
-            write_snapshot(args.output, snapshot)
-            print(f"[INFO] Сохранён {args.output} — {total} предметов")
+            snapshot["data_updated_at"] = previous.get("data_updated_at", previous.get("updated_at", checked_at))
+            print(f"[INFO] Цены не изменились; проверка подтверждена — {args.output}")
+        write_snapshot(args.output, snapshot)
+        print(f"[INFO] Сохранён {args.output} — {total} предметов")
     except (OSError, ValueError, RuntimeError, InvalidOperation) as exc:
         print(f"[ERROR] {exc}")
         return 1
