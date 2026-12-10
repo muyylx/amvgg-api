@@ -34,3 +34,24 @@ jobs:
           node tests/verify_calculator.cjs "$candidate" "$candidate/values.json"
           python3 -B -c 'import sys; from pathlib import Path; p=Path(sys.argv[1]); assert p.stat().st_size <= 16*1024*1024; print("Candidate size:",p.stat().st_size)' "$candidate/values.json"
           CANDIDATE_JSON="$candidate/values.json" node --test tests/worker.test.mjs
+
+  original-oracle-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Independent read-only live calculator capture and 100000 trades
+        shell: bash
+        run: |
+          set -euo pipefail
+          candidate=$(mktemp -d)
+          PYTHONPATH=. python3 -B tests/capture_calculator.py "$candidate"
+          PARITY_STRESS=1 node tests/verify_calculator.cjs "$candidate" "$candidate/oracle-only.json"

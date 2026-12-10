@@ -215,8 +215,12 @@ def cross_check(category: str, rows: list, listed: dict) -> None:
             field_names = ("category", "regularValue", "neonValue", "megaValue")
             if row["category"] == 13:
                 field_names = ("category", *FORM_FIELDS.values())
-        if any(row.get(field) != listed[row["id"]].get(field) for field in field_names):
-            raise SourceMismatch(f"{category} — цена или категория {row['name']} расходится между страницами")
+        differences = {field: {"calculator": row.get(field), "value_list": reference.get(field)}
+                       for field in field_names if row.get(field) != reference.get(field)}
+        if differences:
+            raise SourceMismatch(f"{category} — {row['name']} ID={row['id']} "
+                                 f"source disagreement: {json.dumps(differences, ensure_ascii=False)}; "
+                                 f"value-list timestamp={source_time(reference)}")
 
 
 def normalize(row: dict, category: str, dates: dict, ride_rate: float) -> dict:
