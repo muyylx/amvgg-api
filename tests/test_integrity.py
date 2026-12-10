@@ -155,3 +155,19 @@ class CurrencyAndTimeTests(unittest.TestCase):
             validate_times(data, {"updated_at": "2026-01-03T00:00:00+00:00"})
         with self.assertRaises(ValueError):
             validate_times({key: "2099-01-01T00:00:00+00:00" for key in data})
+
+class CategoryAndClockTests(unittest.TestCase):
+    def test_category_cluster(self):
+        from integrity import anomalies
+        old = {"food": [{"id": str(i), "base_value": 1} for i in range(10)],
+               "pets": [{"id": "p"+str(i), "base_value": 1} for i in range(100)]}
+        new = {**old, "food": [{"id": str(i), "base_value": 1.2 if i < 3 else 1} for i in range(10)]}
+        self.assertEqual(len(anomalies(old, new, ["food", "pets"])), 3)
+
+    def test_120_seconds_clock_skew(self):
+        from datetime import datetime, timezone, timedelta
+        from integrity import validate_times
+        now = datetime(2026, 1, 1, tzinfo=timezone.utc)
+        stamp = (now + timedelta(seconds=121)).isoformat()
+        with self.assertRaises(ValueError):
+            validate_times({key: stamp for key in ("updated_at", "checked_at", "data_updated_at")}, now=now)
