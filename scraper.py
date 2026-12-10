@@ -14,6 +14,8 @@ from decimal import InvalidOperation
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
+from integrity import strict_loads, strict_decoder, validate_snapshot, anomalies, price_map
+
 from amvgg_rules import (
     CALCULATOR_ASSET,
     DECIMAL_ASSET,
@@ -40,7 +42,7 @@ CATEGORIES = {
     "houses": "houses",
 }
 CATALOG_PATH_OVERRIDES = {"accessories": "petwear"}
-DECODER = json.JSONDecoder()
+DECODER = strict_decoder()
 PUSH = re.compile(r"self\s*\.\s*__next_f\s*\.\s*push\s*\(\s*(?=\[)")
 ROW_ID = re.compile(rb"[0-9a-f]+:")
 SIZED_ROW = re.compile(rb"[TAOoUSsLlGgMmV]([0-9a-f]+),")
@@ -116,7 +118,7 @@ def flight_models(payload: bytes):
         line = payload[start:end].strip()
         position = end + 1
         if line.startswith((b"[", b"{")):
-            yield json.loads(line)
+            yield strict_loads(line)
 
 
 def flight_payload(payload: bytes) -> bytes:
@@ -187,6 +189,21 @@ def cross_check(category: str, rows: list, listed: dict) -> None:
     if ids != listed.keys():
         raise ValueError(f"{category} — состав калькулятора и раздела цен расходится")
     for row in rows:
+        reference = listed[row["id"]]
+        if row.get("name") != reference.get("name"):
+            raise ValueError(f"{category} — name mismatch for {row['id']}")
+        # Compare metadata when both sources explicitly provide it. Do not
+        # treat an omitted field as a conflicting value.
+        metadata = {"rarity", "demand"} | {
+            key for key in row.keys() & reference.keys() if key.casefold().endswith("demand")
+        }
+        for key in metadata:
+            if row.get(key) is not None and reference.get(key) is not None and row[key] != reference[key]:
+                raise ValueError(f"{category} — {key} mismatch for {row['id']}")
+        left_unit = row.get("price_unit") or row.get("unit")
+        right_unit = reference.get("price_unit") or reference.get("unit")
+        if left_unit is not None and right_unit is not None and left_unit != right_unit:
+            raise ValueError(f"{category} — currency mismatch for {row['id']}")
         field_names = ("value",)
         if category == "pets":
             field_names = ("category", "regularValue", "neonValue", "megaValue")
@@ -356,7 +373,7 @@ def main() -> int:
     args = parser.parse_args()
     try:
         try:
-            previous = json.loads(args.output.read_bytes())
+            previous = strict_loads(args.output.read_bytes())
         except FileNotFoundError:
             previous = {}
         if not isinstance(previous, dict):
@@ -384,6 +401,18 @@ def main() -> int:
             for file, content in raw_files.items():
                 file.write_bytes(content)
         categories = collect(payload, currency["units_per_baseless"]["Ride Potion"])
+        flagged = anomalies(previous, categories, CATEGORIES)
+        if flagged:
+            print(f"[WARN] {len(flagged)} unusual price changes; re-fetching both source pages", flush=True)
+            again = flight_payload(fetch(CALCULATOR_PATH))
+            again_rules = "/_next/" + currency_asset(again)
+            again_currency = read_currency(fetch(again_rules, javascript=True), BASE_URL + again_rules)
+            if again_currency != currency:
+                raise ValueError("Currency changed during anomaly confirmation")
+            confirmed = collect(again, currency["units_per_baseless"]["Ride Potion"])
+            if price_map(confirmed) != price_map(categories):
+                raise ValueError("Price catalog changed during anomaly confirmation; retry next run")
+            print("[INFO] Unusual prices confirmed by repeated source collection", flush=True)
         if any(not any(token.startswith(key + ":") and token[len(key)+1:] for key in CATEGORIES)
                for token in args.allow_removal):
             raise ValueError("Invalid --allow-removal CATEGORY:ID")
@@ -401,6 +430,8 @@ def main() -> int:
                 "pet_form_value": "forms",
                 "display_only_fields": ["ride_potion_value", "ride_potion_forms"],
                 "ride_potion_total": "sum_baseless_then_convert_and_round",
+                "unknown_price": "incomplete_trade_not_zero",
+                "item_date_meaning": "source_record_timestamp_not_last_verified",
             },
             "counts": {**counts, "total": total},
             **categories,
@@ -415,6 +446,7 @@ def main() -> int:
         if previous and publication_data(previous) == publication_data(snapshot):
             snapshot["data_updated_at"] = previous.get("data_updated_at", previous.get("updated_at", checked_at))
             print(f"[INFO] Цены не изменились; проверка подтверждена — {args.output}")
+        validate_snapshot(snapshot, CATEGORIES, FORM_FIELDS, ride_potion_value)
         write_snapshot(args.output, snapshot)
         print(f"[INFO] Сохранён {args.output} — {total} предметов")
     except (OSError, ValueError, RuntimeError, InvalidOperation) as exc:

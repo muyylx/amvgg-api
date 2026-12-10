@@ -107,3 +107,23 @@ class IntegrityTests(unittest.TestCase):
                 with patch("scraper.fetch", return_value=b"changed calculator"):
                     self.assertEqual(main(), 1)
             self.assertEqual(output.read_bytes(), original)
+
+class StrictPublicationTests(unittest.TestCase):
+    def test_duplicate_keys_and_constants(self):
+        from integrity import strict_loads
+        for raw in ('{"x":1,"x":1}', '{"x":{"y":1,"y":2}}', '{"x":NaN}'):
+            with self.subTest(raw=raw), self.assertRaises(ValueError):
+                strict_loads(raw)
+
+    def test_metadata_crosscheck(self):
+        row = {"id": "1", "name": "A", "value": 1, "demand": "Low"}
+        for patch in ({"name": "B"}, {"demand": "High"}):
+            with self.assertRaises(ValueError):
+                cross_check("food", [row], {"1": {**row, **patch}})
+
+    def test_anomaly_detection(self):
+        from integrity import anomalies
+        old = {"food": [{"id": "1", "base_value": 1}]}
+        for value, expected in ((6, True), (2, False), (0, True)):
+            new = {"food": [{"id": "1", "base_value": value}]}
+            self.assertEqual(bool(anomalies(old, new, ["food"])), expected)

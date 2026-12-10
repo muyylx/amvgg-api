@@ -55,6 +55,10 @@ const derived = page.match(/eD=\(0,l.useCallback\)\((.*?)\,\[w\]\),eI=/s)[1];
 const price = page.match(/eB=\(0,l.useCallback\)\((.*?)\,\[_,eD\]\),eR=/s)[1];
 Object.assign(context, {f: load(1017), y: load(36), w: load(134)});
 const evaluate = vm.runInContext(`const eD = ${derived}; (${price})`, context, {timeout: 1000});
+// Reject duplicate keys before JSON.parse can silently overwrite them.
+execFileSync('python3', ['-B', '-c',
+  'from integrity import strict_loads; import sys; from pathlib import Path; strict_loads(Path(sys.argv[1]).read_bytes())',
+  snapshotPath], {cwd: join(__dirname, '..')});
 const snapshot = JSON.parse(fs.readFileSync(snapshotPath, 'utf8'));
 const pets = new Map(snapshot.pets.map(pet => [pet.id, pet]));
 const [catalog, categories] = JSON.parse(execFileSync('python3', ['-B', '-c', `
@@ -115,7 +119,10 @@ for (let offset = 0; offset < raw.length; offset += 18) {
     }
     const code = forms[(offset + index) % forms.length];
     const expected = evaluate({...row, type: code === 'Normal' ? '' : code.toLowerCase()}, 'remove', {});
-    exchange.push([pet.forms[code] ?? 0, expected ?? 0]);
+    assert.notEqual(pet.forms[code], null, `Unknown price cannot enter a complete trade: ${row.id} ${code}`);
+    assert.notEqual(expected, null, `Unknown original price: ${row.id} ${code}`);
+    assert.notEqual(expected, undefined);
+    exchange.push([pet.forms[code], expected]);
     assert.equal(pet.ride_potion_value, pet.ride_potion_forms.Normal);
   }
   trades.push(exchange);
@@ -147,6 +154,7 @@ const tradeTotals = trades.map(trade => {
   let expectedTotal = 0;
   let actualTotal = new Big(0);
   for (const [actual, expected] of trade) {
+    assert.ok(Number.isFinite(actual) && expected != null, 'Incomplete trade must not be valued as zero');
     expectedTotal = new Big(expectedTotal).plus(expected).toNumber();
     actualTotal = actualTotal.plus(actual);
   }
@@ -166,6 +174,15 @@ if (apple) {
   }
   assert.equal(exportedSum.toNumber(), originalSum);
   tradeTotals.push(originalSum);
+}
+// Compare two-sided differences in the base unit, independent of formatting.
+for (let i = 1; i < tradeTotals.length; i++) {
+  const a = tradeTotals[i - 1], b = tradeTotals[i];
+  const actualA = trades[i - 1]?.reduce((s, [v]) => s.plus(v), new Big(0));
+  const actualB = trades[i]?.reduce((s, [v]) => s.plus(v), new Big(0));
+  if (actualA && actualB) {
+    assert.equal(actualB.minus(actualA).toNumber(), new Big(b).minus(a).toNumber());
+  }
 }
 const rate = units.ji('ridePotion');
 const edges = [0, ...[0.00001, 0.0001, 0.001, 0.01, 0.025, 0.075, 0.125, 1.025]
