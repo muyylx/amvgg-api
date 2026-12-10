@@ -63,6 +63,7 @@ def fetch(path: str, *, javascript: bool = False) -> bytes:
         "--connect-timeout", "4", "--max-time", "7",
         "--max-filesize", str(16 * 1024 * 1024),
         *headers,
+        "--header", "Cache-Control: no-cache",
         "--referer", f"{BASE_URL}/",
         "--write-out", "\n%{http_code}\t%{content_type}\t%header{cf-mitigated}\n",
         url,
@@ -401,7 +402,7 @@ def main() -> int:
                     if attempt == 2:
                         raise
                     print("[WARN] Source pages disagree; retrying complete snapshot", flush=True)
-                    time.sleep(attempt + 1)
+                    time.sleep((2, 5)[attempt])
 
         print("[INFO] Загрузка публичного калькулятора AMVGG", flush=True)
         payload, rules_path, bundle, currency, categories = collect_current()
