@@ -36,12 +36,16 @@ try{
   assert.equal(conditional.status,304);
   assert.equal((await conditional.arrayBuffer()).byteLength,0);
   assert.equal(upstreamRequests,1,'Unchanged local memo should not reload origin');
-  const result={report_version:1,verification_status:'passed',sha256:sha256(bytes),bytes:bytes.length,
+  const result={report_version:2,verification_status:'passed',sha256:sha256(bytes),bytes:bytes.length,
     checked_at:data.checked_at??data.updated_at,source:data.source,currency:data.currency,counts:data.counts,
     price_revision:res.headers.get('X-Price-Revision'),metadata_revision:res.headers.get('X-Metadata-Revision'),
     etag:tag,schema_version:res.headers.get('X-Schema-Version'),formula_version:res.headers.get('X-Formula-Version'),
     api_version:res.headers.get('X-API-Version'),worker_version:res.headers.get('X-Worker-Version'),
     item_verification:item,trade_verification:trade,worker_body_sha256:sha256(body),
+    verification_coverage:{individual_prices:'passed',trade_components:trade?'passed':'not_run',
+      extended_100000_trade_audit:trade?.trades===100000?'passed':'not_run',
+      extended_audit_on_same_candidate:trade?.trades===100000,
+      worker_mock_origin:'passed',worker_live_authenticated:'not_run',original_ui_profit_wfl:'not_verified'},
     scope:'Exact verified candidate bytes through repository Worker with mocked origin; not a live authenticated HTTP request',
     ui_profit_and_wfl:'not_independently_verified',run_id:process.env.GITHUB_RUN_ID??null,
     generator_commit:process.env.GITHUB_SHA??null};
