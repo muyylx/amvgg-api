@@ -10,11 +10,11 @@ import subprocess
 import sys
 import time
 from datetime import datetime, timezone
-from decimal import InvalidOperation
+from decimal import Decimal, InvalidOperation
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
-from integrity import strict_loads, strict_decoder, validate_snapshot, anomalies, price_map
+from integrity import strict_loads, strict_decoder, validate_snapshot, anomalies, price_map, validate_times, rate_changed
 
 from amvgg_rules import (
     CALCULATOR_ASSET,
@@ -237,7 +237,7 @@ def normalize(row: dict, category: str, dates: dict, ride_rate: float) -> dict:
             or not {"regularValue", "neonValue", "megaValue"} <= row.keys()):
         raise ValueError(f"Изменилась схема цен калькулятора для {name}")
     history = dates.get(item_id, {})
-    forms, sources = {}, {}
+    forms, sources, exact_forms = {}, {}, {}
     for form in FORM_FIELDS:
         value, status, field = calculator_value(row, form)
         if value is not None and (not value.is_finite() or value < 0):
@@ -246,6 +246,9 @@ def normalize(row: dict, category: str, dates: dict, ride_rate: float) -> dict:
         if number is not None and (not math.isfinite(number) or (number == 0 and value != 0)):
             raise ValueError(f"Цена {name}, {form} выходит за допустимый диапазон")
         forms[form] = number
+        exact_forms[form] = str(value) if value is not None else None
+        if value is not None and Decimal(str(number)) != value:
+            print(f"[WARN] Decimal precision loss for {item_id} {form}", flush=True)
         timestamp = None
         if value is not None and row.get(field) is not None and history.get(field) == row[field]:
             timestamp = source_time(history)
@@ -256,6 +259,7 @@ def normalize(row: dict, category: str, dates: dict, ride_rate: float) -> dict:
         }
     item["base_value"] = forms["Normal"]
     item["forms"] = forms
+    item["exact_forms_decimal"] = exact_forms
     item["ride_potion_forms"] = {form: ride_potion_value(value, ride_rate) for form, value in forms.items()}
     item["ride_potion_value"] = item["ride_potion_forms"]["Normal"]
     # Keep the original demand label, and expose only explicitly supplied fields.
@@ -402,8 +406,9 @@ def main() -> int:
                 file.write_bytes(content)
         categories = collect(payload, currency["units_per_baseless"]["Ride Potion"])
         flagged = anomalies(previous, categories, CATEGORIES)
-        if flagged:
-            print(f"[WARN] {len(flagged)} unusual price changes; re-fetching both source pages", flush=True)
+        changed_rate = rate_changed(previous.get("currency"), currency)
+        if flagged or changed_rate:
+            print(f"[WARN] {len(flagged)} unusual price changes; rate changed={changed_rate}; re-fetching both source pages", flush=True)
             again = flight_payload(fetch(CALCULATOR_PATH))
             again_rules = "/_next/" + currency_asset(again)
             again_currency = read_currency(fetch(again_rules, javascript=True), BASE_URL + again_rules)
@@ -446,6 +451,7 @@ def main() -> int:
         if previous and publication_data(previous) == publication_data(snapshot):
             snapshot["data_updated_at"] = previous.get("data_updated_at", previous.get("updated_at", checked_at))
             print(f"[INFO] Цены не изменились; проверка подтверждена — {args.output}")
+        validate_times(snapshot, previous)
         validate_snapshot(snapshot, CATEGORIES, FORM_FIELDS, ride_potion_value)
         write_snapshot(args.output, snapshot)
         print(f"[INFO] Сохранён {args.output} — {total} предметов")

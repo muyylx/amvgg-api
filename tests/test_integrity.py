@@ -77,8 +77,11 @@ class IntegrityTests(unittest.TestCase):
         self.assertEqual(ride_potion_value(0.0002, 143), 0.05)
 
     def test_explicit_removal_only(self):
-        previous = {"food": [{"id": "a", "name": "A"}, {"id": "b", "name": "B"}]}
-        current = {"food": [{"id": "b", "name": "B"}]}
+        from scraper import CATEGORIES
+        previous = {key: [] for key in CATEGORIES}
+        current = {key: [] for key in CATEGORIES}
+        previous["food"] = [{"id": "a", "name": "A"}, {"id": "b", "name": "B"}]
+        current["food"] = [{"id": "b", "name": "B"}]
         check_coverage(previous, current, ["food:a"])
         with self.assertRaises(ValueError):
             check_coverage(previous, current, ["food:b"])
@@ -127,3 +130,28 @@ class StrictPublicationTests(unittest.TestCase):
         for value, expected in ((6, True), (2, False), (0, True)):
             new = {"food": [{"id": "1", "base_value": value}]}
             self.assertEqual(bool(anomalies(old, new, ["food"])), expected)
+
+class CurrencyAndTimeTests(unittest.TestCase):
+    def test_rate_only(self):
+        from integrity import rate_changed
+        self.assertTrue(rate_changed({"units_per_baseless": {"Ride Potion": 143}},
+                                     {"units_per_baseless": {"Ride Potion": 144}}))
+        self.assertFalse(rate_changed(None, {"units_per_baseless": {"Ride Potion": 144}}))
+
+    def test_mass_shift(self):
+        from integrity import anomalies
+        old = {"food": [{"id": str(i), "base_value": 1} for i in range(30)]}
+        new = {"food": [{"id": str(i), "base_value": 1.2} for i in range(30)]}
+        self.assertEqual(len(anomalies(old, new, ["food"])), 30)
+
+    def test_time_order_and_rollback(self):
+        from integrity import validate_times
+        stamp = "2026-01-02T00:00:00+00:00"
+        data = {"updated_at": stamp, "checked_at": stamp, "data_updated_at": stamp}
+        self.assertTrue(validate_times(data))
+        with self.assertRaises(ValueError):
+            validate_times({**data, "data_updated_at": "2026-01-03T00:00:00+00:00"})
+        with self.assertRaises(ValueError):
+            validate_times(data, {"updated_at": "2026-01-03T00:00:00+00:00"})
+        with self.assertRaises(ValueError):
+            validate_times({key: "2099-01-01T00:00:00+00:00" for key in data})

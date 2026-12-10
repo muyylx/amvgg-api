@@ -1,7 +1,7 @@
 """Strict JSON and publication safeguards; no alteration of source prices."""
 import json
 import math
-from datetime import datetime
+from datetime import datetime, timezone, timedelta
 from decimal import Decimal
 
 def unique_pairs(pairs):
@@ -34,8 +34,7 @@ def validate_snapshot(data, categories, forms, ride_potion_value):
     require(set(counts) == set(categories) | {"total"}, "Category count keys")
     require(all(type(n) is int and n > 0 for n in counts.values()), "Invalid counts")
     require(counts["total"] == sum(counts[k] for k in categories), "Total mismatch")
-    for key in ("updated_at", "checked_at", "data_updated_at"):
-        require(datetime.fromisoformat(data[key]).tzinfo is not None, f"Invalid {key}")
+    validate_times(data)
     currency = data["currency"]
     rates = currency["units_per_baseless"]
     require(currency["base"] == "Baseless" and rates["Baseless"] == 1, "Invalid base currency")
@@ -71,7 +70,48 @@ def price_map(categories):
                 out[(cat, x["id"], form)] = v
     return out
 
+def rate_changed(old, new):
+    if not old:
+        return False
+    return any(old.get(k) != new.get(k) for k in ("units_per_baseless", "frost_in_baseless"))
+
+def validate_times(data, previous=None, now=None):
+    now = now or datetime.now(timezone.utc)
+    def parse(value):
+        dt = datetime.fromisoformat(value)
+        require(dt.tzinfo is not None, "Timestamp lacks timezone")
+        require(dt <= now + timedelta(minutes=5), "Future timestamp")
+        return dt
+    checked = parse(data["checked_at"])
+    require(parse(data["updated_at"]) == checked, "updated_at / checked_at mismatch")
+    updated = parse(data["data_updated_at"])
+    require(updated <= checked, "Data timestamp after verification")
+    if previous and previous.get("updated_at"):
+        last = parse(previous.get("checked_at", previous["updated_at"]))
+        last_data = parse(previous.get("data_updated_at", previous["updated_at"]))
+        require(last_data <= last, "Previous timestamps inconsistent")
+        require(checked >= last and updated >= last_data, "Timestamp rollback")
+    return True
+
 def anomalies(old, new, categories):
     a, b = price_map({k: old.get(k, []) for k in categories}), price_map({k: new.get(k, []) for k in categories})
-    return {k: v for k, v in b.items() if k in a and price(a[k]) and price(v)
-            and a[k] != v and (min(a[k], v) == 0 or max(a[k], v) >= 5 * min(a[k], v))}
+    flagged = {}
+    comparable = [k for k in b if k in a and price(a[k]) and price(b[k])]
+    up, down = [], []
+    for k in comparable:
+        x, y = a[k], b[k]
+        if x == y:
+            continue
+        if min(x, y) == 0 or max(x, y) >= 5 * min(x, y):
+            flagged[k] = y
+        if x > 0 and y >= 1.1 * x:
+            up.append(k)
+        elif x > 0 and y <= 0.9 * x:
+            down.append(k)
+    # Detect systematic moves across distinct items, not twelve forms of one pet.
+    item_count = len({k[:2] for k in comparable})
+    threshold = max(20, math.ceil(item_count * 0.10))
+    for group in (up, down):
+        if len({k[:2] for k in group}) >= threshold:
+            flagged.update({k: b[k] for k in group})
+    return flagged
