@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T15:50:04.587342+00:00",
+  "updated_at": "2026-12-10T16:57:23.897495+00:00",
   "counts": {
     "pets": 809,
     "food": 53,
@@ -819,98 +819,98 @@
       "rarity": null,
       "demand": "Medium",
       "price_unit": "Value",
-      "base_value": 0.98,
+      "base_value": 0.96,
       "id": "64f00a48ef49cbc891c5f427",
       "forms": {
-        "Normal": 0.98,
-        "R": 0.985,
-        "F": 0.985,
-        "FR": 0.99,
-        "N": 3.46,
-        "NR": 3.44,
-        "NF": 3.44,
-        "NFR": 3.44,
-        "M": 11.7,
-        "MR": 11.3,
-        "MF": 11.3,
-        "MFR": 11.25
+        "Normal": 0.96,
+        "R": 0.965,
+        "F": 0.965,
+        "FR": 0.97,
+        "N": 3.4,
+        "NR": 3.38,
+        "NF": 3.38,
+        "NFR": 3.38,
+        "M": 11.55,
+        "MR": 11.15,
+        "MF": 11.15,
+        "MFR": 11.1
       },
       "ride_potion_forms": {
-        "Normal": 140.15,
-        "R": 140.85,
-        "F": 140.85,
-        "FR": 141.55,
-        "N": 494.8,
-        "NR": 491.9,
-        "NF": 491.9,
-        "NFR": 491.9,
-        "M": 1673.1,
-        "MR": 1615.9,
-        "MF": 1615.9,
-        "MFR": 1608.75
+        "Normal": 137.3,
+        "R": 138.0,
+        "F": 138.0,
+        "FR": 138.7,
+        "N": 486.2,
+        "NR": 483.35,
+        "NF": 483.35,
+        "NFR": 483.35,
+        "M": 1651.65,
+        "MR": 1594.45,
+        "MF": 1594.45,
+        "MFR": 1587.3
       },
-      "ride_potion_value": 140.15,
+      "ride_potion_value": 137.3,
       "estimated_forms": [],
       "form_sources": {
         "Normal": {
           "status": "source",
           "field": "npRegularValue",
-          "updated_at": "2026-12-09T14:22:02.631000+00:00"
+          "updated_at": "2026-12-10T14:18:44.605000+00:00"
         },
         "R": {
           "status": "source",
           "field": "rValue",
-          "updated_at": "2026-12-09T14:22:02.631000+00:00"
+          "updated_at": "2026-12-10T14:18:44.605000+00:00"
         },
         "F": {
           "status": "source",
           "field": "fValue",
-          "updated_at": "2026-12-09T14:22:02.631000+00:00"
+          "updated_at": "2026-12-10T14:18:44.605000+00:00"
         },
         "FR": {
           "status": "source",
           "field": "regularValue",
-          "updated_at": "2026-12-09T14:22:02.631000+00:00"
+          "updated_at": "2026-12-10T14:18:44.605000+00:00"
         },
         "N": {
           "status": "source",
           "field": "npNeonValue",
-          "updated_at": "2026-12-09T14:22:02.631000+00:00"
+          "updated_at": "2026-12-10T14:18:44.605000+00:00"
         },
         "NR": {
           "status": "source",
           "field": "nrValue",
-          "updated_at": "2026-12-09T14:22:02.631000+00:00"
+          "updated_at": "2026-12-10T14:18:44.605000+00:00"
         },
         "NF": {
           "status": "source",
           "field": "nfValue",
-          "updated_at": "2026-12-09T14:22:02.631000+00:00"
+          "updated_at": "2026-12-10T14:18:44.605000+00:00"
         },
         "NFR": {
           "status": "source",
           "field": "neonValue",
-          "updated_at": "2026-12-09T14:22:02.631000+00:00"
+          "updated_at": "2026-12-10T14:18:44.605000+00:00"
         },
         "M": {
           "status": "source",
           "field": "npMegaValue",
-          "updated_at": "2026-12-09T14:22:02.631000+00:00"
+          "updated_at": "2026-12-10T14:18:44.605000+00:00"
         },
         "MR": {
           "status": "source",
           "field": "mrValue",
-          "updated_at": "2026-12-09T14:22:02.631000+00:00"
+          "updated_at": "2026-12-10T14:18:44.605000+00:00"
         },
         "MF": {
           "status": "source",
           "field": "mfValue",
-          "updated_at": "2026-12-09T14:22:02.631000+00:00"
+          "updated_at": "2026-12-10T14:18:44.605000+00:00"
         },
         "MFR": {
           "status": "source",
           "field": "megaValue",
-          "updated_at": "2026-12-09T14:22:02.631000+00:00"
+          "updated_at": "2026-12-10T14:18:44.605000+00:00"
         }
       }
     },
@@ -1519,98 +1519,98 @@
       "rarity": null,
       "demand": "High",
       "price_unit": "Value",
-      "base_value": 0.228,
+      "base_value": 0.233,
       "id": "6565b462c771f40b76f76d1e",
       "forms": {
-        "Normal": 0.228,
-        "R": 0.23,
-        "F": 0.231,
-        "FR": 0.235,
-        "N": 0.79,
-        "NR": 0.79,
-        "NF": 0.79,
-        "NFR": 0.79,
-        "M": 2.8245,
-        "MR": 2.69,
-        "MF": 2.69,
-        "MFR": 2.69
+        "Normal": 0.233,
+        "R": 0.235,
+        "F": 0.236,
+        "FR": 0.24,
+        "N": 0.8,
+        "NR": 0.8,
+        "NF": 0.8,
+        "NFR": 0.8,
+        "M": 2.8455,
+        "MR": 2.71,
+        "MF": 2.71,
+        "MFR": 2.71
       },
       "ride_potion_forms": {
-        "Normal": 32.6,
-        "R": 32.9,
-        "F": 33.05,
-        "FR": 33.6,
-        "N": 112.95,
-        "NR": 112.95,
-        "NF": 112.95,
-        "NFR": 112.95,
-        "M": 403.9,
-        "MR": 384.65,
-        "MF": 384.65,
-        "MFR": 384.65
+        "Normal": 33.3,
+        "R": 33.6,
+        "F": 33.75,
+        "FR": 34.3,
+        "N": 114.4,
+        "NR": 114.4,
+        "NF": 114.4,
+        "NFR": 114.4,
+        "M": 406.9,
+        "MR": 387.55,
+        "MF": 387.55,
+        "MFR": 387.55
       },
-      "ride_potion_value": 32.6,
+      "ride_potion_value": 33.3,
       "estimated_forms": [],
       "form_sources": {
         "Normal": {
           "status": "calculated",
           "field": "regularValue",
-          "updated_at": "2026-12-09T14:27:39.325000+00:00"
+          "updated_at": "2026-12-10T14:21:28.303000+00:00"
         },
         "R": {
           "status": "calculated",
           "field": "regularValue",
-          "updated_at": "2026-12-09T14:27:39.325000+00:00"
+          "updated_at": "2026-12-10T14:21:28.303000+00:00"
         },
         "F": {
           "status": "calculated",
           "field": "regularValue",
-          "updated_at": "2026-12-09T14:27:39.325000+00:00"
+          "updated_at": "2026-12-10T14:21:28.303000+00:00"
         },
         "FR": {
           "status": "source",
           "field": "regularValue",
-          "updated_at": "2026-12-09T14:27:39.325000+00:00"
+          "updated_at": "2026-12-10T14:21:28.303000+00:00"
         },
         "N": {
           "status": "calculated",
           "field": "neonValue",
-          "updated_at": "2026-12-09T14:27:39.325000+00:00"
+          "updated_at": "2026-12-10T14:21:28.303000+00:00"
         },
         "NR": {
           "status": "calculated",
           "field": "neonValue",
-          "updated_at": "2026-12-09T14:27:39.325000+00:00"
+          "updated_at": "2026-12-10T14:21:28.303000+00:00"
         },
         "NF": {
           "status": "calculated",
           "field": "neonValue",
-          "updated_at": "2026-12-09T14:27:39.325000+00:00"
+          "updated_at": "2026-12-10T14:21:28.303000+00:00"
         },
         "NFR": {
           "status": "source",
           "field": "neonValue",
-          "updated_at": "2026-12-09T14:27:39.325000+00:00"
+          "updated_at": "2026-12-10T14:21:28.303000+00:00"
         },
         "M": {
           "status": "calculated",
           "field": "megaValue",
-          "updated_at": "2026-12-09T14:27:39.325000+00:00"
+          "updated_at": "2026-12-10T14:21:28.303000+00:00"
         },
         "MR": {
           "status": "calculated",
           "field": "megaValue",
-          "updated_at": "2026-12-09T14:27:39.325000+00:00"
+          "updated_at": "2026-12-10T14:21:28.303000+00:00"
         },
         "MF": {
           "status": "calculated",
           "field": "megaValue",
-          "updated_at": "2026-12-09T14:27:39.325000+00:00"
+          "updated_at": "2026-12-10T14:21:28.303000+00:00"
         },
         "MFR": {
           "status": "source",
           "field": "megaValue",
-          "updated_at": "2026-12-09T14:27:39.325000+00:00"
+          "updated_at": "2026-12-10T14:21:28.303000+00:00"
         }
       }
     },
@@ -1819,98 +1819,98 @@
       "rarity": null,
       "demand": "Medium",
       "price_unit": "Value",
-      "base_value": 0.591,
+      "base_value": 0.571,
       "id": "6ab600e727f127cc0e8914fa",
       "forms": {
-        "Normal": 0.591,
-        "R": 0.594,
-        "F": 0.597,
-        "FR": 0.6,
-        "N": 2.45,
-        "NR": 2.45,
-        "NF": 2.45,
-        "NFR": 2.45,
-        "M": 10.0,
-        "MR": 10.0,
-        "MF": 10.0,
-        "MFR": 10.0
+        "Normal": 0.571,
+        "R": 0.574,
+        "F": 0.577,
+        "FR": 0.58,
+        "N": 2.35,
+        "NR": 2.35,
+        "NF": 2.35,
+        "NFR": 2.35,
+        "M": 9.6,
+        "MR": 9.6,
+        "MF": 9.6,
+        "MFR": 9.6
       },
       "ride_potion_forms": {
-        "Normal": 84.5,
-        "R": 84.95,
-        "F": 85.35,
-        "FR": 85.8,
-        "N": 350.35,
-        "NR": 350.35,
-        "NF": 350.35,
-        "NFR": 350.35,
-        "M": 1430.0,
-        "MR": 1430.0,
-        "MF": 1430.0,
-        "MFR": 1430.0
+        "Normal": 81.65,
+        "R": 82.1,
+        "F": 82.5,
+        "FR": 82.95,
+        "N": 336.05,
+        "NR": 336.05,
+        "NF": 336.05,
+        "NFR": 336.05,
+        "M": 1372.8,
+        "MR": 1372.8,
+        "MF": 1372.8,
+        "MFR": 1372.8
       },
-      "ride_potion_value": 84.5,
+      "ride_potion_value": 81.65,
       "estimated_forms": [],
       "form_sources": {
         "Normal": {
           "status": "calculated",
           "field": "regularValue",
-          "updated_at": "2026-12-08T15:10:16.229000+00:00"
+          "updated_at": "2026-12-10T14:35:21.635000+00:00"
         },
         "R": {
           "status": "calculated",
           "field": "regularValue",
-          "updated_at": "2026-12-08T15:10:16.229000+00:00"
+          "updated_at": "2026-12-10T14:35:21.635000+00:00"
         },
         "F": {
           "status": "calculated",
           "field": "regularValue",
-          "updated_at": "2026-12-08T15:10:16.229000+00:00"
+          "updated_at": "2026-12-10T14:35:21.635000+00:00"
         },
         "FR": {
           "status": "source",
           "field": "regularValue",
-          "updated_at": "2026-12-08T15:10:16.229000+00:00"
+          "updated_at": "2026-12-10T14:35:21.635000+00:00"
         },
         "N": {
           "status": "calculated",
           "field": "neonValue",
-          "updated_at": "2026-12-08T15:10:16.229000+00:00"
+          "updated_at": "2026-12-10T14:35:21.635000+00:00"
         },
         "NR": {
           "status": "calculated",
           "field": "neonValue",
-          "updated_at": "2026-12-08T15:10:16.229000+00:00"
+          "updated_at": "2026-12-10T14:35:21.635000+00:00"
         },
         "NF": {
           "status": "calculated",
           "field": "neonValue",
-          "updated_at": "2026-12-08T15:10:16.229000+00:00"
+          "updated_at": "2026-12-10T14:35:21.635000+00:00"
         },
         "NFR": {
           "status": "source",
           "field": "neonValue",
-          "updated_at": "2026-12-08T15:10:16.229000+00:00"
+          "updated_at": "2026-12-10T14:35:21.635000+00:00"
         },
         "M": {
           "status": "calculated",
           "field": "megaValue",
-          "updated_at": "2026-12-08T15:10:16.229000+00:00"
+          "updated_at": "2026-12-10T14:35:21.635000+00:00"
         },
         "MR": {
           "status": "calculated",
           "field": "megaValue",
-          "updated_at": "2026-12-08T15:10:16.229000+00:00"
+          "updated_at": "2026-12-10T14:35:21.635000+00:00"
         },
         "MF": {
           "status": "calculated",
           "field": "megaValue",
-          "updated_at": "2026-12-08T15:10:16.229000+00:00"
+          "updated_at": "2026-12-10T14:35:21.635000+00:00"
         },
         "MFR": {
           "status": "source",
           "field": "megaValue",
-          "updated_at": "2026-12-08T15:10:16.229000+00:00"
+          "updated_at": "2026-12-10T14:35:21.635000+00:00"
         }
       }
     },
@@ -2819,98 +2819,98 @@
       "rarity": null,
       "demand": "Medium",
       "price_unit": "Value",
-      "base_value": 0.021,
+      "base_value": 0.02,
       "id": "693323a297da5e839135248b",
       "forms": {
-        "Normal": 0.021,
-        "R": 0.024,
-        "F": 0.024,
-        "FR": 0.0275,
-        "N": 0.081,
-        "NR": 0.0837,
-        "NF": 0.0855,
-        "NFR": 0.09,
-        "M": 0.3298,
-        "MR": 0.3332,
-        "MF": 0.3366,
-        "MFR": 0.34
+        "Normal": 0.02,
+        "R": 0.022,
+        "F": 0.023,
+        "FR": 0.026,
+        "N": 0.0788,
+        "NR": 0.0814,
+        "NF": 0.0831,
+        "NFR": 0.0875,
+        "M": 0.3201,
+        "MR": 0.3234,
+        "MF": 0.3267,
+        "MFR": 0.33
       },
       "ride_potion_forms": {
-        "Normal": 3.0,
-        "R": 3.45,
-        "F": 3.45,
-        "FR": 3.95,
-        "N": 11.6,
-        "NR": 11.95,
-        "NF": 12.25,
-        "NFR": 12.85,
-        "M": 47.15,
-        "MR": 47.65,
-        "MF": 48.15,
-        "MFR": 48.6
+        "Normal": 2.85,
+        "R": 3.15,
+        "F": 3.3,
+        "FR": 3.7,
+        "N": 11.25,
+        "NR": 11.65,
+        "NF": 11.9,
+        "NFR": 12.5,
+        "M": 45.75,
+        "MR": 46.25,
+        "MF": 46.7,
+        "MFR": 47.2
       },
-      "ride_potion_value": 3.0,
+      "ride_potion_value": 2.85,
       "estimated_forms": [],
       "form_sources": {
         "Normal": {
           "status": "calculated",
           "field": "regularValue",
-          "updated_at": "2026-12-09T14:45:50.827000+00:00"
+          "updated_at": "2026-12-10T14:28:32.903000+00:00"
         },
         "R": {
           "status": "calculated",
           "field": "regularValue",
-          "updated_at": "2026-12-09T14:45:50.827000+00:00"
+          "updated_at": "2026-12-10T14:28:32.903000+00:00"
         },
         "F": {
           "status": "calculated",
           "field": "regularValue",
-          "updated_at": "2026-12-09T14:45:50.827000+00:00"
+          "updated_at": "2026-12-10T14:28:32.903000+00:00"
         },
         "FR": {
           "status": "source",
           "field": "regularValue",
-          "updated_at": "2026-12-09T14:45:50.827000+00:00"
+          "updated_at": "2026-12-10T14:28:32.903000+00:00"
         },
         "N": {
           "status": "calculated",
           "field": "neonValue",
-          "updated_at": "2026-12-09T14:45:50.827000+00:00"
+          "updated_at": "2026-12-10T14:28:32.903000+00:00"
         },
         "NR": {
           "status": "calculated",
           "field": "neonValue",
-          "updated_at": "2026-12-09T14:45:50.827000+00:00"
+          "updated_at": "2026-12-10T14:28:32.903000+00:00"
         },
         "NF": {
           "status": "calculated",
           "field": "neonValue",
-          "updated_at": "2026-12-09T14:45:50.827000+00:00"
+          "updated_at": "2026-12-10T14:28:32.903000+00:00"
         },
         "NFR": {
           "status": "source",
           "field": "neonValue",
-          "updated_at": "2026-12-09T14:45:50.827000+00:00"
+          "updated_at": "2026-12-10T14:28:32.903000+00:00"
         },
         "M": {
           "status": "calculated",
           "field": "megaValue",
-          "updated_at": "2026-12-09T14:45:50.827000+00:00"
+          "updated_at": "2026-12-10T14:28:32.903000+00:00"
         },
         "MR": {
           "status": "calculated",
           "field": "megaValue",
-          "updated_at": "2026-12-09T14:45:50.827000+00:00"
+          "updated_at": "2026-12-10T14:28:32.903000+00:00"
         },
         "MF": {
           "status": "calculated",
           "field": "megaValue",
-          "updated_at": "2026-12-09T14:45:50.827000+00:00"
+          "updated_at": "2026-12-10T14:28:32.903000+00:00"
         },
         "MFR": {
           "status": "source",
           "field": "megaValue",
-          "updated_at": "2026-12-09T14:45:50.827000+00:00"
+          "updated_at": "2026-12-10T14:28:32.903000+00:00"
         }
       }
     },
@@ -3119,98 +3119,98 @@
       "rarity": null,
       "demand": "High",
       "price_unit": "Value",
-      "base_value": 0.315,
+      "base_value": 0.32,
       "id": "64b2436b5eb0a4c70cd0131a",
       "forms": {
-        "Normal": 0.315,
-        "R": 0.31,
-        "F": 0.31,
-        "FR": 0.315,
+        "Normal": 0.32,
+        "R": 0.315,
+        "F": 0.315,
+        "FR": 0.32,
         "N": 0.9,
-        "NR": 0.63,
-        "NF": 0.63,
-        "NFR": 0.63,
+        "NR": 0.64,
+        "NF": 0.64,
+        "NFR": 0.64,
         "M": 3.6,
         "MR": 1.975,
         "MF": 1.975,
         "MFR": 1.94
       },
       "ride_potion_forms": {
-        "Normal": 45.05,
-        "R": 44.35,
-        "F": 44.35,
-        "FR": 45.05,
+        "Normal": 45.75,
+        "R": 45.05,
+        "F": 45.05,
+        "FR": 45.75,
         "N": 128.7,
-        "NR": 90.1,
-        "NF": 90.1,
-        "NFR": 90.1,
+        "NR": 91.5,
+        "NF": 91.5,
+        "NFR": 91.5,
         "M": 514.8,
         "MR": 282.45,
         "MF": 282.45,
         "MFR": 277.4
       },
-      "ride_potion_value": 45.05,
+      "ride_potion_value": 45.75,
       "estimated_forms": [],
       "form_sources": {
         "Normal": {
           "status": "source",
           "field": "npRegularValue",
-          "updated_at": "2026-12-09T14:24:48.745000+00:00"
+          "updated_at": "2026-12-10T14:18:44.605000+00:00"
         },
         "R": {
           "status": "source",
           "field": "rValue",
-          "updated_at": "2026-12-09T14:24:48.745000+00:00"
+          "updated_at": "2026-12-10T14:18:44.605000+00:00"
         },
         "F": {
           "status": "source",
           "field": "fValue",
-          "updated_at": "2026-12-09T14:24:48.745000+00:00"
+          "updated_at": "2026-12-10T14:18:44.605000+00:00"
         },
         "FR": {
           "status": "source",
           "field": "regularValue",
-          "updated_at": "2026-12-09T14:24:48.745000+00:00"
+          "updated_at": "2026-12-10T14:18:44.605000+00:00"
         },
         "N": {
           "status": "source",
           "field": "npNeonValue",
-          "updated_at": "2026-12-09T14:24:48.745000+00:00"
+          "updated_at": "2026-12-10T14:18:44.605000+00:00"
         },
         "NR": {
           "status": "source",
           "field": "nrValue",
-          "updated_at": "2026-12-09T14:24:48.745000+00:00"
+          "updated_at": "2026-12-10T14:18:44.605000+00:00"
         },
         "NF": {
           "status": "source",
           "field": "nfValue",
-          "updated_at": "2026-12-09T14:24:48.745000+00:00"
+          "updated_at": "2026-12-10T14:18:44.605000+00:00"
         },
         "NFR": {
           "status": "source",
           "field": "neonValue",
-          "updated_at": "2026-12-09T14:24:48.745000+00:00"
+          "updated_at": "2026-12-10T14:18:44.605000+00:00"
         },
         "M": {
           "status": "source",
           "field": "npMegaValue",
-          "updated_at": "2026-12-09T14:24:48.745000+00:00"
+          "updated_at": "2026-12-10T14:18:44.605000+00:00"
         },
         "MR": {
           "status": "source",
           "field": "mrValue",
-          "updated_at": "2026-12-09T14:24:48.745000+00:00"
+          "updated_at": "2026-12-10T14:18:44.605000+00:00"
         },
         "MF": {
           "status": "source",
           "field": "mfValue",
-          "updated_at": "2026-12-09T14:24:48.745000+00:00"
+          "updated_at": "2026-12-10T14:18:44.605000+00:00"
         },
         "MFR": {
           "status": "source",
           "field": "megaValue",
-          "updated_at": "2026-12-09T14:24:48.745000+00:00"
+          "updated_at": "2026-12-10T14:18:44.605000+00:00"
         }
       }
     },
@@ -4619,98 +4619,98 @@
       "rarity": null,
       "demand": "Medium",
       "price_unit": "Value",
-      "base_value": 1.1,
+      "base_value": 1.07,
       "id": "66856a01e7e30c11928b76f4",
       "forms": {
-        "Normal": 1.1,
-        "R": 1.105,
-        "F": 1.105,
-        "FR": 1.11,
-        "N": 3.74,
-        "NR": 3.72,
-        "NF": 3.72,
-        "NFR": 3.72,
-        "M": 12.4,
-        "MR": 11.9,
-        "MF": 11.9,
-        "MFR": 11.85
+        "Normal": 1.07,
+        "R": 1.075,
+        "F": 1.075,
+        "FR": 1.08,
+        "N": 3.69,
+        "NR": 3.67,
+        "NF": 3.67,
+        "NFR": 3.67,
+        "M": 12.25,
+        "MR": 11.75,
+        "MF": 11.75,
+        "MFR": 11.7
       },
       "ride_potion_forms": {
-        "Normal": 157.3,
-        "R": 158.0,
-        "F": 158.0,
-        "FR": 158.75,
-        "N": 534.8,
-        "NR": 531.95,
-        "NF": 531.95,
-        "NFR": 531.95,
-        "M": 1773.2,
-        "MR": 1701.7,
-        "MF": 1701.7,
-        "MFR": 1694.55
+        "Normal": 153.0,
+        "R": 153.75,
+        "F": 153.75,
+        "FR": 154.45,
+        "N": 527.65,
+        "NR": 524.8,
+        "NF": 524.8,
+        "NFR": 524.8,
+        "M": 1751.75,
+        "MR": 1680.25,
+        "MF": 1680.25,
+        "MFR": 1673.1
       },
-      "ride_potion_value": 157.3,
+      "ride_potion_value": 153.0,
       "estimated_forms": [],
       "form_sources": {
         "Normal": {
           "status": "source",
           "field": "npRegularValue",
-          "updated_at": "2026-12-09T14:21:48.220000+00:00"
+          "updated_at": "2026-12-10T14:18:44.605000+00:00"
         },
         "R": {
           "status": "source",
           "field": "rValue",
-          "updated_at": "2026-12-09T14:21:48.220000+00:00"
+          "updated_at": "2026-12-10T14:18:44.605000+00:00"
         },
         "F": {
           "status": "source",
           "field": "fValue",
-          "updated_at": "2026-12-09T14:21:48.220000+00:00"
+          "updated_at": "2026-12-10T14:18:44.605000+00:00"
         },
         "FR": {
           "status": "source",
           "field": "regularValue",
-          "updated_at": "2026-12-09T14:21:48.220000+00:00"
+          "updated_at": "2026-12-10T14:18:44.605000+00:00"
         },
         "N": {
           "status": "source",
           "field": "npNeonValue",
-          "updated_at": "2026-12-09T14:21:48.220000+00:00"
+          "updated_at": "2026-12-10T14:18:44.605000+00:00"
         },
         "NR": {
           "status": "source",
           "field": "nrValue",
-          "updated_at": "2026-12-09T14:21:48.220000+00:00"
+          "updated_at": "2026-12-10T14:18:44.605000+00:00"
         },
         "NF": {
           "status": "source",
           "field": "nfValue",
-          "updated_at": "2026-12-09T14:21:48.220000+00:00"
+          "updated_at": "2026-12-10T14:18:44.605000+00:00"
         },
         "NFR": {
           "status": "source",
           "field": "neonValue",
-          "updated_at": "2026-12-09T14:21:48.220000+00:00"
+          "updated_at": "2026-12-10T14:18:44.605000+00:00"
         },
         "M": {
           "status": "source",
           "field": "npMegaValue",
-          "updated_at": "2026-12-09T14:21:48.220000+00:00"
+          "updated_at": "2026-12-10T14:18:44.605000+00:00"
         },
         "MR": {
           "status": "source",
           "field": "mrValue",
-          "updated_at": "2026-12-09T14:21:48.220000+00:00"
+          "updated_at": "2026-12-10T14:18:44.605000+00:00"
         },
         "MF": {
           "status": "source",
           "field": "mfValue",
-          "updated_at": "2026-12-09T14:21:48.220000+00:00"
+          "updated_at": "2026-12-10T14:18:44.605000+00:00"
         },
         "MFR": {
           "status": "source",
           "field": "megaValue",
-          "updated_at": "2026-12-09T14:21:48.220000+00:00"
+          "updated_at": "2026-12-10T14:18:44.605000+00:00"
         }
       }
     },
@@ -7619,98 +7619,98 @@
       "rarity": null,
       "demand": "Medium",
       "price_unit": "Value",
-      "base_value": 0.74,
+      "base_value": 0.73,
       "id": "6505204d75b370e34a25ca7f",
       "forms": {
-        "Normal": 0.74,
-        "R": 0.745,
-        "F": 0.745,
-        "FR": 0.75,
-        "N": 2.95,
-        "NR": 2.925,
-        "NF": 2.925,
-        "NFR": 2.925,
-        "M": 12.0,
-        "MR": 11.55,
-        "MF": 11.55,
-        "MFR": 11.5
+        "Normal": 0.73,
+        "R": 0.735,
+        "F": 0.735,
+        "FR": 0.74,
+        "N": 2.9,
+        "NR": 2.875,
+        "NF": 2.875,
+        "NFR": 2.875,
+        "M": 11.85,
+        "MR": 11.4,
+        "MF": 11.4,
+        "MFR": 11.35
       },
       "ride_potion_forms": {
-        "Normal": 105.8,
-        "R": 106.55,
-        "F": 106.55,
-        "FR": 107.25,
-        "N": 421.85,
-        "NR": 418.3,
-        "NF": 418.3,
-        "NFR": 418.3,
-        "M": 1716.0,
-        "MR": 1651.65,
-        "MF": 1651.65,
-        "MFR": 1644.5
+        "Normal": 104.4,
+        "R": 105.1,
+        "F": 105.1,
+        "FR": 105.8,
+        "N": 414.7,
+        "NR": 411.15,
+        "NF": 411.15,
+        "NFR": 411.15,
+        "M": 1694.55,
+        "MR": 1630.2,
+        "MF": 1630.2,
+        "MFR": 1623.05
       },
-      "ride_potion_value": 105.8,
+      "ride_potion_value": 104.4,
       "estimated_forms": [],
       "form_sources": {
         "Normal": {
           "status": "source",
           "field": "npRegularValue",
-          "updated_at": "2026-12-09T14:23:01.823000+00:00"
+          "updated_at": "2026-12-10T14:18:44.605000+00:00"
         },
         "R": {
           "status": "source",
           "field": "rValue",
-          "updated_at": "2026-12-09T14:23:01.823000+00:00"
+          "updated_at": "2026-12-10T14:18:44.605000+00:00"
         },
         "F": {
           "status": "source",
           "field": "fValue",
-          "updated_at": "2026-12-09T14:23:01.823000+00:00"
+          "updated_at": "2026-12-10T14:18:44.605000+00:00"
         },
         "FR": {
           "status": "source",
           "field": "regularValue",
-          "updated_at": "2026-12-09T14:23:01.823000+00:00"
+          "updated_at": "2026-12-10T14:18:44.605000+00:00"
         },
         "N": {
           "status": "source",
           "field": "npNeonValue",
-          "updated_at": "2026-12-09T14:23:01.823000+00:00"
+          "updated_at": "2026-12-10T14:18:44.605000+00:00"
         },
         "NR": {
           "status": "source",
           "field": "nrValue",
-          "updated_at": "2026-12-09T14:23:01.823000+00:00"
+          "updated_at": "2026-12-10T14:18:44.605000+00:00"
         },
         "NF": {
           "status": "source",
           "field": "nfValue",
-          "updated_at": "2026-12-09T14:23:01.823000+00:00"
+          "updated_at": "2026-12-10T14:18:44.605000+00:00"
         },
         "NFR": {
           "status": "source",
           "field": "neonValue",
-          "updated_at": "2026-12-09T14:23:01.823000+00:00"
+          "updated_at": "2026-12-10T14:18:44.605000+00:00"
         },
         "M": {
           "status": "source",
           "field": "npMegaValue",
-          "updated_at": "2026-12-09T14:23:01.823000+00:00"
+          "updated_at": "2026-12-10T14:18:44.605000+00:00"
         },
         "MR": {
           "status": "source",
           "field": "mrValue",
-          "updated_at": "2026-12-09T14:23:01.823000+00:00"
+          "updated_at": "2026-12-10T14:18:44.605000+00:00"
         },
         "MF": {
           "status": "source",
           "field": "mfValue",
-          "updated_at": "2026-12-09T14:23:01.823000+00:00"
+          "updated_at": "2026-12-10T14:18:44.605000+00:00"
         },
         "MFR": {
           "status": "source",
           "field": "megaValue",
-          "updated_at": "2026-12-09T14:23:01.823000+00:00"
+          "updated_at": "2026-12-10T14:18:44.605000+00:00"
         }
       }
     },
@@ -10619,98 +10619,98 @@
       "rarity": null,
       "demand": "High",
       "price_unit": "Value",
-      "base_value": 0.213,
+      "base_value": 0.221,
       "id": "6808f125a0e33e9a9813ad05",
       "forms": {
-        "Normal": 0.213,
-        "R": 0.216,
-        "F": 0.217,
-        "FR": 0.22,
-        "N": 0.6,
-        "NR": 0.6,
-        "NF": 0.6,
-        "NFR": 0.6,
-        "M": 2.337,
-        "MR": 2.28,
-        "MF": 2.28,
-        "MFR": 2.28
+        "Normal": 0.221,
+        "R": 0.223,
+        "F": 0.224,
+        "FR": 0.2275,
+        "N": 0.62,
+        "NR": 0.62,
+        "NF": 0.62,
+        "NFR": 0.62,
+        "M": 2.378,
+        "MR": 2.32,
+        "MF": 2.32,
+        "MFR": 2.32
       },
       "ride_potion_forms": {
-        "Normal": 30.45,
-        "R": 30.9,
-        "F": 31.05,
-        "FR": 31.45,
-        "N": 85.8,
-        "NR": 85.8,
-        "NF": 85.8,
-        "NFR": 85.8,
-        "M": 334.2,
-        "MR": 326.05,
-        "MF": 326.05,
-        "MFR": 326.05
+        "Normal": 31.6,
+        "R": 31.9,
+        "F": 32.05,
+        "FR": 32.55,
+        "N": 88.65,
+        "NR": 88.65,
+        "NF": 88.65,
+        "NFR": 88.65,
+        "M": 340.05,
+        "MR": 331.75,
+        "MF": 331.75,
+        "MFR": 331.75
       },
-      "ride_potion_value": 30.45,
+      "ride_potion_value": 31.6,
       "estimated_forms": [],
       "form_sources": {
         "Normal": {
           "status": "calculated",
           "field": "regularValue",
-          "updated_at": "2026-12-09T14:29:58.941000+00:00"
+          "updated_at": "2026-12-10T14:21:15.287000+00:00"
         },
         "R": {
           "status": "calculated",
           "field": "regularValue",
-          "updated_at": "2026-12-09T14:29:58.941000+00:00"
+          "updated_at": "2026-12-10T14:21:15.287000+00:00"
         },
         "F": {
           "status": "calculated",
           "field": "regularValue",
-          "updated_at": "2026-12-09T14:29:58.941000+00:00"
+          "updated_at": "2026-12-10T14:21:15.287000+00:00"
         },
         "FR": {
           "status": "source",
           "field": "regularValue",
-          "updated_at": "2026-12-09T14:29:58.941000+00:00"
+          "updated_at": "2026-12-10T14:21:15.287000+00:00"
         },
         "N": {
           "status": "calculated",
           "field": "neonValue",
-          "updated_at": "2026-12-09T14:29:58.941000+00:00"
+          "updated_at": "2026-12-10T14:21:15.287000+00:00"
         },
         "NR": {
           "status": "calculated",
           "field": "neonValue",
-          "updated_at": "2026-12-09T14:29:58.941000+00:00"
+          "updated_at": "2026-12-10T14:21:15.287000+00:00"
         },
         "NF": {
           "status": "calculated",
           "field": "neonValue",
-          "updated_at": "2026-12-09T14:29:58.941000+00:00"
+          "updated_at": "2026-12-10T14:21:15.287000+00:00"
         },
         "NFR": {
           "status": "source",
           "field": "neonValue",
-          "updated_at": "2026-12-09T14:29:58.941000+00:00"
+          "updated_at": "2026-12-10T14:21:15.287000+00:00"
         },
         "M": {
           "status": "calculated",
           "field": "megaValue",
-          "updated_at": "2026-12-09T14:29:58.941000+00:00"
+          "updated_at": "2026-12-10T14:21:15.287000+00:00"
         },
         "MR": {
           "status": "calculated",
           "field": "megaValue",
-          "updated_at": "2026-12-09T14:29:58.941000+00:00"
+          "updated_at": "2026-12-10T14:21:15.287000+00:00"
         },
         "MF": {
           "status": "calculated",
           "field": "megaValue",
-          "updated_at": "2026-12-09T14:29:58.941000+00:00"
+          "updated_at": "2026-12-10T14:21:15.287000+00:00"
         },
         "MFR": {
           "status": "source",
           "field": "megaValue",
-          "updated_at": "2026-12-09T14:29:58.941000+00:00"
+          "updated_at": "2026-12-10T14:21:15.287000+00:00"
         }
       }
     },
@@ -14619,98 +14619,98 @@
       "rarity": null,
       "demand": "Medium",
       "price_unit": "Value",
-      "base_value": 0.026,
+      "base_value": 0.024,
       "id": "65843949d92336c2891b652d",
       "forms": {
-        "Normal": 0.026,
-        "R": 0.028,
-        "F": 0.029,
-        "FR": 0.0325,
-        "N": 0.0874,
-        "NR": 0.0903,
-        "NF": 0.0926,
-        "NFR": 0.095,
-        "M": 0.3705,
-        "MR": 0.3743,
-        "MF": 0.377,
-        "MFR": 0.38
+        "Normal": 0.024,
+        "R": 0.027,
+        "F": 0.028,
+        "FR": 0.031,
+        "N": 0.0851,
+        "NR": 0.0879,
+        "NF": 0.0902,
+        "NFR": 0.0925,
+        "M": 0.3608,
+        "MR": 0.3645,
+        "MF": 0.367,
+        "MFR": 0.37
       },
       "ride_potion_forms": {
-        "Normal": 3.7,
-        "R": 4.0,
-        "F": 4.15,
-        "FR": 4.65,
-        "N": 12.5,
-        "NR": 12.9,
-        "NF": 13.25,
-        "NFR": 13.6,
-        "M": 53.0,
-        "MR": 53.5,
-        "MF": 53.9,
-        "MFR": 54.35
+        "Normal": 3.45,
+        "R": 3.85,
+        "F": 4.0,
+        "FR": 4.45,
+        "N": 12.15,
+        "NR": 12.55,
+        "NF": 12.9,
+        "NFR": 13.25,
+        "M": 51.6,
+        "MR": 52.1,
+        "MF": 52.5,
+        "MFR": 52.9
       },
-      "ride_potion_value": 3.7,
+      "ride_potion_value": 3.45,
       "estimated_forms": [],
       "form_sources": {
         "Normal": {
           "status": "calculated",
           "field": "regularValue",
-          "updated_at": "2026-12-09T14:46:35.750000+00:00"
+          "updated_at": "2026-12-10T14:28:46.277000+00:00"
         },
         "R": {
           "status": "calculated",
           "field": "regularValue",
-          "updated_at": "2026-12-09T14:46:35.750000+00:00"
+          "updated_at": "2026-12-10T14:28:46.277000+00:00"
         },
         "F": {
           "status": "calculated",
           "field": "regularValue",
-          "updated_at": "2026-12-09T14:46:35.750000+00:00"
+          "updated_at": "2026-12-10T14:28:46.277000+00:00"
         },
         "FR": {
           "status": "source",
           "field": "regularValue",
-          "updated_at": "2026-12-09T14:46:35.750000+00:00"
+          "updated_at": "2026-12-10T14:28:46.277000+00:00"
         },
         "N": {
           "status": "calculated",
           "field": "neonValue",
-          "updated_at": "2026-12-09T14:46:35.750000+00:00"
+          "updated_at": "2026-12-10T14:28:46.277000+00:00"
         },
         "NR": {
           "status": "calculated",
           "field": "neonValue",
-          "updated_at": "2026-12-09T14:46:35.750000+00:00"
+          "updated_at": "2026-12-10T14:28:46.277000+00:00"
         },
         "NF": {
           "status": "calculated",
           "field": "neonValue",
-          "updated_at": "2026-12-09T14:46:35.750000+00:00"
+          "updated_at": "2026-12-10T14:28:46.277000+00:00"
         },
         "NFR": {
           "status": "source",
           "field": "neonValue",
-          "updated_at": "2026-12-09T14:46:35.750000+00:00"
+          "updated_at": "2026-12-10T14:28:46.277000+00:00"
         },
         "M": {
           "status": "calculated",
           "field": "megaValue",
-          "updated_at": "2026-12-09T14:46:35.750000+00:00"
+          "updated_at": "2026-12-10T14:28:46.277000+00:00"
         },
         "MR": {
           "status": "calculated",
           "field": "megaValue",
-          "updated_at": "2026-12-09T14:46:35.750000+00:00"
+          "updated_at": "2026-12-10T14:28:46.277000+00:00"
         },
         "MF": {
           "status": "calculated",
           "field": "megaValue",
-          "updated_at": "2026-12-09T14:46:35.750000+00:00"
+          "updated_at": "2026-12-10T14:28:46.277000+00:00"
         },
         "MFR": {
           "status": "source",
           "field": "megaValue",
-          "updated_at": "2026-12-09T14:46:35.750000+00:00"
+          "updated_at": "2026-12-10T14:28:46.277000+00:00"
         }
       }
     },
@@ -17319,98 +17319,98 @@
       "rarity": null,
       "demand": "Medium",
       "price_unit": "Value",
-      "base_value": 0.73,
+      "base_value": 0.7,
       "id": "68f28ec284e2f0b23e5c0164",
       "forms": {
-        "Normal": 0.73,
-        "R": 0.735,
-        "F": 0.735,
-        "FR": 0.74,
-        "N": 1.69,
-        "NR": 1.67,
-        "NF": 1.67,
-        "NFR": 1.67,
-        "M": 5.925,
-        "MR": 5.725,
-        "MF": 5.725,
-        "MFR": 5.725
+        "Normal": 0.7,
+        "R": 0.705,
+        "F": 0.705,
+        "FR": 0.71,
+        "N": 1.63,
+        "NR": 1.61,
+        "NF": 1.61,
+        "NFR": 1.61,
+        "M": 5.7,
+        "MR": 5.5,
+        "MF": 5.5,
+        "MFR": 5.5
       },
       "ride_potion_forms": {
-        "Normal": 104.4,
-        "R": 105.1,
-        "F": 105.1,
-        "FR": 105.8,
-        "N": 241.65,
-        "NR": 238.8,
-        "NF": 238.8,
-        "NFR": 238.8,
-        "M": 847.3,
-        "MR": 818.7,
-        "MF": 818.7,
-        "MFR": 818.7
+        "Normal": 100.1,
+        "R": 100.8,
+        "F": 100.8,
+        "FR": 101.55,
+        "N": 233.1,
+        "NR": 230.25,
+        "NF": 230.25,
+        "NFR": 230.25,
+        "M": 815.1,
+        "MR": 786.5,
+        "MF": 786.5,
+        "MFR": 786.5
       },
-      "ride_potion_value": 104.4,
+      "ride_potion_value": 100.1,
       "estimated_forms": [],
       "form_sources": {
         "Normal": {
           "status": "source",
           "field": "npRegularValue",
-          "updated_at": "2026-12-09T14:22:48.959000+00:00"
+          "updated_at": "2026-12-10T14:18:44.605000+00:00"
         },
         "R": {
           "status": "source",
           "field": "rValue",
-          "updated_at": "2026-12-09T14:22:48.959000+00:00"
+          "updated_at": "2026-12-10T14:18:44.605000+00:00"
         },
         "F": {
           "status": "source",
           "field": "fValue",
-          "updated_at": "2026-12-09T14:22:48.959000+00:00"
+          "updated_at": "2026-12-10T14:18:44.605000+00:00"
         },
         "FR": {
           "status": "source",
           "field": "regularValue",
-          "updated_at": "2026-12-09T14:22:48.959000+00:00"
+          "updated_at": "2026-12-10T14:18:44.605000+00:00"
         },
         "N": {
           "status": "source",
           "field": "npNeonValue",
-          "updated_at": "2026-12-09T14:22:48.959000+00:00"
+          "updated_at": "2026-12-10T14:18:44.605000+00:00"
         },
         "NR": {
           "status": "source",
           "field": "nrValue",
-          "updated_at": "2026-12-09T14:22:48.959000+00:00"
+          "updated_at": "2026-12-10T14:18:44.605000+00:00"
         },
         "NF": {
           "status": "source",
           "field": "nfValue",
-          "updated_at": "2026-12-09T14:22:48.959000+00:00"
+          "updated_at": "2026-12-10T14:18:44.605000+00:00"
         },
         "NFR": {
           "status": "source",
           "field": "neonValue",
-          "updated_at": "2026-12-09T14:22:48.959000+00:00"
+          "updated_at": "2026-12-10T14:18:44.605000+00:00"
         },
         "M": {
           "status": "source",
           "field": "npMegaValue",
-          "updated_at": "2026-12-09T14:22:48.959000+00:00"
+          "updated_at": "2026-12-10T14:18:44.605000+00:00"
         },
         "MR": {
           "status": "source",
           "field": "mrValue",
-          "updated_at": "2026-12-09T14:22:48.959000+00:00"
+          "updated_at": "2026-12-10T14:18:44.605000+00:00"
         },
         "MF": {
           "status": "source",
           "field": "mfValue",
-          "updated_at": "2026-12-09T14:22:48.959000+00:00"
+          "updated_at": "2026-12-10T14:18:44.605000+00:00"
         },
         "MFR": {
           "status": "source",
           "field": "megaValue",
-          "updated_at": "2026-12-09T14:22:48.959000+00:00"
+          "updated_at": "2026-12-10T14:18:44.605000+00:00"
         }
       }
     },
@@ -17519,98 +17519,98 @@
       "rarity": null,
       "demand": "High",
       "price_unit": "Value",
-      "base_value": 0.042,
+      "base_value": 0.044,
       "id": "67b61a2124f815546f60a969",
       "forms": {
-        "Normal": 0.042,
-        "R": 0.045,
-        "F": 0.046,
-        "FR": 0.05,
-        "N": 0.1786,
-        "NR": 0.1824,
-        "NF": 0.1853,
-        "NFR": 0.19,
-        "M": 0.798,
-        "MR": 0.7505,
-        "MF": 0.7543,
-        "MFR": 0.76
+        "Normal": 0.044,
+        "R": 0.047,
+        "F": 0.048,
+        "FR": 0.0525,
+        "N": 0.1833,
+        "NR": 0.1872,
+        "NF": 0.1901,
+        "NFR": 0.195,
+        "M": 0.819,
+        "MR": 0.7703,
+        "MF": 0.7742,
+        "MFR": 0.78
       },
       "ride_potion_forms": {
-        "Normal": 6.0,
-        "R": 6.45,
-        "F": 6.6,
-        "FR": 7.15,
-        "N": 25.55,
-        "NR": 26.1,
-        "NF": 26.5,
-        "NFR": 27.15,
-        "M": 114.1,
-        "MR": 107.3,
-        "MF": 107.85,
-        "MFR": 108.7
+        "Normal": 6.3,
+        "R": 6.7,
+        "F": 6.85,
+        "FR": 7.5,
+        "N": 26.2,
+        "NR": 26.75,
+        "NF": 27.2,
+        "NFR": 27.9,
+        "M": 117.1,
+        "MR": 110.15,
+        "MF": 110.7,
+        "MFR": 111.55
       },
-      "ride_potion_value": 6.0,
+      "ride_potion_value": 6.3,
       "estimated_forms": [],
       "form_sources": {
         "Normal": {
           "status": "calculated",
           "field": "regularValue",
-          "updated_at": "2026-12-09T14:35:45.057000+00:00"
+          "updated_at": "2026-12-10T14:23:18.249000+00:00"
         },
         "R": {
           "status": "calculated",
           "field": "regularValue",
-          "updated_at": "2026-12-09T14:35:45.057000+00:00"
+          "updated_at": "2026-12-10T14:23:18.249000+00:00"
         },
         "F": {
           "status": "calculated",
           "field": "regularValue",
-          "updated_at": "2026-12-09T14:35:45.057000+00:00"
+          "updated_at": "2026-12-10T14:23:18.249000+00:00"
         },
         "FR": {
           "status": "source",
           "field": "regularValue",
-          "updated_at": "2026-12-09T14:35:45.057000+00:00"
+          "updated_at": "2026-12-10T14:23:18.249000+00:00"
         },
         "N": {
           "status": "calculated",
           "field": "neonValue",
-          "updated_at": "2026-12-09T14:35:45.057000+00:00"
+          "updated_at": "2026-12-10T14:23:18.249000+00:00"
         },
         "NR": {
           "status": "calculated",
           "field": "neonValue",
-          "updated_at": "2026-12-09T14:35:45.057000+00:00"
+          "updated_at": "2026-12-10T14:23:18.249000+00:00"
         },
         "NF": {
           "status": "calculated",
           "field": "neonValue",
-          "updated_at": "2026-12-09T14:35:45.057000+00:00"
+          "updated_at": "2026-12-10T14:23:18.249000+00:00"
         },
         "NFR": {
           "status": "source",
           "field": "neonValue",
-          "updated_at": "2026-12-09T14:35:45.057000+00:00"
+          "updated_at": "2026-12-10T14:23:18.249000+00:00"
         },
         "M": {
           "status": "calculated",
           "field": "megaValue",
-          "updated_at": "2026-12-09T14:35:45.057000+00:00"
+          "updated_at": "2026-12-10T14:23:18.249000+00:00"
         },
         "MR": {
           "status": "calculated",
           "field": "megaValue",
-          "updated_at": "2026-12-09T14:35:45.057000+00:00"
+          "updated_at": "2026-12-10T14:23:18.249000+00:00"
         },
         "MF": {
           "status": "calculated",
           "field": "megaValue",
-          "updated_at": "2026-12-09T14:35:45.057000+00:00"
+          "updated_at": "2026-12-10T14:23:18.249000+00:00"
         },
         "MFR": {
           "status": "source",
           "field": "megaValue",
-          "updated_at": "2026-12-09T14:35:45.057000+00:00"
+          "updated_at": "2026-12-10T14:23:18.249000+00:00"
         }
       }
     },
@@ -17719,13 +17719,13 @@
       "rarity": null,
       "demand": "High",
       "price_unit": "Value",
-      "base_value": 0.36,
+      "base_value": 0.365,
       "id": "64b2451f5eb0a4c70cd0131e",
       "forms": {
-        "Normal": 0.36,
-        "R": 0.365,
-        "F": 0.365,
-        "FR": 0.37,
+        "Normal": 0.365,
+        "R": 0.37,
+        "F": 0.37,
+        "FR": 0.375,
         "N": 0.975,
         "NR": 0.95,
         "NF": 0.95,
@@ -17736,10 +17736,10 @@
         "MFR": 3.7
       },
       "ride_potion_forms": {
-        "Normal": 51.5,
-        "R": 52.2,
-        "F": 52.2,
-        "FR": 52.9,
+        "Normal": 52.2,
+        "R": 52.9,
+        "F": 52.9,
+        "FR": 53.65,
         "N": 139.4,
         "NR": 135.85,
         "NF": 135.85,
@@ -17749,68 +17749,68 @@
         "MF": 536.25,
         "MFR": 529.1
       },
-      "ride_potion_value": 51.5,
+      "ride_potion_value": 52.2,
       "estimated_forms": [],
       "form_sources": {
         "Normal": {
           "status": "source",
           "field": "npRegularValue",
-          "updated_at": "2026-12-09T14:28:45.149000+00:00"
+          "updated_at": "2026-12-10T14:18:44.605000+00:00"
         },
         "R": {
           "status": "source",
           "field": "rValue",
-          "updated_at": "2026-12-09T14:28:45.149000+00:00"
+          "updated_at": "2026-12-10T14:18:44.605000+00:00"
         },
         "F": {
           "status": "source",
           "field": "fValue",
-          "updated_at": "2026-12-09T14:28:45.149000+00:00"
+          "updated_at": "2026-12-10T14:18:44.605000+00:00"
         },
         "FR": {
           "status": "source",
           "field": "regularValue",
-          "updated_at": "2026-12-09T14:28:45.149000+00:00"
+          "updated_at": "2026-12-10T14:18:44.605000+00:00"
         },
         "N": {
           "status": "source",
           "field": "npNeonValue",
-          "updated_at": "2026-12-09T14:28:45.149000+00:00"
+          "updated_at": "2026-12-10T14:18:44.605000+00:00"
         },
         "NR": {
           "status": "source",
           "field": "nrValue",
-          "updated_at": "2026-12-09T14:28:45.149000+00:00"
+          "updated_at": "2026-12-10T14:18:44.605000+00:00"
         },
         "NF": {
           "status": "source",
           "field": "nfValue",
-          "updated_at": "2026-12-09T14:28:45.149000+00:00"
+          "updated_at": "2026-12-10T14:18:44.605000+00:00"
         },
         "NFR": {
           "status": "source",
           "field": "neonValue",
-          "updated_at": "2026-12-09T14:28:45.149000+00:00"
+          "updated_at": "2026-12-10T14:18:44.605000+00:00"
         },
         "M": {
           "status": "source",
           "field": "npMegaValue",
-          "updated_at": "2026-12-09T14:28:45.149000+00:00"
+          "updated_at": "2026-12-10T14:18:44.605000+00:00"
         },
         "MR": {
           "status": "source",
           "field": "mrValue",
-          "updated_at": "2026-12-09T14:28:45.149000+00:00"
+          "updated_at": "2026-12-10T14:18:44.605000+00:00"
         },
         "MF": {
           "status": "source",
           "field": "mfValue",
-          "updated_at": "2026-12-09T14:28:45.149000+00:00"
+          "updated_at": "2026-12-10T14:18:44.605000+00:00"
         },
         "MFR": {
           "status": "source",
           "field": "megaValue",
-          "updated_at": "2026-12-09T14:28:45.149000+00:00"
+          "updated_at": "2026-12-10T14:18:44.605000+00:00"
         }
       }
     },
@@ -23526,28 +23526,28 @@
         "R": 0.035,
         "F": 0.036,
         "FR": 0.04,
-        "N": 0.1357,
-        "NR": 0.1401,
-        "NF": 0.1438,
-        "NFR": 0.1475,
-        "M": 0.59,
-        "MR": 0.5812,
-        "MF": 0.5853,
-        "MFR": 0.59
+        "N": 0.1334,
+        "NR": 0.1378,
+        "NF": 0.1414,
+        "NFR": 0.145,
+        "M": 0.58,
+        "MR": 0.5713,
+        "MF": 0.5754,
+        "MFR": 0.58
       },
       "ride_potion_forms": {
         "Normal": 4.6,
         "R": 5.0,
         "F": 5.15,
         "FR": 5.7,
-        "N": 19.4,
-        "NR": 20.05,
-        "NF": 20.55,
-        "NFR": 21.1,
-        "M": 84.35,
-        "MR": 83.1,
-        "MF": 83.7,
-        "MFR": 84.35
+        "N": 19.1,
+        "NR": 19.7,
+        "NF": 20.2,
+        "NFR": 20.75,
+        "M": 82.95,
+        "MR": 81.7,
+        "MF": 82.3,
+        "MFR": 82.95
       },
       "ride_potion_value": 4.6,
       "estimated_forms": [],
@@ -23555,62 +23555,62 @@
         "Normal": {
           "status": "calculated",
           "field": "regularValue",
-          "updated_at": "2026-12-09T14:41:53.096000+00:00"
+          "updated_at": "2026-12-10T14:27:20.753000+00:00"
         },
         "R": {
           "status": "calculated",
           "field": "regularValue",
-          "updated_at": "2026-12-09T14:41:53.096000+00:00"
+          "updated_at": "2026-12-10T14:27:20.753000+00:00"
         },
         "F": {
           "status": "calculated",
           "field": "regularValue",
-          "updated_at": "2026-12-09T14:41:53.096000+00:00"
+          "updated_at": "2026-12-10T14:27:20.753000+00:00"
         },
         "FR": {
           "status": "source",
           "field": "regularValue",
-          "updated_at": "2026-12-09T14:41:53.096000+00:00"
+          "updated_at": "2026-12-10T14:27:20.753000+00:00"
         },
         "N": {
           "status": "calculated",
           "field": "neonValue",
-          "updated_at": "2026-12-09T14:41:53.096000+00:00"
+          "updated_at": "2026-12-10T14:27:20.753000+00:00"
         },
         "NR": {
           "status": "calculated",
           "field": "neonValue",
-          "updated_at": "2026-12-09T14:41:53.096000+00:00"
+          "updated_at": "2026-12-10T14:27:20.753000+00:00"
         },
         "NF": {
           "status": "calculated",
           "field": "neonValue",
-          "updated_at": "2026-12-09T14:41:53.096000+00:00"
+          "updated_at": "2026-12-10T14:27:20.753000+00:00"
         },
         "NFR": {
           "status": "source",
           "field": "neonValue",
-          "updated_at": "2026-12-09T14:41:53.096000+00:00"
+          "updated_at": "2026-12-10T14:27:20.753000+00:00"
         },
         "M": {
           "status": "calculated",
           "field": "megaValue",
-          "updated_at": "2026-12-09T14:41:53.096000+00:00"
+          "updated_at": "2026-12-10T14:27:20.753000+00:00"
         },
         "MR": {
           "status": "calculated",
           "field": "megaValue",
-          "updated_at": "2026-12-09T14:41:53.096000+00:00"
+          "updated_at": "2026-12-10T14:27:20.753000+00:00"
         },
         "MF": {
           "status": "calculated",
           "field": "megaValue",
-          "updated_at": "2026-12-09T14:41:53.096000+00:00"
+          "updated_at": "2026-12-10T14:27:20.753000+00:00"
         },
         "MFR": {
           "status": "source",
           "field": "megaValue",
-          "updated_at": "2026-12-09T14:41:53.096000+00:00"
+          "updated_at": "2026-12-10T14:27:20.753000+00:00"
         }
       }
     },
@@ -24819,98 +24819,98 @@
       "rarity": null,
       "demand": "Medium",
       "price_unit": "Value",
-      "base_value": 0.016,
+      "base_value": 0.014,
       "id": "6aeee93f27f127cc0e891e1f",
       "forms": {
-        "Normal": 0.016,
-        "R": 0.018,
-        "F": 0.018,
-        "FR": 0.0205,
-        "N": 0.0743,
-        "NR": 0.0767,
-        "NF": 0.0784,
-        "NFR": 0.0825,
-        "M": 0.3201,
-        "MR": 0.3234,
-        "MF": 0.3267,
-        "MFR": 0.33
+        "Normal": 0.014,
+        "R": 0.016,
+        "F": 0.017,
+        "FR": 0.019,
+        "N": 0.0698,
+        "NR": 0.0721,
+        "NF": 0.0736,
+        "NFR": 0.0775,
+        "M": 0.3007,
+        "MR": 0.3038,
+        "MF": 0.3069,
+        "MFR": 0.31
       },
       "ride_potion_forms": {
-        "Normal": 2.3,
-        "R": 2.55,
-        "F": 2.55,
-        "FR": 2.95,
-        "N": 10.6,
-        "NR": 10.95,
-        "NF": 11.2,
-        "NFR": 11.8,
-        "M": 45.75,
-        "MR": 46.25,
-        "MF": 46.7,
-        "MFR": 47.2
+        "Normal": 2.0,
+        "R": 2.3,
+        "F": 2.45,
+        "FR": 2.7,
+        "N": 10.0,
+        "NR": 10.3,
+        "NF": 10.5,
+        "NFR": 11.1,
+        "M": 43.0,
+        "MR": 43.45,
+        "MF": 43.9,
+        "MFR": 44.35
       },
-      "ride_potion_value": 2.3,
+      "ride_potion_value": 2.0,
       "estimated_forms": [],
       "form_sources": {
         "Normal": {
           "status": "calculated",
           "field": "regularValue",
-          "updated_at": "2026-12-09T14:42:55.823000+00:00"
+          "updated_at": "2026-12-10T14:27:44.369000+00:00"
         },
         "R": {
           "status": "calculated",
           "field": "regularValue",
-          "updated_at": "2026-12-09T14:42:55.823000+00:00"
+          "updated_at": "2026-12-10T14:27:44.369000+00:00"
         },
         "F": {
           "status": "calculated",
           "field": "regularValue",
-          "updated_at": "2026-12-09T14:42:55.823000+00:00"
+          "updated_at": "2026-12-10T14:27:44.369000+00:00"
         },
         "FR": {
           "status": "source",
           "field": "regularValue",
-          "updated_at": "2026-12-09T14:42:55.823000+00:00"
+          "updated_at": "2026-12-10T14:27:44.369000+00:00"
         },
         "N": {
           "status": "calculated",
           "field": "neonValue",
-          "updated_at": "2026-12-09T14:42:55.823000+00:00"
+          "updated_at": "2026-12-10T14:27:44.369000+00:00"
         },
         "NR": {
           "status": "calculated",
           "field": "neonValue",
-          "updated_at": "2026-12-09T14:42:55.823000+00:00"
+          "updated_at": "2026-12-10T14:27:44.369000+00:00"
         },
         "NF": {
           "status": "calculated",
           "field": "neonValue",
-          "updated_at": "2026-12-09T14:42:55.823000+00:00"
+          "updated_at": "2026-12-10T14:27:44.369000+00:00"
         },
         "NFR": {
           "status": "source",
           "field": "neonValue",
-          "updated_at": "2026-12-09T14:42:55.823000+00:00"
+          "updated_at": "2026-12-10T14:27:44.369000+00:00"
         },
         "M": {
           "status": "calculated",
           "field": "megaValue",
-          "updated_at": "2026-12-09T14:42:55.823000+00:00"
+          "updated_at": "2026-12-10T14:27:44.369000+00:00"
         },
         "MR": {
           "status": "calculated",
           "field": "megaValue",
-          "updated_at": "2026-12-09T14:42:55.823000+00:00"
+          "updated_at": "2026-12-10T14:27:44.369000+00:00"
         },
         "MF": {
           "status": "calculated",
           "field": "megaValue",
-          "updated_at": "2026-12-09T14:42:55.823000+00:00"
+          "updated_at": "2026-12-10T14:27:44.369000+00:00"
         },
         "MFR": {
           "status": "source",
           "field": "megaValue",
-          "updated_at": "2026-12-09T14:42:55.823000+00:00"
+          "updated_at": "2026-12-10T14:27:44.369000+00:00"
         }
       }
     },
@@ -26219,98 +26219,98 @@
       "rarity": null,
       "demand": "Medium",
       "price_unit": "Value",
-      "base_value": 0.094,
+      "base_value": 0.086,
       "id": "64c48c1e137ba4f492f3afef",
       "forms": {
-        "Normal": 0.094,
-        "R": 0.096,
-        "F": 0.098,
-        "FR": 0.1,
-        "N": 0.2765,
-        "NR": 0.2793,
-        "NF": 0.2822,
-        "NFR": 0.285,
-        "M": 1.1813,
-        "MR": 1.125,
-        "MF": 1.125,
-        "MFR": 1.125
+        "Normal": 0.086,
+        "R": 0.09,
+        "F": 0.093,
+        "FR": 0.095,
+        "N": 0.2688,
+        "NR": 0.2744,
+        "NF": 0.2758,
+        "NFR": 0.28,
+        "M": 1.155,
+        "MR": 1.1,
+        "MF": 1.1,
+        "MFR": 1.1
       },
       "ride_potion_forms": {
-        "Normal": 13.45,
-        "R": 13.75,
-        "F": 14.0,
-        "FR": 14.3,
-        "N": 39.55,
-        "NR": 39.95,
-        "NF": 40.35,
-        "NFR": 40.75,
-        "M": 168.95,
-        "MR": 160.9,
-        "MF": 160.9,
-        "MFR": 160.9
+        "Normal": 12.3,
+        "R": 12.85,
+        "F": 13.3,
+        "FR": 13.6,
+        "N": 38.45,
+        "NR": 39.25,
+        "NF": 39.45,
+        "NFR": 40.05,
+        "M": 165.15,
+        "MR": 157.3,
+        "MF": 157.3,
+        "MFR": 157.3
       },
-      "ride_potion_value": 13.45,
+      "ride_potion_value": 12.3,
       "estimated_forms": [],
       "form_sources": {
         "Normal": {
           "status": "calculated",
           "field": "regularValue",
-          "updated_at": "2026-12-09T14:42:40.256000+00:00"
+          "updated_at": "2026-12-10T14:38:09.156000+00:00"
         },
         "R": {
           "status": "calculated",
           "field": "regularValue",
-          "updated_at": "2026-12-09T14:42:40.256000+00:00"
+          "updated_at": "2026-12-10T14:38:09.156000+00:00"
         },
         "F": {
           "status": "calculated",
           "field": "regularValue",
-          "updated_at": "2026-12-09T14:42:40.256000+00:00"
+          "updated_at": "2026-12-10T14:38:09.156000+00:00"
         },
         "FR": {
           "status": "source",
           "field": "regularValue",
-          "updated_at": "2026-12-09T14:42:40.256000+00:00"
+          "updated_at": "2026-12-10T14:38:09.156000+00:00"
         },
         "N": {
           "status": "calculated",
           "field": "neonValue",
-          "updated_at": "2026-12-09T14:42:40.256000+00:00"
+          "updated_at": "2026-12-10T14:38:09.156000+00:00"
         },
         "NR": {
           "status": "calculated",
           "field": "neonValue",
-          "updated_at": "2026-12-09T14:42:40.256000+00:00"
+          "updated_at": "2026-12-10T14:38:09.156000+00:00"
         },
         "NF": {
           "status": "calculated",
           "field": "neonValue",
-          "updated_at": "2026-12-09T14:42:40.256000+00:00"
+          "updated_at": "2026-12-10T14:38:09.156000+00:00"
         },
         "NFR": {
           "status": "source",
           "field": "neonValue",
-          "updated_at": "2026-12-09T14:42:40.256000+00:00"
+          "updated_at": "2026-12-10T14:38:09.156000+00:00"
         },
         "M": {
           "status": "calculated",
           "field": "megaValue",
-          "updated_at": "2026-12-09T14:42:40.256000+00:00"
+          "updated_at": "2026-12-10T14:38:09.156000+00:00"
         },
         "MR": {
           "status": "calculated",
           "field": "megaValue",
-          "updated_at": "2026-12-09T14:42:40.256000+00:00"
+          "updated_at": "2026-12-10T14:38:09.156000+00:00"
         },
         "MF": {
           "status": "calculated",
           "field": "megaValue",
-          "updated_at": "2026-12-09T14:42:40.256000+00:00"
+          "updated_at": "2026-12-10T14:38:09.156000+00:00"
         },
         "MFR": {
           "status": "source",
           "field": "megaValue",
-          "updated_at": "2026-12-09T14:42:40.256000+00:00"
+          "updated_at": "2026-12-10T14:38:09.156000+00:00"
         }
       }
     },
@@ -32019,98 +32019,98 @@
       "rarity": null,
       "demand": "High",
       "price_unit": "Value",
-      "base_value": 0.255,
+      "base_value": 0.262,
       "id": "64df8b4213794a76fe0bc03c",
       "forms": {
-        "Normal": 0.255,
-        "R": 0.257,
-        "F": 0.259,
-        "FR": 0.2625,
-        "N": 0.635,
-        "NR": 0.635,
-        "NF": 0.635,
-        "NFR": 0.635,
-        "M": 2.1833,
-        "MR": 2.13,
-        "MF": 2.13,
-        "MFR": 2.13
+        "Normal": 0.262,
+        "R": 0.265,
+        "F": 0.266,
+        "FR": 0.27,
+        "N": 0.65,
+        "NR": 0.65,
+        "NF": 0.65,
+        "NFR": 0.65,
+        "M": 2.2038,
+        "MR": 2.15,
+        "MF": 2.15,
+        "MFR": 2.15
       },
       "ride_potion_forms": {
-        "Normal": 36.45,
-        "R": 36.75,
-        "F": 37.05,
-        "FR": 37.55,
-        "N": 90.8,
-        "NR": 90.8,
-        "NF": 90.8,
-        "NFR": 90.8,
-        "M": 312.2,
-        "MR": 304.6,
-        "MF": 304.6,
-        "MFR": 304.6
+        "Normal": 37.45,
+        "R": 37.9,
+        "F": 38.05,
+        "FR": 38.6,
+        "N": 92.95,
+        "NR": 92.95,
+        "NF": 92.95,
+        "NFR": 92.95,
+        "M": 315.15,
+        "MR": 307.45,
+        "MF": 307.45,
+        "MFR": 307.45
       },
-      "ride_potion_value": 36.45,
+      "ride_potion_value": 37.45,
       "estimated_forms": [],
       "form_sources": {
         "Normal": {
           "status": "calculated",
           "field": "regularValue",
-          "updated_at": "2026-12-09T14:25:49.415000+00:00"
+          "updated_at": "2026-12-10T14:20:58.793000+00:00"
         },
         "R": {
           "status": "calculated",
           "field": "regularValue",
-          "updated_at": "2026-12-09T14:25:49.415000+00:00"
+          "updated_at": "2026-12-10T14:20:58.793000+00:00"
         },
         "F": {
           "status": "calculated",
           "field": "regularValue",
-          "updated_at": "2026-12-09T14:25:49.415000+00:00"
+          "updated_at": "2026-12-10T14:20:58.793000+00:00"
         },
         "FR": {
           "status": "source",
           "field": "regularValue",
-          "updated_at": "2026-12-09T14:25:49.415000+00:00"
+          "updated_at": "2026-12-10T14:20:58.793000+00:00"
         },
         "N": {
           "status": "calculated",
           "field": "neonValue",
-          "updated_at": "2026-12-09T14:25:49.415000+00:00"
+          "updated_at": "2026-12-10T14:20:58.793000+00:00"
         },
         "NR": {
           "status": "calculated",
           "field": "neonValue",
-          "updated_at": "2026-12-09T14:25:49.415000+00:00"
+          "updated_at": "2026-12-10T14:20:58.793000+00:00"
         },
         "NF": {
           "status": "calculated",
           "field": "neonValue",
-          "updated_at": "2026-12-09T14:25:49.415000+00:00"
+          "updated_at": "2026-12-10T14:20:58.793000+00:00"
         },
         "NFR": {
           "status": "source",
           "field": "neonValue",
-          "updated_at": "2026-12-09T14:25:49.415000+00:00"
+          "updated_at": "2026-12-10T14:20:58.793000+00:00"
         },
         "M": {
           "status": "calculated",
           "field": "megaValue",
-          "updated_at": "2026-12-09T14:25:49.415000+00:00"
+          "updated_at": "2026-12-10T14:20:58.793000+00:00"
         },
         "MR": {
           "status": "calculated",
           "field": "megaValue",
-          "updated_at": "2026-12-09T14:25:49.415000+00:00"
+          "updated_at": "2026-12-10T14:20:58.793000+00:00"
         },
         "MF": {
           "status": "calculated",
           "field": "megaValue",
-          "updated_at": "2026-12-09T14:25:49.415000+00:00"
+          "updated_at": "2026-12-10T14:20:58.793000+00:00"
         },
         "MFR": {
           "status": "source",
           "field": "megaValue",
-          "updated_at": "2026-12-09T14:25:49.415000+00:00"
+          "updated_at": "2026-12-10T14:20:58.793000+00:00"
         }
       }
     },
@@ -32919,98 +32919,98 @@
       "rarity": null,
       "demand": "Medium",
       "price_unit": "Value",
-      "base_value": 0.127,
+      "base_value": 0.122,
       "id": "670929c90932eb0782f3e0cd",
       "forms": {
-        "Normal": 0.127,
-        "R": 0.13,
-        "F": 0.132,
-        "FR": 0.135,
-        "N": 0.3395,
-        "NR": 0.343,
-        "NF": 0.3465,
-        "NFR": 0.35,
-        "M": 1.4175,
-        "MR": 1.35,
-        "MF": 1.35,
-        "MFR": 1.35
+        "Normal": 0.122,
+        "R": 0.125,
+        "F": 0.127,
+        "FR": 0.13,
+        "N": 0.3298,
+        "NR": 0.3332,
+        "NF": 0.3366,
+        "NFR": 0.34,
+        "M": 1.3913,
+        "MR": 1.325,
+        "MF": 1.325,
+        "MFR": 1.325
       },
       "ride_potion_forms": {
-        "Normal": 18.15,
-        "R": 18.6,
-        "F": 18.9,
-        "FR": 19.3,
-        "N": 48.55,
-        "NR": 49.05,
-        "NF": 49.55,
-        "NFR": 50.05,
-        "M": 202.7,
-        "MR": 193.05,
-        "MF": 193.05,
-        "MFR": 193.05
+        "Normal": 17.45,
+        "R": 17.9,
+        "F": 18.15,
+        "FR": 18.6,
+        "N": 47.15,
+        "NR": 47.65,
+        "NF": 48.15,
+        "NFR": 48.6,
+        "M": 198.95,
+        "MR": 189.5,
+        "MF": 189.5,
+        "MFR": 189.5
       },
-      "ride_potion_value": 18.15,
+      "ride_potion_value": 17.45,
       "estimated_forms": [],
       "form_sources": {
         "Normal": {
           "status": "calculated",
           "field": "regularValue",
-          "updated_at": "2026-12-09T14:40:26.074000+00:00"
+          "updated_at": "2026-12-10T14:26:09.941000+00:00"
         },
         "R": {
           "status": "calculated",
           "field": "regularValue",
-          "updated_at": "2026-12-09T14:40:26.074000+00:00"
+          "updated_at": "2026-12-10T14:26:09.941000+00:00"
         },
         "F": {
           "status": "calculated",
           "field": "regularValue",
-          "updated_at": "2026-12-09T14:40:26.074000+00:00"
+          "updated_at": "2026-12-10T14:26:09.941000+00:00"
         },
         "FR": {
           "status": "source",
           "field": "regularValue",
-          "updated_at": "2026-12-09T14:40:26.074000+00:00"
+          "updated_at": "2026-12-10T14:26:09.941000+00:00"
         },
         "N": {
           "status": "calculated",
           "field": "neonValue",
-          "updated_at": "2026-12-09T14:40:26.074000+00:00"
+          "updated_at": "2026-12-10T14:26:09.941000+00:00"
         },
         "NR": {
           "status": "calculated",
           "field": "neonValue",
-          "updated_at": "2026-12-09T14:40:26.074000+00:00"
+          "updated_at": "2026-12-10T14:26:09.941000+00:00"
         },
         "NF": {
           "status": "calculated",
           "field": "neonValue",
-          "updated_at": "2026-12-09T14:40:26.074000+00:00"
+          "updated_at": "2026-12-10T14:26:09.941000+00:00"
         },
         "NFR": {
           "status": "source",
           "field": "neonValue",
-          "updated_at": "2026-12-09T14:40:26.074000+00:00"
+          "updated_at": "2026-12-10T14:26:09.941000+00:00"
         },
         "M": {
           "status": "calculated",
           "field": "megaValue",
-          "updated_at": "2026-12-09T14:40:26.074000+00:00"
+          "updated_at": "2026-12-10T14:26:09.941000+00:00"
         },
         "MR": {
           "status": "calculated",
           "field": "megaValue",
-          "updated_at": "2026-12-09T14:40:26.074000+00:00"
+          "updated_at": "2026-12-10T14:26:09.941000+00:00"
         },
         "MF": {
           "status": "calculated",
           "field": "megaValue",
-          "updated_at": "2026-12-09T14:40:26.074000+00:00"
+          "updated_at": "2026-12-10T14:26:09.941000+00:00"
         },
         "MFR": {
           "status": "source",
           "field": "megaValue",
-          "updated_at": "2026-12-09T14:40:26.074000+00:00"
+          "updated_at": "2026-12-10T14:26:09.941000+00:00"
         }
       }
     },
@@ -33719,98 +33719,98 @@
       "rarity": null,
       "demand": "Medium",
       "price_unit": "Value",
-      "base_value": 0.016,
+      "base_value": 0.015,
       "id": "6aeee87027f127cc0e891e1e",
       "forms": {
-        "Normal": 0.016,
-        "R": 0.018,
+        "Normal": 0.015,
+        "R": 0.017,
         "F": 0.018,
-        "FR": 0.021,
-        "N": 0.0765,
-        "NR": 0.0791,
-        "NF": 0.0808,
-        "NFR": 0.085,
-        "M": 0.3298,
-        "MR": 0.3332,
-        "MF": 0.3366,
-        "MFR": 0.34
+        "FR": 0.02,
+        "N": 0.072,
+        "NR": 0.0744,
+        "NF": 0.076,
+        "NFR": 0.08,
+        "M": 0.3104,
+        "MR": 0.3136,
+        "MF": 0.3168,
+        "MFR": 0.32
       },
       "ride_potion_forms": {
-        "Normal": 2.3,
-        "R": 2.55,
+        "Normal": 2.15,
+        "R": 2.45,
         "F": 2.55,
-        "FR": 3.0,
-        "N": 10.95,
-        "NR": 11.3,
-        "NF": 11.55,
-        "NFR": 12.15,
-        "M": 47.15,
-        "MR": 47.65,
-        "MF": 48.15,
-        "MFR": 48.6
+        "FR": 2.85,
+        "N": 10.3,
+        "NR": 10.65,
+        "NF": 10.85,
+        "NFR": 11.45,
+        "M": 44.4,
+        "MR": 44.85,
+        "MF": 45.3,
+        "MFR": 45.75
       },
-      "ride_potion_value": 2.3,
+      "ride_potion_value": 2.15,
       "estimated_forms": [],
       "form_sources": {
         "Normal": {
           "status": "calculated",
           "field": "regularValue",
-          "updated_at": "2026-12-09T14:43:10.907000+00:00"
+          "updated_at": "2026-12-10T14:27:55.783000+00:00"
         },
         "R": {
           "status": "calculated",
           "field": "regularValue",
-          "updated_at": "2026-12-09T14:43:10.907000+00:00"
+          "updated_at": "2026-12-10T14:27:55.783000+00:00"
         },
         "F": {
           "status": "calculated",
           "field": "regularValue",
-          "updated_at": "2026-12-09T14:43:10.907000+00:00"
+          "updated_at": "2026-12-10T14:27:55.783000+00:00"
         },
         "FR": {
           "status": "source",
           "field": "regularValue",
-          "updated_at": "2026-12-09T14:43:10.907000+00:00"
+          "updated_at": "2026-12-10T14:27:55.783000+00:00"
         },
         "N": {
           "status": "calculated",
           "field": "neonValue",
-          "updated_at": "2026-12-09T14:43:10.907000+00:00"
+          "updated_at": "2026-12-10T14:27:55.783000+00:00"
         },
         "NR": {
           "status": "calculated",
           "field": "neonValue",
-          "updated_at": "2026-12-09T14:43:10.907000+00:00"
+          "updated_at": "2026-12-10T14:27:55.783000+00:00"
         },
         "NF": {
           "status": "calculated",
           "field": "neonValue",
-          "updated_at": "2026-12-09T14:43:10.907000+00:00"
+          "updated_at": "2026-12-10T14:27:55.783000+00:00"
         },
         "NFR": {
           "status": "source",
           "field": "neonValue",
-          "updated_at": "2026-12-09T14:43:10.907000+00:00"
+          "updated_at": "2026-12-10T14:27:55.783000+00:00"
         },
         "M": {
           "status": "calculated",
           "field": "megaValue",
-          "updated_at": "2026-12-09T14:43:10.907000+00:00"
+          "updated_at": "2026-12-10T14:27:55.783000+00:00"
         },
         "MR": {
           "status": "calculated",
           "field": "megaValue",
-          "updated_at": "2026-12-09T14:43:10.907000+00:00"
+          "updated_at": "2026-12-10T14:27:55.783000+00:00"
         },
         "MF": {
           "status": "calculated",
           "field": "megaValue",
-          "updated_at": "2026-12-09T14:43:10.907000+00:00"
+          "updated_at": "2026-12-10T14:27:55.783000+00:00"
         },
         "MFR": {
           "status": "source",
           "field": "megaValue",
-          "updated_at": "2026-12-09T14:43:10.907000+00:00"
+          "updated_at": "2026-12-10T14:27:55.783000+00:00"
         }
       }
     },
@@ -35319,13 +35319,13 @@
       "rarity": null,
       "demand": "High",
       "price_unit": "Value",
-      "base_value": 0.46,
+      "base_value": 0.465,
       "id": "64b2446e5eb0a4c70cd0131c",
       "forms": {
-        "Normal": 0.46,
-        "R": 0.465,
-        "F": 0.465,
-        "FR": 0.47,
+        "Normal": 0.465,
+        "R": 0.47,
+        "F": 0.47,
+        "FR": 0.475,
         "N": 1.325,
         "NR": 1.3,
         "NF": 1.3,
@@ -35336,10 +35336,10 @@
         "MFR": 4.975
       },
       "ride_potion_forms": {
-        "Normal": 65.8,
-        "R": 66.5,
-        "F": 66.5,
-        "FR": 67.2,
+        "Normal": 66.5,
+        "R": 67.2,
+        "F": 67.2,
+        "FR": 67.95,
         "N": 189.5,
         "NR": 185.9,
         "NF": 185.9,
@@ -35349,68 +35349,68 @@
         "MF": 718.6,
         "MFR": 711.45
       },
-      "ride_potion_value": 65.8,
+      "ride_potion_value": 66.5,
       "estimated_forms": [],
       "form_sources": {
         "Normal": {
           "status": "source",
           "field": "npRegularValue",
-          "updated_at": "2026-12-09T14:28:37.153000+00:00"
+          "updated_at": "2026-12-10T14:18:44.605000+00:00"
         },
         "R": {
           "status": "source",
           "field": "rValue",
-          "updated_at": "2026-12-09T14:28:37.153000+00:00"
+          "updated_at": "2026-12-10T14:18:44.605000+00:00"
         },
         "F": {
           "status": "source",
           "field": "fValue",
-          "updated_at": "2026-12-09T14:28:37.153000+00:00"
+          "updated_at": "2026-12-10T14:18:44.605000+00:00"
         },
         "FR": {
           "status": "source",
           "field": "regularValue",
-          "updated_at": "2026-12-09T14:28:37.153000+00:00"
+          "updated_at": "2026-12-10T14:18:44.605000+00:00"
         },
         "N": {
           "status": "source",
           "field": "npNeonValue",
-          "updated_at": "2026-12-09T14:28:37.153000+00:00"
+          "updated_at": "2026-12-10T14:18:44.605000+00:00"
         },
         "NR": {
           "status": "source",
           "field": "nrValue",
-          "updated_at": "2026-12-09T14:28:37.153000+00:00"
+          "updated_at": "2026-12-10T14:18:44.605000+00:00"
         },
         "NF": {
           "status": "source",
           "field": "nfValue",
-          "updated_at": "2026-12-09T14:28:37.153000+00:00"
+          "updated_at": "2026-12-10T14:18:44.605000+00:00"
         },
         "NFR": {
           "status": "source",
           "field": "neonValue",
-          "updated_at": "2026-12-09T14:28:37.153000+00:00"
+          "updated_at": "2026-12-10T14:18:44.605000+00:00"
         },
         "M": {
           "status": "source",
           "field": "npMegaValue",
-          "updated_at": "2026-12-09T14:28:37.153000+00:00"
+          "updated_at": "2026-12-10T14:18:44.605000+00:00"
         },
         "MR": {
           "status": "source",
           "field": "mrValue",
-          "updated_at": "2026-12-09T14:28:37.153000+00:00"
+          "updated_at": "2026-12-10T14:18:44.605000+00:00"
         },
         "MF": {
           "status": "source",
           "field": "mfValue",
-          "updated_at": "2026-12-09T14:28:37.153000+00:00"
+          "updated_at": "2026-12-10T14:18:44.605000+00:00"
         },
         "MFR": {
           "status": "source",
           "field": "megaValue",
-          "updated_at": "2026-12-09T14:28:37.153000+00:00"
+          "updated_at": "2026-12-10T14:18:44.605000+00:00"
         }
       }
     },
@@ -36319,13 +36319,13 @@
       "rarity": null,
       "demand": "High",
       "price_unit": "Value",
-      "base_value": 0.247,
+      "base_value": 0.252,
       "id": "64ca7dfe6c83cdf46c57fc4d",
       "forms": {
-        "Normal": 0.247,
-        "R": 0.25,
-        "F": 0.251,
-        "FR": 0.255,
+        "Normal": 0.252,
+        "R": 0.255,
+        "F": 0.256,
+        "FR": 0.26,
         "N": 0.69,
         "NR": 0.69,
         "NF": 0.69,
@@ -36336,10 +36336,10 @@
         "MFR": 2.475
       },
       "ride_potion_forms": {
-        "Normal": 35.3,
-        "R": 35.75,
-        "F": 35.9,
-        "FR": 36.45,
+        "Normal": 36.05,
+        "R": 36.45,
+        "F": 36.6,
+        "FR": 37.2,
         "N": 98.65,
         "NR": 98.65,
         "NF": 98.65,
@@ -36349,68 +36349,68 @@
         "MF": 353.95,
         "MFR": 353.95
       },
-      "ride_potion_value": 35.3,
+      "ride_potion_value": 36.05,
       "estimated_forms": [],
       "form_sources": {
         "Normal": {
           "status": "calculated",
           "field": "regularValue",
-          "updated_at": "2026-12-09T14:25:58.151000+00:00"
+          "updated_at": "2026-12-10T14:22:29.018000+00:00"
         },
         "R": {
           "status": "calculated",
           "field": "regularValue",
-          "updated_at": "2026-12-09T14:25:58.151000+00:00"
+          "updated_at": "2026-12-10T14:22:29.018000+00:00"
         },
         "F": {
           "status": "calculated",
           "field": "regularValue",
-          "updated_at": "2026-12-09T14:25:58.151000+00:00"
+          "updated_at": "2026-12-10T14:22:29.018000+00:00"
         },
         "FR": {
           "status": "source",
           "field": "regularValue",
-          "updated_at": "2026-12-09T14:25:58.151000+00:00"
+          "updated_at": "2026-12-10T14:22:29.018000+00:00"
         },
         "N": {
           "status": "calculated",
           "field": "neonValue",
-          "updated_at": "2026-12-09T14:25:58.151000+00:00"
+          "updated_at": "2026-12-10T14:22:29.018000+00:00"
         },
         "NR": {
           "status": "calculated",
           "field": "neonValue",
-          "updated_at": "2026-12-09T14:25:58.151000+00:00"
+          "updated_at": "2026-12-10T14:22:29.018000+00:00"
         },
         "NF": {
           "status": "calculated",
           "field": "neonValue",
-          "updated_at": "2026-12-09T14:25:58.151000+00:00"
+          "updated_at": "2026-12-10T14:22:29.018000+00:00"
         },
         "NFR": {
           "status": "source",
           "field": "neonValue",
-          "updated_at": "2026-12-09T14:25:58.151000+00:00"
+          "updated_at": "2026-12-10T14:22:29.018000+00:00"
         },
         "M": {
           "status": "calculated",
           "field": "megaValue",
-          "updated_at": "2026-12-09T14:25:58.151000+00:00"
+          "updated_at": "2026-12-10T14:22:29.018000+00:00"
         },
         "MR": {
           "status": "calculated",
           "field": "megaValue",
-          "updated_at": "2026-12-09T14:25:58.151000+00:00"
+          "updated_at": "2026-12-10T14:22:29.018000+00:00"
         },
         "MF": {
           "status": "calculated",
           "field": "megaValue",
-          "updated_at": "2026-12-09T14:25:58.151000+00:00"
+          "updated_at": "2026-12-10T14:22:29.018000+00:00"
         },
         "MFR": {
           "status": "source",
           "field": "megaValue",
-          "updated_at": "2026-12-09T14:25:58.151000+00:00"
+          "updated_at": "2026-12-10T14:22:29.018000+00:00"
         }
       }
     },
@@ -38819,98 +38819,98 @@
       "rarity": null,
       "demand": "Medium",
       "price_unit": "Value",
-      "base_value": 0.194,
+      "base_value": 0.189,
       "id": "67234b5a0932eb0782f3e0dc",
       "forms": {
-        "Normal": 0.194,
-        "R": 0.196,
-        "F": 0.197,
-        "FR": 0.2,
-        "N": 0.735,
-        "NR": 0.735,
-        "NF": 0.735,
-        "NFR": 0.735,
-        "M": 3.0188,
-        "MR": 2.875,
-        "MF": 2.875,
-        "MFR": 2.875
+        "Normal": 0.189,
+        "R": 0.191,
+        "F": 0.192,
+        "FR": 0.195,
+        "N": 0.72,
+        "NR": 0.72,
+        "NF": 0.72,
+        "NFR": 0.72,
+        "M": 2.94,
+        "MR": 2.8,
+        "MF": 2.8,
+        "MFR": 2.8
       },
       "ride_potion_forms": {
-        "Normal": 27.75,
-        "R": 28.05,
-        "F": 28.15,
-        "FR": 28.6,
-        "N": 105.1,
-        "NR": 105.1,
-        "NF": 105.1,
-        "NFR": 105.1,
-        "M": 431.7,
-        "MR": 411.15,
-        "MF": 411.15,
-        "MFR": 411.15
+        "Normal": 27.05,
+        "R": 27.3,
+        "F": 27.45,
+        "FR": 27.9,
+        "N": 102.95,
+        "NR": 102.95,
+        "NF": 102.95,
+        "NFR": 102.95,
+        "M": 420.4,
+        "MR": 400.4,
+        "MF": 400.4,
+        "MFR": 400.4
       },
-      "ride_potion_value": 27.75,
+      "ride_potion_value": 27.05,
       "estimated_forms": [],
       "form_sources": {
         "Normal": {
           "status": "calculated",
           "field": "regularValue",
-          "updated_at": "2026-12-09T14:38:37.955000+00:00"
+          "updated_at": "2026-12-10T14:24:55.986000+00:00"
         },
         "R": {
           "status": "calculated",
           "field": "regularValue",
-          "updated_at": "2026-12-09T14:38:37.955000+00:00"
+          "updated_at": "2026-12-10T14:24:55.986000+00:00"
         },
         "F": {
           "status": "calculated",
           "field": "regularValue",
-          "updated_at": "2026-12-09T14:38:37.955000+00:00"
+          "updated_at": "2026-12-10T14:24:55.986000+00:00"
         },
         "FR": {
           "status": "source",
           "field": "regularValue",
-          "updated_at": "2026-12-09T14:38:37.955000+00:00"
+          "updated_at": "2026-12-10T14:24:55.986000+00:00"
         },
         "N": {
           "status": "calculated",
           "field": "neonValue",
-          "updated_at": "2026-12-09T14:38:37.955000+00:00"
+          "updated_at": "2026-12-10T14:24:55.986000+00:00"
         },
         "NR": {
           "status": "calculated",
           "field": "neonValue",
-          "updated_at": "2026-12-09T14:38:37.955000+00:00"
+          "updated_at": "2026-12-10T14:24:55.986000+00:00"
         },
         "NF": {
           "status": "calculated",
           "field": "neonValue",
-          "updated_at": "2026-12-09T14:38:37.955000+00:00"
+          "updated_at": "2026-12-10T14:24:55.986000+00:00"
         },
         "NFR": {
           "status": "source",
           "field": "neonValue",
-          "updated_at": "2026-12-09T14:38:37.955000+00:00"
+          "updated_at": "2026-12-10T14:24:55.986000+00:00"
         },
         "M": {
           "status": "calculated",
           "field": "megaValue",
-          "updated_at": "2026-12-09T14:38:37.955000+00:00"
+          "updated_at": "2026-12-10T14:24:55.986000+00:00"
         },
         "MR": {
           "status": "calculated",
           "field": "megaValue",
-          "updated_at": "2026-12-09T14:38:37.955000+00:00"
+          "updated_at": "2026-12-10T14:24:55.986000+00:00"
         },
         "MF": {
           "status": "calculated",
           "field": "megaValue",
-          "updated_at": "2026-12-09T14:38:37.955000+00:00"
+          "updated_at": "2026-12-10T14:24:55.986000+00:00"
         },
         "MFR": {
           "status": "source",
           "field": "megaValue",
-          "updated_at": "2026-12-09T14:38:37.955000+00:00"
+          "updated_at": "2026-12-10T14:24:55.986000+00:00"
         }
       }
     },
@@ -45519,98 +45519,98 @@
       "rarity": null,
       "demand": "Medium",
       "price_unit": "Value",
-      "base_value": 0.034,
+      "base_value": 0.032,
       "id": "6aae214327f127cc0e89140c",
       "forms": {
-        "Normal": 0.034,
-        "R": 0.036,
-        "F": 0.037,
-        "FR": 0.04,
-        "N": 0.1504,
-        "NR": 0.1536,
-        "NF": 0.156,
-        "NFR": 0.16,
-        "M": 0.6288,
-        "MR": 0.632,
-        "MF": 0.6352,
-        "MFR": 0.64
+        "Normal": 0.032,
+        "R": 0.035,
+        "F": 0.035,
+        "FR": 0.0385,
+        "N": 0.1457,
+        "NR": 0.1488,
+        "NF": 0.1511,
+        "NFR": 0.155,
+        "M": 0.6092,
+        "MR": 0.6123,
+        "MF": 0.6154,
+        "MFR": 0.62
       },
       "ride_potion_forms": {
-        "Normal": 4.85,
-        "R": 5.15,
-        "F": 5.3,
-        "FR": 5.7,
-        "N": 21.5,
-        "NR": 21.95,
-        "NF": 22.3,
-        "NFR": 22.9,
-        "M": 89.9,
-        "MR": 90.4,
-        "MF": 90.85,
-        "MFR": 91.5
+        "Normal": 4.6,
+        "R": 5.0,
+        "F": 5.0,
+        "FR": 5.5,
+        "N": 20.85,
+        "NR": 21.3,
+        "NF": 21.6,
+        "NFR": 22.15,
+        "M": 87.1,
+        "MR": 87.55,
+        "MF": 88.0,
+        "MFR": 88.65
       },
-      "ride_potion_value": 4.85,
+      "ride_potion_value": 4.6,
       "estimated_forms": [],
       "form_sources": {
         "Normal": {
           "status": "calculated",
           "field": "regularValue",
-          "updated_at": "2026-12-09T14:47:08.102000+00:00"
+          "updated_at": "2026-12-10T14:29:33.311000+00:00"
         },
         "R": {
           "status": "calculated",
           "field": "regularValue",
-          "updated_at": "2026-12-09T14:47:08.102000+00:00"
+          "updated_at": "2026-12-10T14:29:33.311000+00:00"
         },
         "F": {
           "status": "calculated",
           "field": "regularValue",
-          "updated_at": "2026-12-09T14:47:08.102000+00:00"
+          "updated_at": "2026-12-10T14:29:33.311000+00:00"
         },
         "FR": {
           "status": "source",
           "field": "regularValue",
-          "updated_at": "2026-12-09T14:47:08.102000+00:00"
+          "updated_at": "2026-12-10T14:29:33.311000+00:00"
         },
         "N": {
           "status": "calculated",
           "field": "neonValue",
-          "updated_at": "2026-12-09T14:47:08.102000+00:00"
+          "updated_at": "2026-12-10T14:29:33.311000+00:00"
         },
         "NR": {
           "status": "calculated",
           "field": "neonValue",
-          "updated_at": "2026-12-09T14:47:08.102000+00:00"
+          "updated_at": "2026-12-10T14:29:33.311000+00:00"
         },
         "NF": {
           "status": "calculated",
           "field": "neonValue",
-          "updated_at": "2026-12-09T14:47:08.102000+00:00"
+          "updated_at": "2026-12-10T14:29:33.311000+00:00"
         },
         "NFR": {
           "status": "source",
           "field": "neonValue",
-          "updated_at": "2026-12-09T14:47:08.102000+00:00"
+          "updated_at": "2026-12-10T14:29:33.311000+00:00"
         },
         "M": {
           "status": "calculated",
           "field": "megaValue",
-          "updated_at": "2026-12-09T14:47:08.102000+00:00"
+          "updated_at": "2026-12-10T14:29:33.311000+00:00"
         },
         "MR": {
           "status": "calculated",
           "field": "megaValue",
-          "updated_at": "2026-12-09T14:47:08.102000+00:00"
+          "updated_at": "2026-12-10T14:29:33.311000+00:00"
         },
         "MF": {
           "status": "calculated",
           "field": "megaValue",
-          "updated_at": "2026-12-09T14:47:08.102000+00:00"
+          "updated_at": "2026-12-10T14:29:33.311000+00:00"
         },
         "MFR": {
           "status": "source",
           "field": "megaValue",
-          "updated_at": "2026-12-09T14:47:08.102000+00:00"
+          "updated_at": "2026-12-10T14:29:33.311000+00:00"
         }
       }
     },
@@ -46126,28 +46126,28 @@
         "R": 0.166,
         "F": 0.169,
         "FR": 0.1725,
-        "N": 0.5093,
-        "NR": 0.5145,
-        "NF": 0.5198,
-        "NFR": 0.525,
-        "M": 2.07,
-        "MR": 2.07,
-        "MF": 2.07,
-        "MFR": 2.07
+        "N": 0.5141,
+        "NR": 0.5194,
+        "NF": 0.5247,
+        "NFR": 0.53,
+        "M": 2.09,
+        "MR": 2.09,
+        "MF": 2.09,
+        "MFR": 2.09
       },
       "ride_potion_forms": {
         "Normal": 23.15,
         "R": 23.75,
         "F": 24.15,
         "FR": 24.65,
-        "N": 72.85,
-        "NR": 73.55,
-        "NF": 74.35,
-        "NFR": 75.1,
-        "M": 296.0,
-        "MR": 296.0,
-        "MF": 296.0,
-        "MFR": 296.0
+        "N": 73.5,
+        "NR": 74.25,
+        "NF": 75.05,
+        "NFR": 75.8,
+        "M": 298.85,
+        "MR": 298.85,
+        "MF": 298.85,
+        "MFR": 298.85
       },
       "ride_potion_value": 23.15,
       "estimated_forms": [],
@@ -46155,62 +46155,62 @@
         "Normal": {
           "status": "calculated",
           "field": "regularValue",
-          "updated_at": "2026-12-09T15:16:01.550000+00:00"
+          "updated_at": "2026-12-10T14:20:22.714000+00:00"
         },
         "R": {
           "status": "calculated",
           "field": "regularValue",
-          "updated_at": "2026-12-09T15:16:01.550000+00:00"
+          "updated_at": "2026-12-10T14:20:22.714000+00:00"
         },
         "F": {
           "status": "calculated",
           "field": "regularValue",
-          "updated_at": "2026-12-09T15:16:01.550000+00:00"
+          "updated_at": "2026-12-10T14:20:22.714000+00:00"
         },
         "FR": {
           "status": "source",
           "field": "regularValue",
-          "updated_at": "2026-12-09T15:16:01.550000+00:00"
+          "updated_at": "2026-12-10T14:20:22.714000+00:00"
         },
         "N": {
           "status": "calculated",
           "field": "neonValue",
-          "updated_at": "2026-12-09T15:16:01.550000+00:00"
+          "updated_at": "2026-12-10T14:20:22.714000+00:00"
         },
         "NR": {
           "status": "calculated",
           "field": "neonValue",
-          "updated_at": "2026-12-09T15:16:01.550000+00:00"
+          "updated_at": "2026-12-10T14:20:22.714000+00:00"
         },
         "NF": {
           "status": "calculated",
           "field": "neonValue",
-          "updated_at": "2026-12-09T15:16:01.550000+00:00"
+          "updated_at": "2026-12-10T14:20:22.714000+00:00"
         },
         "NFR": {
           "status": "source",
           "field": "neonValue",
-          "updated_at": "2026-12-09T15:16:01.550000+00:00"
+          "updated_at": "2026-12-10T14:20:22.714000+00:00"
         },
         "M": {
           "status": "calculated",
           "field": "megaValue",
-          "updated_at": "2026-12-09T15:16:01.550000+00:00"
+          "updated_at": "2026-12-10T14:20:22.714000+00:00"
         },
         "MR": {
           "status": "calculated",
           "field": "megaValue",
-          "updated_at": "2026-12-09T15:16:01.550000+00:00"
+          "updated_at": "2026-12-10T14:20:22.714000+00:00"
         },
         "MF": {
           "status": "calculated",
           "field": "megaValue",
-          "updated_at": "2026-12-09T15:16:01.550000+00:00"
+          "updated_at": "2026-12-10T14:20:22.714000+00:00"
         },
         "MFR": {
           "status": "source",
           "field": "megaValue",
-          "updated_at": "2026-12-09T15:16:01.550000+00:00"
+          "updated_at": "2026-12-10T14:20:22.714000+00:00"
         }
       }
     },
@@ -46719,98 +46719,98 @@
       "rarity": null,
       "demand": "High",
       "price_unit": "Value",
-      "base_value": 0.291,
+      "base_value": 0.296,
       "id": "66711cd9e7e30c11928b76e9",
       "forms": {
-        "Normal": 0.291,
-        "R": 0.294,
-        "F": 0.296,
-        "FR": 0.3,
-        "N": 0.74,
-        "NR": 0.74,
-        "NF": 0.74,
-        "NFR": 0.74,
+        "Normal": 0.296,
+        "R": 0.299,
+        "F": 0.3,
+        "FR": 0.305,
+        "N": 0.75,
+        "NR": 0.75,
+        "NF": 0.75,
+        "NFR": 0.75,
         "M": 2.6394,
         "MR": 2.575,
         "MF": 2.575,
         "MFR": 2.575
       },
       "ride_potion_forms": {
-        "Normal": 41.6,
-        "R": 42.05,
-        "F": 42.35,
-        "FR": 42.9,
-        "N": 105.8,
-        "NR": 105.8,
-        "NF": 105.8,
-        "NFR": 105.8,
+        "Normal": 42.35,
+        "R": 42.75,
+        "F": 42.9,
+        "FR": 43.6,
+        "N": 107.25,
+        "NR": 107.25,
+        "NF": 107.25,
+        "NFR": 107.25,
         "M": 377.45,
         "MR": 368.25,
         "MF": 368.25,
         "MFR": 368.25
       },
-      "ride_potion_value": 41.6,
+      "ride_potion_value": 42.35,
       "estimated_forms": [],
       "form_sources": {
         "Normal": {
           "status": "calculated",
           "field": "regularValue",
-          "updated_at": "2026-12-09T14:25:03.574000+00:00"
+          "updated_at": "2026-12-10T14:20:33.977000+00:00"
         },
         "R": {
           "status": "calculated",
           "field": "regularValue",
-          "updated_at": "2026-12-09T14:25:03.574000+00:00"
+          "updated_at": "2026-12-10T14:20:33.977000+00:00"
         },
         "F": {
           "status": "calculated",
           "field": "regularValue",
-          "updated_at": "2026-12-09T14:25:03.574000+00:00"
+          "updated_at": "2026-12-10T14:20:33.977000+00:00"
         },
         "FR": {
           "status": "source",
           "field": "regularValue",
-          "updated_at": "2026-12-09T14:25:03.574000+00:00"
+          "updated_at": "2026-12-10T14:20:33.977000+00:00"
         },
         "N": {
           "status": "calculated",
           "field": "neonValue",
-          "updated_at": "2026-12-09T14:25:03.574000+00:00"
+          "updated_at": "2026-12-10T14:20:33.977000+00:00"
         },
         "NR": {
           "status": "calculated",
           "field": "neonValue",
-          "updated_at": "2026-12-09T14:25:03.574000+00:00"
+          "updated_at": "2026-12-10T14:20:33.977000+00:00"
         },
         "NF": {
           "status": "calculated",
           "field": "neonValue",
-          "updated_at": "2026-12-09T14:25:03.574000+00:00"
+          "updated_at": "2026-12-10T14:20:33.977000+00:00"
         },
         "NFR": {
           "status": "source",
           "field": "neonValue",
-          "updated_at": "2026-12-09T14:25:03.574000+00:00"
+          "updated_at": "2026-12-10T14:20:33.977000+00:00"
         },
         "M": {
           "status": "calculated",
           "field": "megaValue",
-          "updated_at": "2026-12-09T14:25:03.574000+00:00"
+          "updated_at": "2026-12-10T14:20:33.977000+00:00"
         },
         "MR": {
           "status": "calculated",
           "field": "megaValue",
-          "updated_at": "2026-12-09T14:25:03.574000+00:00"
+          "updated_at": "2026-12-10T14:20:33.977000+00:00"
         },
         "MF": {
           "status": "calculated",
           "field": "megaValue",
-          "updated_at": "2026-12-09T14:25:03.574000+00:00"
+          "updated_at": "2026-12-10T14:20:33.977000+00:00"
         },
         "MFR": {
           "status": "source",
           "field": "megaValue",
-          "updated_at": "2026-12-09T14:25:03.574000+00:00"
+          "updated_at": "2026-12-10T14:20:33.977000+00:00"
         }
       }
     },
@@ -52225,29 +52225,29 @@
         "Normal": 0.028,
         "R": 0.031,
         "F": 0.032,
-        "FR": 0.0355,
-        "N": 0.1311,
-        "NR": 0.1354,
-        "NF": 0.1389,
-        "NFR": 0.1425,
-        "M": 0.5558,
-        "MR": 0.5615,
-        "MF": 0.5654,
-        "MFR": 0.57
+        "FR": 0.035,
+        "N": 0.1288,
+        "NR": 0.133,
+        "NF": 0.1365,
+        "NFR": 0.14,
+        "M": 0.546,
+        "MR": 0.5516,
+        "MF": 0.5555,
+        "MFR": 0.56
       },
       "ride_potion_forms": {
         "Normal": 4.0,
         "R": 4.45,
         "F": 4.6,
-        "FR": 5.1,
-        "N": 18.75,
-        "NR": 19.35,
-        "NF": 19.85,
-        "NFR": 20.4,
-        "M": 79.5,
-        "MR": 80.3,
-        "MF": 80.85,
-        "MFR": 81.5
+        "FR": 5.0,
+        "N": 18.4,
+        "NR": 19.0,
+        "NF": 19.5,
+        "NFR": 20.0,
+        "M": 78.1,
+        "MR": 78.9,
+        "MF": 79.45,
+        "MFR": 80.1
       },
       "ride_potion_value": 4.0,
       "estimated_forms": [],
@@ -52255,62 +52255,62 @@
         "Normal": {
           "status": "calculated",
           "field": "regularValue",
-          "updated_at": "2026-12-09T14:42:04.290000+00:00"
+          "updated_at": "2026-12-10T14:27:33.046000+00:00"
         },
         "R": {
           "status": "calculated",
           "field": "regularValue",
-          "updated_at": "2026-12-09T14:42:04.290000+00:00"
+          "updated_at": "2026-12-10T14:27:33.046000+00:00"
         },
         "F": {
           "status": "calculated",
           "field": "regularValue",
-          "updated_at": "2026-12-09T14:42:04.290000+00:00"
+          "updated_at": "2026-12-10T14:27:33.046000+00:00"
         },
         "FR": {
           "status": "source",
           "field": "regularValue",
-          "updated_at": "2026-12-09T14:42:04.290000+00:00"
+          "updated_at": "2026-12-10T14:27:33.046000+00:00"
         },
         "N": {
           "status": "calculated",
           "field": "neonValue",
-          "updated_at": "2026-12-09T14:42:04.290000+00:00"
+          "updated_at": "2026-12-10T14:27:33.046000+00:00"
         },
         "NR": {
           "status": "calculated",
           "field": "neonValue",
-          "updated_at": "2026-12-09T14:42:04.290000+00:00"
+          "updated_at": "2026-12-10T14:27:33.046000+00:00"
         },
         "NF": {
           "status": "calculated",
           "field": "neonValue",
-          "updated_at": "2026-12-09T14:42:04.290000+00:00"
+          "updated_at": "2026-12-10T14:27:33.046000+00:00"
         },
         "NFR": {
           "status": "source",
           "field": "neonValue",
-          "updated_at": "2026-12-09T14:42:04.290000+00:00"
+          "updated_at": "2026-12-10T14:27:33.046000+00:00"
         },
         "M": {
           "status": "calculated",
           "field": "megaValue",
-          "updated_at": "2026-12-09T14:42:04.290000+00:00"
+          "updated_at": "2026-12-10T14:27:33.046000+00:00"
         },
         "MR": {
           "status": "calculated",
           "field": "megaValue",
-          "updated_at": "2026-12-09T14:42:04.290000+00:00"
+          "updated_at": "2026-12-10T14:27:33.046000+00:00"
         },
         "MF": {
           "status": "calculated",
           "field": "megaValue",
-          "updated_at": "2026-12-09T14:42:04.290000+00:00"
+          "updated_at": "2026-12-10T14:27:33.046000+00:00"
         },
         "MFR": {
           "status": "source",
           "field": "megaValue",
-          "updated_at": "2026-12-09T14:42:04.290000+00:00"
+          "updated_at": "2026-12-10T14:27:33.046000+00:00"
         }
       }
     },
@@ -57323,31 +57323,31 @@
       "id": "64c49119137ba4f492f3aff8",
       "forms": {
         "Normal": 0.022,
-        "R": 0.025,
+        "R": 0.024,
         "F": 0.025,
-        "FR": 0.028,
-        "N": 0.1035,
-        "NR": 0.1069,
-        "NF": 0.1097,
-        "NFR": 0.1125,
-        "M": 0.45,
-        "MR": 0.4433,
-        "MF": 0.4464,
-        "MFR": 0.45
+        "FR": 0.0275,
+        "N": 0.1012,
+        "NR": 0.1045,
+        "NF": 0.1073,
+        "NFR": 0.11,
+        "M": 0.44,
+        "MR": 0.4334,
+        "MF": 0.4365,
+        "MFR": 0.44
       },
       "ride_potion_forms": {
         "Normal": 3.15,
-        "R": 3.6,
+        "R": 3.45,
         "F": 3.6,
-        "FR": 4.0,
-        "N": 14.8,
-        "NR": 15.3,
-        "NF": 15.7,
-        "NFR": 16.1,
-        "M": 64.35,
-        "MR": 63.4,
-        "MF": 63.85,
-        "MFR": 64.35
+        "FR": 3.95,
+        "N": 14.45,
+        "NR": 14.95,
+        "NF": 15.35,
+        "NFR": 15.75,
+        "M": 62.9,
+        "MR": 62.0,
+        "MF": 62.4,
+        "MFR": 62.9
       },
       "ride_potion_value": 3.15,
       "estimated_forms": [],
@@ -57355,62 +57355,62 @@
         "Normal": {
           "status": "calculated",
           "field": "regularValue",
-          "updated_at": "2026-12-09T14:46:54.368000+00:00"
+          "updated_at": "2026-12-10T14:29:12.008000+00:00"
         },
         "R": {
           "status": "calculated",
           "field": "regularValue",
-          "updated_at": "2026-12-09T14:46:54.368000+00:00"
+          "updated_at": "2026-12-10T14:29:12.008000+00:00"
         },
         "F": {
           "status": "calculated",
           "field": "regularValue",
-          "updated_at": "2026-12-09T14:46:54.368000+00:00"
+          "updated_at": "2026-12-10T14:29:12.008000+00:00"
         },
         "FR": {
           "status": "source",
           "field": "regularValue",
-          "updated_at": "2026-12-09T14:46:54.368000+00:00"
+          "updated_at": "2026-12-10T14:29:12.008000+00:00"
         },
         "N": {
           "status": "calculated",
           "field": "neonValue",
-          "updated_at": "2026-12-09T14:46:54.368000+00:00"
+          "updated_at": "2026-12-10T14:29:12.008000+00:00"
         },
         "NR": {
           "status": "calculated",
           "field": "neonValue",
-          "updated_at": "2026-12-09T14:46:54.368000+00:00"
+          "updated_at": "2026-12-10T14:29:12.008000+00:00"
         },
         "NF": {
           "status": "calculated",
           "field": "neonValue",
-          "updated_at": "2026-12-09T14:46:54.368000+00:00"
+          "updated_at": "2026-12-10T14:29:12.008000+00:00"
         },
         "NFR": {
           "status": "source",
           "field": "neonValue",
-          "updated_at": "2026-12-09T14:46:54.368000+00:00"
+          "updated_at": "2026-12-10T14:29:12.008000+00:00"
         },
         "M": {
           "status": "calculated",
           "field": "megaValue",
-          "updated_at": "2026-12-09T14:46:54.368000+00:00"
+          "updated_at": "2026-12-10T14:29:12.008000+00:00"
         },
         "MR": {
           "status": "calculated",
           "field": "megaValue",
-          "updated_at": "2026-12-09T14:46:54.368000+00:00"
+          "updated_at": "2026-12-10T14:29:12.008000+00:00"
         },
         "MF": {
           "status": "calculated",
           "field": "megaValue",
-          "updated_at": "2026-12-09T14:46:54.368000+00:00"
+          "updated_at": "2026-12-10T14:29:12.008000+00:00"
         },
         "MFR": {
           "status": "source",
           "field": "megaValue",
-          "updated_at": "2026-12-09T14:46:54.368000+00:00"
+          "updated_at": "2026-12-10T14:29:12.008000+00:00"
         }
       }
     },
@@ -61819,98 +61819,98 @@
       "rarity": null,
       "demand": "Medium",
       "price_unit": "Value",
-      "base_value": 0.024,
+      "base_value": 0.026,
       "id": "698611b1fc680d64e0e864da",
       "forms": {
-        "Normal": 0.024,
-        "R": 0.027,
-        "F": 0.028,
-        "FR": 0.031,
-        "N": 0.1058,
-        "NR": 0.1093,
-        "NF": 0.1121,
-        "NFR": 0.115,
-        "M": 0.4485,
-        "MR": 0.4531,
-        "MF": 0.4563,
-        "MFR": 0.46
+        "Normal": 0.026,
+        "R": 0.028,
+        "F": 0.029,
+        "FR": 0.0325,
+        "N": 0.1081,
+        "NR": 0.1116,
+        "NF": 0.1146,
+        "NFR": 0.1175,
+        "M": 0.4583,
+        "MR": 0.463,
+        "MF": 0.4662,
+        "MFR": 0.47
       },
       "ride_potion_forms": {
-        "Normal": 3.45,
-        "R": 3.85,
-        "F": 4.0,
-        "FR": 4.45,
-        "N": 15.15,
-        "NR": 15.65,
-        "NF": 16.05,
-        "NFR": 16.45,
-        "M": 64.15,
-        "MR": 64.8,
-        "MF": 65.25,
-        "MFR": 65.8
+        "Normal": 3.7,
+        "R": 4.0,
+        "F": 4.15,
+        "FR": 4.65,
+        "N": 15.45,
+        "NR": 15.95,
+        "NF": 16.4,
+        "NFR": 16.8,
+        "M": 65.55,
+        "MR": 66.2,
+        "MF": 66.65,
+        "MFR": 67.2
       },
-      "ride_potion_value": 3.45,
+      "ride_potion_value": 3.7,
       "estimated_forms": [],
       "form_sources": {
         "Normal": {
           "status": "calculated",
           "field": "regularValue",
-          "updated_at": "2026-12-09T14:35:05.881000+00:00"
+          "updated_at": "2026-12-10T14:22:52.584000+00:00"
         },
         "R": {
           "status": "calculated",
           "field": "regularValue",
-          "updated_at": "2026-12-09T14:35:05.881000+00:00"
+          "updated_at": "2026-12-10T14:22:52.584000+00:00"
         },
         "F": {
           "status": "calculated",
           "field": "regularValue",
-          "updated_at": "2026-12-09T14:35:05.881000+00:00"
+          "updated_at": "2026-12-10T14:22:52.584000+00:00"
         },
         "FR": {
           "status": "source",
           "field": "regularValue",
-          "updated_at": "2026-12-09T14:35:05.881000+00:00"
+          "updated_at": "2026-12-10T14:22:52.584000+00:00"
         },
         "N": {
           "status": "calculated",
           "field": "neonValue",
-          "updated_at": "2026-12-09T14:35:05.881000+00:00"
+          "updated_at": "2026-12-10T14:22:52.584000+00:00"
         },
         "NR": {
           "status": "calculated",
           "field": "neonValue",
-          "updated_at": "2026-12-09T14:35:05.881000+00:00"
+          "updated_at": "2026-12-10T14:22:52.584000+00:00"
         },
         "NF": {
           "status": "calculated",
           "field": "neonValue",
-          "updated_at": "2026-12-09T14:35:05.881000+00:00"
+          "updated_at": "2026-12-10T14:22:52.584000+00:00"
         },
         "NFR": {
           "status": "source",
           "field": "neonValue",
-          "updated_at": "2026-12-09T14:35:05.881000+00:00"
+          "updated_at": "2026-12-10T14:22:52.584000+00:00"
         },
         "M": {
           "status": "calculated",
           "field": "megaValue",
-          "updated_at": "2026-12-09T14:35:05.881000+00:00"
+          "updated_at": "2026-12-10T14:22:52.584000+00:00"
         },
         "MR": {
           "status": "calculated",
           "field": "megaValue",
-          "updated_at": "2026-12-09T14:35:05.881000+00:00"
+          "updated_at": "2026-12-10T14:22:52.584000+00:00"
         },
         "MF": {
           "status": "calculated",
           "field": "megaValue",
-          "updated_at": "2026-12-09T14:35:05.881000+00:00"
+          "updated_at": "2026-12-10T14:22:52.584000+00:00"
         },
         "MFR": {
           "status": "source",
           "field": "megaValue",
-          "updated_at": "2026-12-09T14:35:05.881000+00:00"
+          "updated_at": "2026-12-10T14:22:52.584000+00:00"
         }
       }
     },
@@ -62219,98 +62219,98 @@
       "rarity": null,
       "demand": "Medium",
       "price_unit": "Value",
-      "base_value": 0.08,
+      "base_value": 0.078,
       "id": "6772a2f23c4d0d73e8b6461c",
       "forms": {
-        "Normal": 0.08,
-        "R": 0.082,
-        "F": 0.083,
-        "FR": 0.085,
-        "N": 0.3298,
-        "NR": 0.3332,
-        "NF": 0.3366,
-        "NFR": 0.34,
-        "M": 1.4094,
-        "MR": 1.375,
-        "MF": 1.375,
-        "MFR": 1.375
+        "Normal": 0.078,
+        "R": 0.079,
+        "F": 0.081,
+        "FR": 0.0825,
+        "N": 0.325,
+        "NR": 0.3283,
+        "NF": 0.3317,
+        "NFR": 0.335,
+        "M": 1.3838,
+        "MR": 1.35,
+        "MF": 1.35,
+        "MFR": 1.35
       },
       "ride_potion_forms": {
-        "Normal": 11.45,
-        "R": 11.75,
-        "F": 11.85,
-        "FR": 12.15,
-        "N": 47.15,
-        "NR": 47.65,
-        "NF": 48.15,
-        "NFR": 48.6,
-        "M": 201.55,
-        "MR": 196.65,
-        "MF": 196.65,
-        "MFR": 196.65
+        "Normal": 11.15,
+        "R": 11.3,
+        "F": 11.6,
+        "FR": 11.8,
+        "N": 46.5,
+        "NR": 46.95,
+        "NF": 47.45,
+        "NFR": 47.9,
+        "M": 197.9,
+        "MR": 193.05,
+        "MF": 193.05,
+        "MFR": 193.05
       },
-      "ride_potion_value": 11.45,
+      "ride_potion_value": 11.15,
       "estimated_forms": [],
       "form_sources": {
         "Normal": {
           "status": "calculated",
           "field": "regularValue",
-          "updated_at": "2026-12-09T14:41:17.809000+00:00"
+          "updated_at": "2026-12-10T14:26:26.566000+00:00"
         },
         "R": {
           "status": "calculated",
           "field": "regularValue",
-          "updated_at": "2026-12-09T14:41:17.809000+00:00"
+          "updated_at": "2026-12-10T14:26:26.566000+00:00"
         },
         "F": {
           "status": "calculated",
           "field": "regularValue",
-          "updated_at": "2026-12-09T14:41:17.809000+00:00"
+          "updated_at": "2026-12-10T14:26:26.566000+00:00"
         },
         "FR": {
           "status": "source",
           "field": "regularValue",
-          "updated_at": "2026-12-09T14:41:17.809000+00:00"
+          "updated_at": "2026-12-10T14:26:26.566000+00:00"
         },
         "N": {
           "status": "calculated",
           "field": "neonValue",
-          "updated_at": "2026-12-09T14:41:17.809000+00:00"
+          "updated_at": "2026-12-10T14:26:26.566000+00:00"
         },
         "NR": {
           "status": "calculated",
           "field": "neonValue",
-          "updated_at": "2026-12-09T14:41:17.809000+00:00"
+          "updated_at": "2026-12-10T14:26:26.566000+00:00"
         },
         "NF": {
           "status": "calculated",
           "field": "neonValue",
-          "updated_at": "2026-12-09T14:41:17.809000+00:00"
+          "updated_at": "2026-12-10T14:26:26.566000+00:00"
         },
         "NFR": {
           "status": "source",
           "field": "neonValue",
-          "updated_at": "2026-12-09T14:41:17.809000+00:00"
+          "updated_at": "2026-12-10T14:26:26.566000+00:00"
         },
         "M": {
           "status": "calculated",
           "field": "megaValue",
-          "updated_at": "2026-12-09T14:41:17.809000+00:00"
+          "updated_at": "2026-12-10T14:26:26.566000+00:00"
         },
         "MR": {
           "status": "calculated",
           "field": "megaValue",
-          "updated_at": "2026-12-09T14:41:17.809000+00:00"
+          "updated_at": "2026-12-10T14:26:26.566000+00:00"
         },
         "MF": {
           "status": "calculated",
           "field": "megaValue",
-          "updated_at": "2026-12-09T14:41:17.809000+00:00"
+          "updated_at": "2026-12-10T14:26:26.566000+00:00"
         },
         "MFR": {
           "status": "source",
           "field": "megaValue",
-          "updated_at": "2026-12-09T14:41:17.809000+00:00"
+          "updated_at": "2026-12-10T14:26:26.566000+00:00"
         }
       }
     },
@@ -62926,28 +62926,28 @@
         "R": 0.036,
         "F": 0.037,
         "FR": 0.04,
-        "N": 0.141,
-        "NR": 0.144,
-        "NF": 0.1463,
-        "NFR": 0.15,
-        "M": 0.6,
-        "MR": 0.5925,
-        "MF": 0.5955,
-        "MFR": 0.6
+        "N": 0.1457,
+        "NR": 0.1488,
+        "NF": 0.1511,
+        "NFR": 0.155,
+        "M": 0.62,
+        "MR": 0.6123,
+        "MF": 0.6154,
+        "MFR": 0.62
       },
       "ride_potion_forms": {
         "Normal": 4.85,
         "R": 5.15,
         "F": 5.3,
         "FR": 5.7,
-        "N": 20.15,
-        "NR": 20.6,
-        "NF": 20.9,
-        "NFR": 21.45,
-        "M": 85.8,
-        "MR": 84.75,
-        "MF": 85.15,
-        "MFR": 85.8
+        "N": 20.85,
+        "NR": 21.3,
+        "NF": 21.6,
+        "NFR": 22.15,
+        "M": 88.65,
+        "MR": 87.55,
+        "MF": 88.0,
+        "MFR": 88.65
       },
       "ride_potion_value": 4.85,
       "estimated_forms": [],
@@ -62955,62 +62955,62 @@
         "Normal": {
           "status": "calculated",
           "field": "regularValue",
-          "updated_at": "2026-12-09T14:36:27.295000+00:00"
+          "updated_at": "2026-12-10T14:23:29.711000+00:00"
         },
         "R": {
           "status": "calculated",
           "field": "regularValue",
-          "updated_at": "2026-12-09T14:36:27.295000+00:00"
+          "updated_at": "2026-12-10T14:23:29.711000+00:00"
         },
         "F": {
           "status": "calculated",
           "field": "regularValue",
-          "updated_at": "2026-12-09T14:36:27.295000+00:00"
+          "updated_at": "2026-12-10T14:23:29.711000+00:00"
         },
         "FR": {
           "status": "source",
           "field": "regularValue",
-          "updated_at": "2026-12-09T14:36:27.295000+00:00"
+          "updated_at": "2026-12-10T14:23:29.711000+00:00"
         },
         "N": {
           "status": "calculated",
           "field": "neonValue",
-          "updated_at": "2026-12-09T14:36:27.295000+00:00"
+          "updated_at": "2026-12-10T14:23:29.711000+00:00"
         },
         "NR": {
           "status": "calculated",
           "field": "neonValue",
-          "updated_at": "2026-12-09T14:36:27.295000+00:00"
+          "updated_at": "2026-12-10T14:23:29.711000+00:00"
         },
         "NF": {
           "status": "calculated",
           "field": "neonValue",
-          "updated_at": "2026-12-09T14:36:27.295000+00:00"
+          "updated_at": "2026-12-10T14:23:29.711000+00:00"
         },
         "NFR": {
           "status": "source",
           "field": "neonValue",
-          "updated_at": "2026-12-09T14:36:27.295000+00:00"
+          "updated_at": "2026-12-10T14:23:29.711000+00:00"
         },
         "M": {
           "status": "calculated",
           "field": "megaValue",
-          "updated_at": "2026-12-09T14:36:27.295000+00:00"
+          "updated_at": "2026-12-10T14:23:29.711000+00:00"
         },
         "MR": {
           "status": "calculated",
           "field": "megaValue",
-          "updated_at": "2026-12-09T14:36:27.295000+00:00"
+          "updated_at": "2026-12-10T14:23:29.711000+00:00"
         },
         "MF": {
           "status": "calculated",
           "field": "megaValue",
-          "updated_at": "2026-12-09T14:36:27.295000+00:00"
+          "updated_at": "2026-12-10T14:23:29.711000+00:00"
         },
         "MFR": {
           "status": "source",
           "field": "megaValue",
-          "updated_at": "2026-12-09T14:36:27.295000+00:00"
+          "updated_at": "2026-12-10T14:23:29.711000+00:00"
         }
       }
     },
@@ -66430,10 +66430,10 @@
         "NR": 0.3528,
         "NF": 0.3546,
         "NFR": 0.36,
-        "M": 1.03,
-        "MR": 1.03,
-        "MF": 1.03,
-        "MFR": 1.03
+        "M": 1.04,
+        "MR": 1.04,
+        "MF": 1.04,
+        "MFR": 1.04
       },
       "ride_potion_forms": {
         "Normal": 20.0,
@@ -66444,10 +66444,10 @@
         "NR": 50.45,
         "NF": 50.7,
         "NFR": 51.5,
-        "M": 147.3,
-        "MR": 147.3,
-        "MF": 147.3,
-        "MFR": 147.3
+        "M": 148.7,
+        "MR": 148.7,
+        "MF": 148.7,
+        "MFR": 148.7
       },
       "ride_potion_value": 20.0,
       "estimated_forms": [],
@@ -66455,62 +66455,62 @@
         "Normal": {
           "status": "calculated",
           "field": "regularValue",
-          "updated_at": "2026-12-09T14:31:21.884000+00:00"
+          "updated_at": "2026-12-10T14:22:34.779000+00:00"
         },
         "R": {
           "status": "calculated",
           "field": "regularValue",
-          "updated_at": "2026-12-09T14:31:21.884000+00:00"
+          "updated_at": "2026-12-10T14:22:34.779000+00:00"
         },
         "F": {
           "status": "calculated",
           "field": "regularValue",
-          "updated_at": "2026-12-09T14:31:21.884000+00:00"
+          "updated_at": "2026-12-10T14:22:34.779000+00:00"
         },
         "FR": {
           "status": "source",
           "field": "regularValue",
-          "updated_at": "2026-12-09T14:31:21.884000+00:00"
+          "updated_at": "2026-12-10T14:22:34.779000+00:00"
         },
         "N": {
           "status": "calculated",
           "field": "neonValue",
-          "updated_at": "2026-12-09T14:31:21.884000+00:00"
+          "updated_at": "2026-12-10T14:22:34.779000+00:00"
         },
         "NR": {
           "status": "calculated",
           "field": "neonValue",
-          "updated_at": "2026-12-09T14:31:21.884000+00:00"
+          "updated_at": "2026-12-10T14:22:34.779000+00:00"
         },
         "NF": {
           "status": "calculated",
           "field": "neonValue",
-          "updated_at": "2026-12-09T14:31:21.884000+00:00"
+          "updated_at": "2026-12-10T14:22:34.779000+00:00"
         },
         "NFR": {
           "status": "source",
           "field": "neonValue",
-          "updated_at": "2026-12-09T14:31:21.884000+00:00"
+          "updated_at": "2026-12-10T14:22:34.779000+00:00"
         },
         "M": {
           "status": "calculated",
           "field": "megaValue",
-          "updated_at": "2026-12-09T14:31:21.884000+00:00"
+          "updated_at": "2026-12-10T14:22:34.779000+00:00"
         },
         "MR": {
           "status": "calculated",
           "field": "megaValue",
-          "updated_at": "2026-12-09T14:31:21.884000+00:00"
+          "updated_at": "2026-12-10T14:22:34.779000+00:00"
         },
         "MF": {
           "status": "calculated",
           "field": "megaValue",
-          "updated_at": "2026-12-09T14:31:21.884000+00:00"
+          "updated_at": "2026-12-10T14:22:34.779000+00:00"
         },
         "MFR": {
           "status": "source",
           "field": "megaValue",
-          "updated_at": "2026-12-09T14:31:21.884000+00:00"
+          "updated_at": "2026-12-10T14:22:34.779000+00:00"
         }
       }
     },
@@ -70319,98 +70319,98 @@
       "rarity": null,
       "demand": "High",
       "price_unit": "Value",
-      "base_value": 0.072,
+      "base_value": 0.068,
       "id": "6b14535627f127cc0e892427",
       "forms": {
-        "Normal": 0.072,
-        "R": 0.076,
-        "F": 0.078,
-        "FR": 0.08,
-        "N": 0.3216,
-        "NR": 0.3283,
-        "NF": 0.33,
-        "NFR": 0.335,
-        "M": 1.375,
-        "MR": 1.375,
-        "MF": 1.375,
-        "MFR": 1.375
+        "Normal": 0.068,
+        "R": 0.071,
+        "F": 0.073,
+        "FR": 0.075,
+        "N": 0.3024,
+        "NR": 0.3087,
+        "NF": 0.3103,
+        "NFR": 0.315,
+        "M": 1.3,
+        "MR": 1.3,
+        "MF": 1.3,
+        "MFR": 1.3
       },
       "ride_potion_forms": {
-        "Normal": 10.3,
-        "R": 10.85,
-        "F": 11.15,
-        "FR": 11.45,
-        "N": 46.0,
-        "NR": 46.95,
-        "NF": 47.2,
-        "NFR": 47.9,
-        "M": 196.65,
-        "MR": 196.65,
-        "MF": 196.65,
-        "MFR": 196.65
+        "Normal": 9.7,
+        "R": 10.15,
+        "F": 10.45,
+        "FR": 10.75,
+        "N": 43.25,
+        "NR": 44.15,
+        "NF": 44.35,
+        "NFR": 45.05,
+        "M": 185.9,
+        "MR": 185.9,
+        "MF": 185.9,
+        "MFR": 185.9
       },
-      "ride_potion_value": 10.3,
+      "ride_potion_value": 9.7,
       "estimated_forms": [],
       "form_sources": {
         "Normal": {
           "status": "calculated",
           "field": "regularValue",
-          "updated_at": "2026-12-09T14:46:07.786000+00:00"
+          "updated_at": "2026-12-10T14:25:32.626000+00:00"
         },
         "R": {
           "status": "calculated",
           "field": "regularValue",
-          "updated_at": "2026-12-09T14:46:07.786000+00:00"
+          "updated_at": "2026-12-10T14:25:32.626000+00:00"
         },
         "F": {
           "status": "calculated",
           "field": "regularValue",
-          "updated_at": "2026-12-09T14:46:07.786000+00:00"
+          "updated_at": "2026-12-10T14:25:32.626000+00:00"
         },
         "FR": {
           "status": "source",
           "field": "regularValue",
-          "updated_at": "2026-12-09T14:46:07.786000+00:00"
+          "updated_at": "2026-12-10T14:25:32.626000+00:00"
         },
         "N": {
           "status": "calculated",
           "field": "neonValue",
-          "updated_at": "2026-12-09T14:46:07.786000+00:00"
+          "updated_at": "2026-12-10T14:25:32.626000+00:00"
         },
         "NR": {
           "status": "calculated",
           "field": "neonValue",
-          "updated_at": "2026-12-09T14:46:07.786000+00:00"
+          "updated_at": "2026-12-10T14:25:32.626000+00:00"
         },
         "NF": {
           "status": "calculated",
           "field": "neonValue",
-          "updated_at": "2026-12-09T14:46:07.786000+00:00"
+          "updated_at": "2026-12-10T14:25:32.626000+00:00"
         },
         "NFR": {
           "status": "source",
           "field": "neonValue",
-          "updated_at": "2026-12-09T14:46:07.786000+00:00"
+          "updated_at": "2026-12-10T14:25:32.626000+00:00"
         },
         "M": {
           "status": "calculated",
           "field": "megaValue",
-          "updated_at": "2026-12-09T14:46:07.786000+00:00"
+          "updated_at": "2026-12-10T14:25:32.626000+00:00"
         },
         "MR": {
           "status": "calculated",
           "field": "megaValue",
-          "updated_at": "2026-12-09T14:46:07.786000+00:00"
+          "updated_at": "2026-12-10T14:25:32.626000+00:00"
         },
         "MF": {
           "status": "calculated",
           "field": "megaValue",
-          "updated_at": "2026-12-09T14:46:07.786000+00:00"
+          "updated_at": "2026-12-10T14:25:32.626000+00:00"
         },
         "MFR": {
           "status": "source",
           "field": "megaValue",
-          "updated_at": "2026-12-09T14:46:07.786000+00:00"
+          "updated_at": "2026-12-10T14:25:32.626000+00:00"
         }
       }
     },
@@ -71319,98 +71319,98 @@
       "rarity": null,
       "demand": "High",
       "price_unit": "Value",
-      "base_value": 0.183,
+      "base_value": 0.194,
       "id": "64c49371137ba4f492f3affd",
       "forms": {
-        "Normal": 0.183,
-        "R": 0.187,
-        "F": 0.191,
-        "FR": 0.195,
-        "N": 0.5529,
-        "NR": 0.5586,
-        "NF": 0.5643,
-        "NFR": 0.57,
-        "M": 2.2653,
-        "MR": 2.21,
-        "MF": 2.21,
-        "MFR": 2.21
+        "Normal": 0.194,
+        "R": 0.196,
+        "F": 0.197,
+        "FR": 0.2,
+        "N": 0.58,
+        "NR": 0.58,
+        "NF": 0.58,
+        "NFR": 0.58,
+        "M": 2.3415,
+        "MR": 2.23,
+        "MF": 2.23,
+        "MFR": 2.23
       },
       "ride_potion_forms": {
-        "Normal": 26.15,
-        "R": 26.75,
-        "F": 27.3,
-        "FR": 27.9,
-        "N": 79.05,
-        "NR": 79.9,
-        "NF": 80.7,
-        "NFR": 81.5,
-        "M": 323.95,
-        "MR": 316.05,
-        "MF": 316.05,
-        "MFR": 316.05
+        "Normal": 27.75,
+        "R": 28.05,
+        "F": 28.15,
+        "FR": 28.6,
+        "N": 82.95,
+        "NR": 82.95,
+        "NF": 82.95,
+        "NFR": 82.95,
+        "M": 334.85,
+        "MR": 318.9,
+        "MF": 318.9,
+        "MFR": 318.9
       },
-      "ride_potion_value": 26.15,
+      "ride_potion_value": 27.75,
       "estimated_forms": [],
       "form_sources": {
         "Normal": {
           "status": "calculated",
           "field": "regularValue",
-          "updated_at": "2026-12-09T14:30:20.189000+00:00"
+          "updated_at": "2026-12-10T14:22:15.749000+00:00"
         },
         "R": {
           "status": "calculated",
           "field": "regularValue",
-          "updated_at": "2026-12-09T14:30:20.189000+00:00"
+          "updated_at": "2026-12-10T14:22:15.749000+00:00"
         },
         "F": {
           "status": "calculated",
           "field": "regularValue",
-          "updated_at": "2026-12-09T14:30:20.189000+00:00"
+          "updated_at": "2026-12-10T14:22:15.749000+00:00"
         },
         "FR": {
           "status": "source",
           "field": "regularValue",
-          "updated_at": "2026-12-09T14:30:20.189000+00:00"
+          "updated_at": "2026-12-10T14:22:15.749000+00:00"
         },
         "N": {
           "status": "calculated",
           "field": "neonValue",
-          "updated_at": "2026-12-09T14:30:20.189000+00:00"
+          "updated_at": "2026-12-10T14:22:15.749000+00:00"
         },
         "NR": {
           "status": "calculated",
           "field": "neonValue",
-          "updated_at": "2026-12-09T14:30:20.189000+00:00"
+          "updated_at": "2026-12-10T14:22:15.749000+00:00"
         },
         "NF": {
           "status": "calculated",
           "field": "neonValue",
-          "updated_at": "2026-12-09T14:30:20.189000+00:00"
+          "updated_at": "2026-12-10T14:22:15.749000+00:00"
         },
         "NFR": {
           "status": "source",
           "field": "neonValue",
-          "updated_at": "2026-12-09T14:30:20.189000+00:00"
+          "updated_at": "2026-12-10T14:22:15.749000+00:00"
         },
         "M": {
           "status": "calculated",
           "field": "megaValue",
-          "updated_at": "2026-12-09T14:30:20.189000+00:00"
+          "updated_at": "2026-12-10T14:22:15.749000+00:00"
         },
         "MR": {
           "status": "calculated",
           "field": "megaValue",
-          "updated_at": "2026-12-09T14:30:20.189000+00:00"
+          "updated_at": "2026-12-10T14:22:15.749000+00:00"
         },
         "MF": {
           "status": "calculated",
           "field": "megaValue",
-          "updated_at": "2026-12-09T14:30:20.189000+00:00"
+          "updated_at": "2026-12-10T14:22:15.749000+00:00"
         },
         "MFR": {
           "status": "source",
           "field": "megaValue",
-          "updated_at": "2026-12-09T14:30:20.189000+00:00"
+          "updated_at": "2026-12-10T14:22:15.749000+00:00"
         }
       }
     },
@@ -73919,98 +73919,98 @@
       "rarity": null,
       "demand": "Medium",
       "price_unit": "Value",
-      "base_value": 0.108,
+      "base_value": 0.103,
       "id": "6b09e39727f127cc0e8922c7",
       "forms": {
-        "Normal": 0.108,
-        "R": 0.11,
-        "F": 0.113,
-        "FR": 0.115,
-        "N": 0.4656,
-        "NR": 0.4704,
-        "NF": 0.4752,
-        "NFR": 0.48,
-        "M": 1.975,
-        "MR": 1.975,
-        "MF": 1.975,
-        "MFR": 1.975
+        "Normal": 0.103,
+        "R": 0.106,
+        "F": 0.108,
+        "FR": 0.11,
+        "N": 0.4365,
+        "NR": 0.441,
+        "NF": 0.4455,
+        "NFR": 0.45,
+        "M": 1.85,
+        "MR": 1.85,
+        "MF": 1.85,
+        "MFR": 1.85
       },
       "ride_potion_forms": {
-        "Normal": 15.45,
-        "R": 15.75,
-        "F": 16.15,
-        "FR": 16.45,
-        "N": 66.6,
-        "NR": 67.25,
-        "NF": 67.95,
-        "NFR": 68.65,
-        "M": 282.45,
-        "MR": 282.45,
-        "MF": 282.45,
-        "MFR": 282.45
+        "Normal": 14.75,
+        "R": 15.15,
+        "F": 15.45,
+        "FR": 15.75,
+        "N": 62.4,
+        "NR": 63.05,
+        "NF": 63.7,
+        "NFR": 64.35,
+        "M": 264.55,
+        "MR": 264.55,
+        "MF": 264.55,
+        "MFR": 264.55
       },
-      "ride_potion_value": 15.45,
+      "ride_potion_value": 14.75,
       "estimated_forms": [],
       "form_sources": {
         "Normal": {
           "status": "calculated",
           "field": "regularValue",
-          "updated_at": "2026-12-09T14:40:05.275000+00:00"
+          "updated_at": "2026-12-10T14:25:44.810000+00:00"
         },
         "R": {
           "status": "calculated",
           "field": "regularValue",
-          "updated_at": "2026-12-09T14:40:05.275000+00:00"
+          "updated_at": "2026-12-10T14:25:44.810000+00:00"
         },
         "F": {
           "status": "calculated",
           "field": "regularValue",
-          "updated_at": "2026-12-09T14:40:05.275000+00:00"
+          "updated_at": "2026-12-10T14:25:44.810000+00:00"
         },
         "FR": {
           "status": "source",
           "field": "regularValue",
-          "updated_at": "2026-12-09T14:40:05.275000+00:00"
+          "updated_at": "2026-12-10T14:25:44.810000+00:00"
         },
         "N": {
           "status": "calculated",
           "field": "neonValue",
-          "updated_at": "2026-12-09T14:40:05.275000+00:00"
+          "updated_at": "2026-12-10T14:25:44.810000+00:00"
         },
         "NR": {
           "status": "calculated",
           "field": "neonValue",
-          "updated_at": "2026-12-09T14:40:05.275000+00:00"
+          "updated_at": "2026-12-10T14:25:44.810000+00:00"
         },
         "NF": {
           "status": "calculated",
           "field": "neonValue",
-          "updated_at": "2026-12-09T14:40:05.275000+00:00"
+          "updated_at": "2026-12-10T14:25:44.810000+00:00"
         },
         "NFR": {
           "status": "source",
           "field": "neonValue",
-          "updated_at": "2026-12-09T14:40:05.275000+00:00"
+          "updated_at": "2026-12-10T14:25:44.810000+00:00"
         },
         "M": {
           "status": "calculated",
           "field": "megaValue",
-          "updated_at": "2026-12-09T14:40:05.275000+00:00"
+          "updated_at": "2026-12-10T14:25:44.810000+00:00"
         },
         "MR": {
           "status": "calculated",
           "field": "megaValue",
-          "updated_at": "2026-12-09T14:40:05.275000+00:00"
+          "updated_at": "2026-12-10T14:25:44.810000+00:00"
         },
         "MF": {
           "status": "calculated",
           "field": "megaValue",
-          "updated_at": "2026-12-09T14:40:05.275000+00:00"
+          "updated_at": "2026-12-10T14:25:44.810000+00:00"
         },
         "MFR": {
           "status": "source",
           "field": "megaValue",
-          "updated_at": "2026-12-09T14:40:05.275000+00:00"
+          "updated_at": "2026-12-10T14:25:44.810000+00:00"
         }
       }
     },
@@ -74019,98 +74019,98 @@
       "rarity": null,
       "demand": "Medium",
       "price_unit": "Value",
-      "base_value": 0.063,
+      "base_value": 0.061,
       "id": "64c5bf4e2ecb6add46f2469e",
       "forms": {
-        "Normal": 0.063,
-        "R": 0.067,
-        "F": 0.068,
-        "FR": 0.07,
-        "N": 0.2688,
-        "NR": 0.2744,
-        "NF": 0.2758,
-        "NFR": 0.28,
-        "M": 1.1813,
-        "MR": 1.125,
-        "MF": 1.125,
-        "MFR": 1.125
+        "Normal": 0.061,
+        "R": 0.064,
+        "F": 0.066,
+        "FR": 0.0675,
+        "N": 0.2592,
+        "NR": 0.2646,
+        "NF": 0.266,
+        "NFR": 0.27,
+        "M": 1.155,
+        "MR": 1.1,
+        "MF": 1.1,
+        "MFR": 1.1
       },
       "ride_potion_forms": {
-        "Normal": 9.0,
-        "R": 9.6,
-        "F": 9.7,
-        "FR": 10.0,
-        "N": 38.45,
-        "NR": 39.25,
-        "NF": 39.45,
-        "NFR": 40.05,
-        "M": 168.95,
-        "MR": 160.9,
-        "MF": 160.9,
-        "MFR": 160.9
+        "Normal": 8.7,
+        "R": 9.15,
+        "F": 9.45,
+        "FR": 9.65,
+        "N": 37.05,
+        "NR": 37.85,
+        "NF": 38.05,
+        "NFR": 38.6,
+        "M": 165.15,
+        "MR": 157.3,
+        "MF": 157.3,
+        "MFR": 157.3
       },
-      "ride_potion_value": 9.0,
+      "ride_potion_value": 8.7,
       "estimated_forms": [],
       "form_sources": {
         "Normal": {
           "status": "calculated",
           "field": "regularValue",
-          "updated_at": "2026-12-09T14:41:31.206000+00:00"
+          "updated_at": "2026-12-10T14:26:39.294000+00:00"
         },
         "R": {
           "status": "calculated",
           "field": "regularValue",
-          "updated_at": "2026-12-09T14:41:31.206000+00:00"
+          "updated_at": "2026-12-10T14:26:39.294000+00:00"
         },
         "F": {
           "status": "calculated",
           "field": "regularValue",
-          "updated_at": "2026-12-09T14:41:31.206000+00:00"
+          "updated_at": "2026-12-10T14:26:39.294000+00:00"
         },
         "FR": {
           "status": "source",
           "field": "regularValue",
-          "updated_at": "2026-12-09T14:41:31.206000+00:00"
+          "updated_at": "2026-12-10T14:26:39.294000+00:00"
         },
         "N": {
           "status": "calculated",
           "field": "neonValue",
-          "updated_at": "2026-12-09T14:41:31.206000+00:00"
+          "updated_at": "2026-12-10T14:26:39.294000+00:00"
         },
         "NR": {
           "status": "calculated",
           "field": "neonValue",
-          "updated_at": "2026-12-09T14:41:31.206000+00:00"
+          "updated_at": "2026-12-10T14:26:39.294000+00:00"
         },
         "NF": {
           "status": "calculated",
           "field": "neonValue",
-          "updated_at": "2026-12-09T14:41:31.206000+00:00"
+          "updated_at": "2026-12-10T14:26:39.294000+00:00"
         },
         "NFR": {
           "status": "source",
           "field": "neonValue",
-          "updated_at": "2026-12-09T14:41:31.206000+00:00"
+          "updated_at": "2026-12-10T14:26:39.294000+00:00"
         },
         "M": {
           "status": "calculated",
           "field": "megaValue",
-          "updated_at": "2026-12-09T14:41:31.206000+00:00"
+          "updated_at": "2026-12-10T14:26:39.294000+00:00"
         },
         "MR": {
           "status": "calculated",
           "field": "megaValue",
-          "updated_at": "2026-12-09T14:41:31.206000+00:00"
+          "updated_at": "2026-12-10T14:26:39.294000+00:00"
         },
         "MF": {
           "status": "calculated",
           "field": "megaValue",
-          "updated_at": "2026-12-09T14:41:31.206000+00:00"
+          "updated_at": "2026-12-10T14:26:39.294000+00:00"
         },
         "MFR": {
           "status": "source",
           "field": "megaValue",
-          "updated_at": "2026-12-09T14:41:31.206000+00:00"
+          "updated_at": "2026-12-10T14:26:39.294000+00:00"
         }
       }
     },
@@ -75919,98 +75919,98 @@
       "rarity": null,
       "demand": "Medium",
       "price_unit": "Value",
-      "base_value": 0.213,
+      "base_value": 0.209,
       "id": "64c49331137ba4f492f3affc",
       "forms": {
-        "Normal": 0.213,
-        "R": 0.216,
-        "F": 0.217,
-        "FR": 0.22,
-        "N": 0.79,
-        "NR": 0.79,
-        "NF": 0.79,
-        "NFR": 0.79,
-        "M": 3.255,
-        "MR": 3.1,
-        "MF": 3.1,
-        "MFR": 3.1
+        "Normal": 0.209,
+        "R": 0.211,
+        "F": 0.212,
+        "FR": 0.215,
+        "N": 0.77,
+        "NR": 0.77,
+        "NF": 0.77,
+        "NFR": 0.77,
+        "M": 3.1763,
+        "MR": 3.025,
+        "MF": 3.025,
+        "MFR": 3.025
       },
       "ride_potion_forms": {
-        "Normal": 30.45,
-        "R": 30.9,
-        "F": 31.05,
-        "FR": 31.45,
-        "N": 112.95,
-        "NR": 112.95,
-        "NF": 112.95,
-        "NFR": 112.95,
-        "M": 465.45,
-        "MR": 443.3,
-        "MF": 443.3,
-        "MFR": 443.3
+        "Normal": 29.9,
+        "R": 30.15,
+        "F": 30.3,
+        "FR": 30.75,
+        "N": 110.1,
+        "NR": 110.1,
+        "NF": 110.1,
+        "NFR": 110.1,
+        "M": 454.2,
+        "MR": 432.6,
+        "MF": 432.6,
+        "MFR": 432.6
       },
-      "ride_potion_value": 30.45,
+      "ride_potion_value": 29.9,
       "estimated_forms": [],
       "form_sources": {
         "Normal": {
           "status": "calculated",
           "field": "regularValue",
-          "updated_at": "2026-12-09T14:38:04.170000+00:00"
+          "updated_at": "2026-12-10T14:24:39.595000+00:00"
         },
         "R": {
           "status": "calculated",
           "field": "regularValue",
-          "updated_at": "2026-12-09T14:38:04.170000+00:00"
+          "updated_at": "2026-12-10T14:24:39.595000+00:00"
         },
         "F": {
           "status": "calculated",
           "field": "regularValue",
-          "updated_at": "2026-12-09T14:38:04.170000+00:00"
+          "updated_at": "2026-12-10T14:24:39.595000+00:00"
         },
         "FR": {
           "status": "source",
           "field": "regularValue",
-          "updated_at": "2026-12-09T14:38:04.170000+00:00"
+          "updated_at": "2026-12-10T14:24:39.595000+00:00"
         },
         "N": {
           "status": "calculated",
           "field": "neonValue",
-          "updated_at": "2026-12-09T14:38:04.170000+00:00"
+          "updated_at": "2026-12-10T14:24:39.595000+00:00"
         },
         "NR": {
           "status": "calculated",
           "field": "neonValue",
-          "updated_at": "2026-12-09T14:38:04.170000+00:00"
+          "updated_at": "2026-12-10T14:24:39.595000+00:00"
         },
         "NF": {
           "status": "calculated",
           "field": "neonValue",
-          "updated_at": "2026-12-09T14:38:04.170000+00:00"
+          "updated_at": "2026-12-10T14:24:39.595000+00:00"
         },
         "NFR": {
           "status": "source",
           "field": "neonValue",
-          "updated_at": "2026-12-09T14:38:04.170000+00:00"
+          "updated_at": "2026-12-10T14:24:39.595000+00:00"
         },
         "M": {
           "status": "calculated",
           "field": "megaValue",
-          "updated_at": "2026-12-09T14:38:04.170000+00:00"
+          "updated_at": "2026-12-10T14:24:39.595000+00:00"
         },
         "MR": {
           "status": "calculated",
           "field": "megaValue",
-          "updated_at": "2026-12-09T14:38:04.170000+00:00"
+          "updated_at": "2026-12-10T14:24:39.595000+00:00"
         },
         "MF": {
           "status": "calculated",
           "field": "megaValue",
-          "updated_at": "2026-12-09T14:38:04.170000+00:00"
+          "updated_at": "2026-12-10T14:24:39.595000+00:00"
         },
         "MFR": {
           "status": "source",
           "field": "megaValue",
-          "updated_at": "2026-12-09T14:38:04.170000+00:00"
+          "updated_at": "2026-12-10T14:24:39.595000+00:00"
         }
       }
     },
@@ -76623,31 +76623,31 @@
       "id": "69ac6ac1fc680d64e0e86a90",
       "forms": {
         "Normal": 0.017,
-        "R": 0.02,
+        "R": 0.019,
         "F": 0.02,
-        "FR": 0.023,
-        "N": 0.0833,
-        "NR": 0.086,
-        "NF": 0.0879,
-        "NFR": 0.0925,
-        "M": 0.3589,
-        "MR": 0.3626,
-        "MF": 0.3663,
-        "MFR": 0.37
+        "FR": 0.0225,
+        "N": 0.081,
+        "NR": 0.0837,
+        "NF": 0.0855,
+        "NFR": 0.09,
+        "M": 0.3492,
+        "MR": 0.3528,
+        "MF": 0.3564,
+        "MFR": 0.36
       },
       "ride_potion_forms": {
         "Normal": 2.45,
-        "R": 2.85,
+        "R": 2.7,
         "F": 2.85,
-        "FR": 3.3,
-        "N": 11.9,
-        "NR": 12.3,
-        "NF": 12.55,
-        "NFR": 13.25,
-        "M": 51.3,
-        "MR": 51.85,
-        "MF": 52.4,
-        "MFR": 52.9
+        "FR": 3.2,
+        "N": 11.6,
+        "NR": 11.95,
+        "NF": 12.25,
+        "NFR": 12.85,
+        "M": 49.95,
+        "MR": 50.45,
+        "MF": 50.95,
+        "MFR": 51.5
       },
       "ride_potion_value": 2.45,
       "estimated_forms": [],
@@ -76655,62 +76655,62 @@
         "Normal": {
           "status": "calculated",
           "field": "regularValue",
-          "updated_at": "2026-12-09T14:43:48.646000+00:00"
+          "updated_at": "2026-12-10T14:28:10.284000+00:00"
         },
         "R": {
           "status": "calculated",
           "field": "regularValue",
-          "updated_at": "2026-12-09T14:43:48.646000+00:00"
+          "updated_at": "2026-12-10T14:28:10.284000+00:00"
         },
         "F": {
           "status": "calculated",
           "field": "regularValue",
-          "updated_at": "2026-12-09T14:43:48.646000+00:00"
+          "updated_at": "2026-12-10T14:28:10.284000+00:00"
         },
         "FR": {
           "status": "source",
           "field": "regularValue",
-          "updated_at": "2026-12-09T14:43:48.646000+00:00"
+          "updated_at": "2026-12-10T14:28:10.284000+00:00"
         },
         "N": {
           "status": "calculated",
           "field": "neonValue",
-          "updated_at": "2026-12-09T14:43:48.646000+00:00"
+          "updated_at": "2026-12-10T14:28:10.284000+00:00"
         },
         "NR": {
           "status": "calculated",
           "field": "neonValue",
-          "updated_at": "2026-12-09T14:43:48.646000+00:00"
+          "updated_at": "2026-12-10T14:28:10.284000+00:00"
         },
         "NF": {
           "status": "calculated",
           "field": "neonValue",
-          "updated_at": "2026-12-09T14:43:48.646000+00:00"
+          "updated_at": "2026-12-10T14:28:10.284000+00:00"
         },
         "NFR": {
           "status": "source",
           "field": "neonValue",
-          "updated_at": "2026-12-09T14:43:48.646000+00:00"
+          "updated_at": "2026-12-10T14:28:10.284000+00:00"
         },
         "M": {
           "status": "calculated",
           "field": "megaValue",
-          "updated_at": "2026-12-09T14:43:48.646000+00:00"
+          "updated_at": "2026-12-10T14:28:10.284000+00:00"
         },
         "MR": {
           "status": "calculated",
           "field": "megaValue",
-          "updated_at": "2026-12-09T14:43:48.646000+00:00"
+          "updated_at": "2026-12-10T14:28:10.284000+00:00"
         },
         "MF": {
           "status": "calculated",
           "field": "megaValue",
-          "updated_at": "2026-12-09T14:43:48.646000+00:00"
+          "updated_at": "2026-12-10T14:28:10.284000+00:00"
         },
         "MFR": {
           "status": "source",
           "field": "megaValue",
-          "updated_at": "2026-12-09T14:43:48.646000+00:00"
+          "updated_at": "2026-12-10T14:28:10.284000+00:00"
         }
       }
     },
@@ -81020,9 +81020,9 @@
       "rarity": null,
       "demand": "Medium",
       "price_unit": "Value",
-      "base_value": 0.03,
+      "base_value": 0.025,
       "id": "683ddcd608e3d3b12d3803dd",
-      "ride_potion_value": 4.3
+      "ride_potion_value": 3.6
     },
     {
       "name": "Cookie",
@@ -83101,9 +83101,9 @@
       "rarity": null,
       "demand": "High",
       "price_unit": "Value",
-      "base_value": 0.455,
+      "base_value": 0.46,
       "id": "65d9b702412a333b3bd41390",
-      "ride_potion_value": 65.05
+      "ride_potion_value": 65.8
     },
     {
       "name": "RB Battles Trophy Hat",
