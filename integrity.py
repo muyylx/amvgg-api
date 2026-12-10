@@ -40,7 +40,7 @@ def validate_snapshot(data, categories, forms, ride_potion_value):
     require(currency["base"] == "Baseless" and rates["Baseless"] == 1, "Invalid base currency")
     require(all(price(rates[k]) and rates[k] > 0 for k in ("Ride Potion", "Frost")), "Invalid rates")
     anchor = currency["frost_in_baseless"]
-    require(price(anchor) and anchor > 0 and math.isclose(anchor * rates["Frost"], 1, rel_tol=1e-8, abs_tol=0), "Inconsistent Frost currency")
+    require(price(anchor) and anchor > 0 and rates["Frost"] == 1 / anchor, "Inconsistent Frost currency")
     rate = rates["Ride Potion"]
     seen = set()
     for cat in categories:
