@@ -39,6 +39,8 @@ def validate_snapshot(data, categories, forms, ride_potion_value):
     rates = currency["units_per_baseless"]
     require(currency["base"] == "Baseless" and rates["Baseless"] == 1, "Invalid base currency")
     require(all(price(rates[k]) and rates[k] > 0 for k in ("Ride Potion", "Frost")), "Invalid rates")
+    anchor = currency["frost_in_baseless"]
+    require(price(anchor) and anchor > 0 and math.isclose(anchor * rates["Frost"], 1, rel_tol=1e-8, abs_tol=0), "Inconsistent Frost currency")
     rate = rates["Ride Potion"]
     seen = set()
     for cat in categories:
@@ -80,7 +82,7 @@ def validate_times(data, previous=None, now=None):
     def parse(value):
         dt = datetime.fromisoformat(value)
         require(dt.tzinfo is not None, "Timestamp lacks timezone")
-        require(dt <= now + timedelta(minutes=5), "Future timestamp")
+        require(dt <= now + timedelta(seconds=120), "Future timestamp")
         return dt
     checked = parse(data["checked_at"])
     require(parse(data["updated_at"]) == checked, "updated_at / checked_at mismatch")
@@ -114,4 +116,12 @@ def anomalies(old, new, categories):
     for group in (up, down):
         if len({k[:2] for k in group}) >= threshold:
             flagged.update({k: b[k] for k in group})
+    # Detect a localized cluster as well as a catalogue-wide one.
+    for cat in categories:
+        count = len({k[:2] for k in comparable if k[0] == cat})
+        threshold = max(3, math.ceil(count * 0.20))
+        for group in (up, down):
+            subset = [k for k in group if k[0] == cat]
+            if len({k[:2] for k in subset}) >= threshold:
+                flagged.update({k: b[k] for k in subset})
     return flagged

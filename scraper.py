@@ -22,6 +22,7 @@ from amvgg_rules import (
     FORM_FIELDS,
     MULTIPLIERS,
     RULES_ASSET,
+    RULES_WITHOUT_RATES,
     calculator_value,
     read_currency,
     ride_potion_value,
@@ -62,6 +63,7 @@ def fetch(path: str, *, javascript: bool = False) -> bytes:
         "--connect-timeout", "4", "--max-time", "7",
         "--max-filesize", str(16 * 1024 * 1024),
         *headers,
+        "--header", "Cache-Control: no-cache",
         "--referer", f"{BASE_URL}/",
         "--write-out", "\n%{http_code}\t%{content_type}\t%header{cf-mitigated}\n",
         url,
@@ -184,14 +186,18 @@ def catalog_rows(category: str) -> dict:
     return rows
 
 
+class SourceMismatch(ValueError):
+    """Different public pages reflect different source snapshots."""
+
+
 def cross_check(category: str, rows: list, listed: dict) -> None:
     ids = {row["id"] for row in rows}
     if ids != listed.keys():
-        raise ValueError(f"{category} — состав калькулятора и раздела цен расходится")
+        raise SourceMismatch(f"{category} — состав калькулятора и раздела цен расходится")
     for row in rows:
         reference = listed[row["id"]]
         if row.get("name") != reference.get("name"):
-            raise ValueError(f"{category} — name mismatch for {row['id']}")
+            raise SourceMismatch(f"{category} — name mismatch for {row['id']}")
         # Compare metadata when both sources explicitly provide it. Do not
         # treat an omitted field as a conflicting value.
         metadata = {"rarity", "demand"} | {
@@ -199,18 +205,22 @@ def cross_check(category: str, rows: list, listed: dict) -> None:
         }
         for key in metadata:
             if row.get(key) is not None and reference.get(key) is not None and row[key] != reference[key]:
-                raise ValueError(f"{category} — {key} mismatch for {row['id']}")
+                raise SourceMismatch(f"{category} — {key} mismatch for {row['id']}")
         left_unit = row.get("price_unit") or row.get("unit")
         right_unit = reference.get("price_unit") or reference.get("unit")
         if left_unit is not None and right_unit is not None and left_unit != right_unit:
-            raise ValueError(f"{category} — currency mismatch for {row['id']}")
+            raise SourceMismatch(f"{category} — currency mismatch for {row['id']}")
         field_names = ("value",)
         if category == "pets":
             field_names = ("category", "regularValue", "neonValue", "megaValue")
             if row["category"] == 13:
                 field_names = ("category", *FORM_FIELDS.values())
-        if any(row.get(field) != listed[row["id"]].get(field) for field in field_names):
-            raise ValueError(f"{category} — цена или категория {row['name']} расходится между страницами")
+        differences = {field: {"calculator": row.get(field), "value_list": reference.get(field)}
+                       for field in field_names if row.get(field) != reference.get(field)}
+        if differences:
+            raise SourceMismatch(f"{category} — {row['name']} ID={row['id']} "
+                                 f"source disagreement: {json.dumps(differences, ensure_ascii=False)}; "
+                                 f"value-list timestamp={source_time(reference)}")
 
 
 def normalize(row: dict, category: str, dates: dict, ride_rate: float) -> dict:
@@ -351,7 +361,7 @@ def write_snapshot(output: Path, snapshot: dict) -> None:
             mode="w", encoding="utf-8", dir=output.parent, delete=False
         ) as stream:
             temporary = Path(stream.name)
-            json.dump(snapshot, stream, ensure_ascii=False, indent=2, allow_nan=False)
+            json.dump(snapshot, stream, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
             stream.write("\n")
             stream.flush()
             os.fsync(stream.fileno())
@@ -383,11 +393,37 @@ def main() -> int:
         if not isinstance(previous, dict):
             raise ValueError("Прежний файл должен содержать объект JSON")
 
+        def collect_current():
+            for attempt in range(3):
+                payload = flight_payload(fetch(CALCULATOR_PATH))
+                rules_path = "/_next/" + currency_asset(payload)
+                bundle = fetch(rules_path, javascript=True)
+                currency = read_currency(bundle, BASE_URL + rules_path)
+                try:
+                    categories = collect(payload, currency["units_per_baseless"]["Ride Potion"])
+                    return payload, rules_path, bundle, currency, categories
+                except SourceMismatch:
+                    if attempt == 2:
+                        raise
+                    print("[WARN] Source pages disagree; retrying complete snapshot", flush=True)
+                    time.sleep((2, 5)[attempt])
+
         print("[INFO] Загрузка публичного калькулятора AMVGG", flush=True)
-        payload = flight_payload(fetch(CALCULATOR_PATH))
-        rules_path = "/_next/" + currency_asset(payload)
-        bundle = fetch(rules_path, javascript=True)
-        currency = read_currency(bundle, BASE_URL + rules_path)
+        payload, rules_path, bundle, currency, categories = collect_current()
+        flagged = anomalies(previous, categories, CATEGORIES)
+        changed_rate = rate_changed(previous.get("currency"), currency)
+        if flagged or changed_rate:
+            print(f"[WARN] {len(flagged)} unusual changes; confirming fresh snapshot", flush=True)
+            latest = collect_current()
+            _, _, _, again_currency, confirmed = latest
+            confirmed_flags = anomalies(previous, confirmed, CATEGORIES)
+            values = price_map(categories)
+            # The final snapshot is itself fully cross-checked. Confirm all
+            # anomalies in that final snapshot, not every ordinary moving price.
+            if again_currency != currency or any(values.get(key) != value for key, value in confirmed_flags.items()):
+                raise ValueError("Unconfirmed anomalous prices or currency; retry next run")
+            payload, rules_path, bundle, currency, categories = latest
+
         if args.debug:
             print(payload.decode(errors="replace")[:2000], file=sys.stderr)
         if args.raw_dir is not None:
@@ -404,20 +440,6 @@ def main() -> int:
             args.raw_dir.mkdir(parents=True, exist_ok=True)
             for file, content in raw_files.items():
                 file.write_bytes(content)
-        categories = collect(payload, currency["units_per_baseless"]["Ride Potion"])
-        flagged = anomalies(previous, categories, CATEGORIES)
-        changed_rate = rate_changed(previous.get("currency"), currency)
-        if flagged or changed_rate:
-            print(f"[WARN] {len(flagged)} unusual price changes; rate changed={changed_rate}; re-fetching both source pages", flush=True)
-            again = flight_payload(fetch(CALCULATOR_PATH))
-            again_rules = "/_next/" + currency_asset(again)
-            again_currency = read_currency(fetch(again_rules, javascript=True), BASE_URL + again_rules)
-            if again_currency != currency:
-                raise ValueError("Currency changed during anomaly confirmation")
-            confirmed = collect(again, currency["units_per_baseless"]["Ride Potion"])
-            if price_map(confirmed) != price_map(categories):
-                raise ValueError("Price catalog changed during anomaly confirmation; retry next run")
-            print("[INFO] Unusual prices confirmed by repeated source collection", flush=True)
         if any(not any(token.startswith(key + ":") and token[len(key)+1:] for key in CATEGORIES)
                for token in args.allow_removal):
             raise ValueError("Invalid --allow-removal CATEGORY:ID")
@@ -426,6 +448,8 @@ def main() -> int:
         total = sum(counts.values())
         checked_at = datetime.now(timezone.utc).isoformat()
         snapshot = {
+            "schema_version": "2.1",
+            "formula_version": "amvgg-" + RULES_WITHOUT_RATES,
             "updated_at": checked_at,
             "checked_at": checked_at,
             "data_updated_at": checked_at,
