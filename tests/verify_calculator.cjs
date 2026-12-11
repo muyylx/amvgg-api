@@ -49,12 +49,18 @@ load.d = (exports, descriptors) => {
   }
 };
 const page = readAsset(
-  'page-db4bbc369e72cdeb.js', '007e27723c597b312e83cedecbdef889ae276bfa8a5e0ad3136a49065aca7665'
+  'page-e6e68bc34dfc4955.js', 'fd0f7d68e06bdcd076c57a05857dca8de9de25794df1043b3a87dde6f7f1b6df'
 );
 const derived = page.match(/eD=\(0,l.useCallback\)\((.*?)\,\[w\]\),eI=/s)[1];
 const price = page.match(/eB=\(0,l.useCallback\)\((.*?)\,\[_,eD\]\),eR=/s)[1];
-Object.assign(context, {f: load(1017), y: load(36), w: load(134)});
+const demand = page.match(/eI=\(0,l.useCallback\)\((.*?)\,\[\]\),eB=/s)[1];
+const starRenderer = page.match(/(function l\(e\)\{if\(!e\)return"";let t=e\.toLowerCase\(\),a=2;[^]*?\})a\(2115\)/)[1];
+const renderNode = (_component, props) => props.children;
+Object.assign(context, {f: load(1017), y: load(36), w: load(134), s: {jsx: renderNode, jsxs: renderNode}});
 const evaluate = vm.runInContext(`const eD = ${derived}; (${price})`, context, {timeout: 1000});
+const evaluateDemand = vm.runInContext(`(${demand})`, context, {timeout: 1000});
+const renderStars = vm.runInContext(`(${starRenderer})`, context, {timeout: 1000});
+const starCount = label => renderStars(label)?.[0]?.length ?? null;
 // Reject duplicate keys before JSON.parse can silently overwrite them.
 execFileSync('python3', ['-B', '-c',
   'from integrity import strict_loads; import sys; from pathlib import Path; strict_loads(Path(sys.argv[1]).read_bytes())',
@@ -120,12 +126,20 @@ for (let offset = 0; offset < raw.length; offset += 18) {
     assert.equal(pet.name,row.name,'pet name '+row.id);
     assert.deepEqual(Object.keys(pet.forms), forms);
     assert.deepEqual(Object.keys(pet.ride_potion_forms), forms);
+    assert.deepEqual(Object.keys(pet.ride_potion_calculation_forms), forms);
+    assert.deepEqual(Object.keys(pet.demand_forms), forms);
+    assert.deepEqual(Object.keys(pet.demand_stars_forms), forms);
     for (const code of forms) {
       const expected = evaluate({...row, type: code === 'Normal' ? '' : code.toLowerCase()}, 'remove', {});
       const price = expected == null ? null : Number(expected);
       const label=`${row.id} ${row.name} ${code}`;
       distance(pet.forms[code], price, 'base', label+' Baseless');
       distance(pet.ride_potion_forms[code], price===null?null:Number(units.M$(price)), 'display', label+' Ride Potion');
+      assert.equal(pet.ride_potion_calculation_forms[code],
+        price === null ? null : new Big(price).times(units.ji('ridePotion')).toNumber(), label+' unrounded Ride Potion');
+      const nativeDemand = evaluateDemand({...row, type: code === 'Normal' ? '' : code.toLowerCase()}) ?? null;
+      assert.equal(pet.demand_forms[code], nativeDemand, label+' demand');
+      assert.equal(pet.demand_stars_forms[code], starCount(nativeDemand), label+' demand stars');
       allPairs.push([pet.forms[code], expected, pet.ride_potion_forms[code]]);
       pairNames.push({id:row.id,name:row.name,form:code,category:'pets'});
       count++;
@@ -137,6 +151,8 @@ for (let offset = 0; offset < raw.length; offset += 18) {
     assert.notEqual(expected, undefined);
     exchange.push([pet.forms[code], expected]);
     assert.equal(pet.ride_potion_value, pet.ride_potion_forms.Normal);
+    assert.equal(pet.ride_potion_calculation_value, pet.ride_potion_calculation_forms.Normal);
+    assert.equal(pet.demand_stars, starCount(pet.demand), row.id+' demand stars');
   }
   trades.push(exchange);
 }
@@ -156,6 +172,9 @@ for (const [category, key] of Object.entries(categories)) {
     assert.notEqual(expected,undefined,'Missing non-pet original price '+row.id);
     distance(item.base_value,Number(expected),'base',row.id+' '+row.name+' Baseless');
     distance(item.ride_potion_value,Number(units.M$(Number(expected))),'display',row.id+' '+row.name+' Ride Potion');
+    assert.equal(item.ride_potion_calculation_value, new Big(expected).times(units.ji('ridePotion')).toNumber(),
+      row.id+' unrounded Ride Potion');
+    assert.equal(item.demand_stars, starCount(evaluateDemand(row)), row.id+' demand stars');
     itemChecks++;
     otherItems.push([item.base_value, expected]);
     allPairs.push([item.base_value, expected, item.ride_potion_value]);

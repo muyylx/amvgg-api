@@ -14,6 +14,7 @@ from decimal import Decimal, InvalidOperation
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
+from crosswalk import attach_canonical_ids
 from integrity import strict_loads, strict_decoder, validate_snapshot, anomalies, price_map, validate_times, rate_changed
 
 from amvgg_rules import (
@@ -24,7 +25,10 @@ from amvgg_rules import (
     RULES_ASSET,
     RULES_WITHOUT_RATES,
     calculator_value,
+    demand_stars,
+    form_demands,
     read_currency,
+    ride_potion_calculation_value,
     ride_potion_value,
 )
 
@@ -236,10 +240,12 @@ def normalize(row: dict, category: str, dates: dict, ride_rate: float) -> dict:
         "base_value": first_number(row.get("value")),
         "id": item_id,
     }
+    item["demand_stars"] = demand_stars(item["demand"])
     if category != "pets":
         if item["base_value"] is None or item["base_value"] < 0:
             raise ValueError(f"{category} — отсутствует цена у {name}")
         item["ride_potion_value"] = ride_potion_value(item["base_value"], ride_rate)
+        item["ride_potion_calculation_value"] = ride_potion_calculation_value(item["base_value"], ride_rate)
         return item
 
     group = row.get("category")
@@ -272,7 +278,15 @@ def normalize(row: dict, category: str, dates: dict, ride_rate: float) -> dict:
     item["exact_forms_decimal"] = exact_forms
     item["ride_potion_forms"] = {form: ride_potion_value(value, ride_rate) for form, value in forms.items()}
     item["ride_potion_value"] = item["ride_potion_forms"]["Normal"]
-    # Keep the original demand label, and expose only explicitly supplied fields.
+    item["ride_potion_calculation_forms"] = {
+        form: ride_potion_calculation_value(value, ride_rate) for form, value in forms.items()
+    }
+    item["ride_potion_calculation_value"] = item["ride_potion_calculation_forms"]["Normal"]
+    item["demand_forms"] = form_demands(row)
+    item["demand_stars_forms"] = {
+        form: demand_stars(label) for form, label in item["demand_forms"].items()
+    }
+    # Preserve the original demand fields alongside the calculator's selection.
     item["demand_fields"] = {
         key: val for key, val in row.items()
         if key.casefold().endswith("demand") and isinstance(val, str) and val.strip()
@@ -285,7 +299,13 @@ def normalize(row: dict, category: str, dates: dict, ride_rate: float) -> dict:
 def currency_asset(payload: bytes) -> str:
     assets = set(RULES_ASSET.findall(payload))
     if len(assets) != 1 or any(asset.encode() not in payload for asset in (CALCULATOR_ASSET, DECIMAL_ASSET)):
-        raise ValueError("Изменились файлы калькулятора AMVGG. Нужна повторная сверка формул.")
+        observed = sorted({asset.decode() for asset in re.findall(
+            rb"static/chunks/(?:app/calculator/page-)?[a-f0-9-]+\.js", payload
+        )})
+        raise ValueError(
+            "Изменились файлы калькулятора AMVGG. Нужна повторная сверка формул. "
+            f"Текущие публичные модули: {', '.join(observed)}"
+        )
     return assets.pop().decode()
 
 
@@ -444,6 +464,7 @@ def main() -> int:
                for token in args.allow_removal):
             raise ValueError("Invalid --allow-removal CATEGORY:ID")
         check_coverage(previous, categories, args.allow_removal)
+        attach_canonical_ids(categories, "amvgg")
         counts = {category: len(items) for category, items in categories.items()}
         total = sum(counts.values())
         checked_at = datetime.now(timezone.utc).isoformat()
@@ -459,6 +480,7 @@ def main() -> int:
                 "pet_form_value": "forms",
                 "display_only_fields": ["ride_potion_value", "ride_potion_forms"],
                 "ride_potion_total": "sum_baseless_then_convert_and_round",
+                "unrounded_ride_potion_fields": ["ride_potion_calculation_value", "ride_potion_calculation_forms"],
                 "unknown_price": "incomplete_trade_not_zero",
                 "item_date_meaning": "source_record_timestamp_not_last_verified",
             },

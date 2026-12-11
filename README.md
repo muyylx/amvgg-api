@@ -30,7 +30,7 @@ node tests/verify_calculator.cjs "$reference" "$reference/values.json"
 
 ## API freshness and computation contract
 
-Successful verified checks now publish `updated_at` and `checked_at` even when values are unchanged; `data_updated_at` preserves the last content-change time. A metadata-only commit is expected. The `calculation` object explicitly distinguishes calculation values from display-only Ride Pot fields. Pet `demand_fields` exposes original string-valued demand keys without guessing their semantics; `demand` remains unchanged. Do not map Decent to a different label without source verification.
+Successful verified checks now publish `updated_at` and `checked_at` even when values are unchanged; `data_updated_at` preserves the last content-change time. A metadata-only commit is expected. The `calculation` object explicitly distinguishes calculation values from display-only Ride Pot fields. Pet `demand_fields` retains the original fields. `demand_forms` and `demand_stars_forms` follow the original calculator, including 2 stars for Decent. `demand` preserves its earlier meaning.
 
 A genuine source deletion can be accepted only after review using `python3 scraper.py --allow-removal CATEGORY:ID` (repeat the option for each ID). The independent category cross-check still runs. All other unexpected deletions remain blocked. The scheduled workflow does not automatically authorize removals.
 
@@ -43,3 +43,10 @@ Currency-only changes also trigger a second fetch. Coordinated moves of 10% or m
 ## Compact snapshots and safety
 
 Snapshots use lossless compact JSON serialization. `schema_version` and `formula_version` are distinct; API version, price revision and metadata revision are HTTP headers in the proposed Worker. Client clock skew is limited to 120 seconds. Category-level unusual moves trigger a second collection (20% of comparable distinct items, minimum 3, moving 10% or more in the same direction). The second candidate is checked independently; only anomalous values and source consistency must agree, ordinary price movements need not be identical. AMVGG retries a complete snapshot up to three times when calculator and category pages disagree; Frost rate reciprocity is validated.
+
+
+## Item metadata
+
+`ride_potion_calculation_value` and `ride_potion_calculation_forms` expose the amount before display rounding. For full trade totals, sum prices in Baseless and use the original formatting rule once on the total. The publication verifier compares unrounded values and per-form demand with the original functions on the same candidate.
+
+`canonical_id` links the verified cross-category items in `catalog_crosswalk.json` across sources. Original names, category keys and item IDs stay available for existing clients.

@@ -5,9 +5,9 @@ import re
 from decimal import Decimal, ROUND_HALF_UP
 from hashlib import sha256
 
-CALCULATOR_ASSET = "static/chunks/app/calculator/page-db4bbc369e72cdeb.js"
+CALCULATOR_ASSET = "static/chunks/app/calculator/page-e6e68bc34dfc4955.js"
 DECIMAL_ASSET = "static/chunks/7919-b73c5343db844c93.js"
-RULES_ASSET = re.compile(rb"static/chunks/8385-[0-9a-f]+\.js")
+RULES_ASSET = re.compile(rb"static/chunks/7107-[0-9a-f]+\.js")
 FORM_FIELDS = {
     "Normal": "npRegularValue", "R": "rValue", "F": "fValue", "FR": "regularValue",
     "N": "npNeonValue", "NR": "nrValue", "NF": "nfValue", "NFR": "neonValue",
@@ -76,7 +76,7 @@ CURRENCY_LITERALS = (
     rb'"ridePotion"===e\?(\d+(?:\.\d+)?):"frostDragon"===e\?o:1',
     rb'b=e=>\{let t=(\d+(?:\.\d+)?)\*e,a=Math\.abs\(t\)',
 )
-RULES_WITHOUT_RATES = "74b9cc5133d98ee964a7f0a96cb8472ac2a3e6986327b788779a0002a81de647"
+RULES_WITHOUT_RATES = "ec75cfe65539dbe031df586d2dfc54d670112218cc19d13ed6db255002fd1c3f"
 
 
 def read_currency(bundle: bytes, source: str) -> dict:
@@ -119,6 +119,36 @@ def ride_potion_value(baseless: float | None, rate: float) -> float | None:
         places = 2
     # Как JS toFixed: округляется фактическое двоичное число, а не его repr.
     return float(Decimal.from_float(value).quantize(Decimal(1).scaleb(-places), rounding=ROUND_HALF_UP))
+
+
+def ride_potion_calculation_value(baseless: float | None, rate: float) -> float | None:
+    """Переводит цену в Ride Pot до округления интерфейса."""
+    if baseless is None:
+        return None
+    return float(Decimal(str(baseless)) * Decimal(str(rate)))
+
+
+def form_demands(row: dict) -> dict[str, str | None]:
+    if row["category"] == 13:
+        return {form: row.get(field.replace("Value", "Demand")) for form, field in FORM_FIELDS.items()}
+    return {
+        form: row.get("neonDemand" if form.startswith("N") and form != "Normal"
+                      else "megaDemand" if form.startswith("M") else "regularDemand")
+        for form in FORM_FIELDS
+    }
+
+
+def demand_stars(label: str | None) -> int | None:
+    if not label:
+        return None
+    lower = label.lower()
+    if "low" in lower:
+        return 1
+    if "medium" in lower or "decent" in lower:
+        return 2
+    if "high" in lower or "amazing" in lower:
+        return 3
+    return 2
 
 
 def calculator_value(row: dict, form: str) -> tuple[Decimal | None, str, str]:
