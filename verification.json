@@ -1,13 +1,13 @@
 {
   "report_version": 3,
   "verification_status": "passed",
-  "sha256": "9e5a42ed598bce02eb285678f318ed4b48d50d78ac7f730695e089a9b972836a",
-  "bytes": 1708136,
-  "checked_at": "2026-12-11T11:39:31.608415+00:00",
+  "sha256": "1f3fa2fb390c7ee1a9bfe8011d5756d2c6708b8c15592c5da8772b9cd94d7755",
+  "bytes": 2181545,
+  "checked_at": "2026-12-11T17:52:11.843982+00:00",
   "source": {
     "catalog": "https://amvgg.com/calculator",
-    "calculator": "https://amvgg.com/_next/static/chunks/app/calculator/page-db4bbc369e72cdeb.js",
-    "rules": "https://amvgg.com/_next/static/chunks/8385-dde5a58b940a7d9a.js",
+    "calculator": "https://amvgg.com/_next/static/chunks/app/calculator/page-e6e68bc34dfc4955.js",
+    "rules": "https://amvgg.com/_next/static/chunks/7107-d8cde4be59caaac1.js",
     "item_timestamps": "https://amvgg.com/values/pets"
   },
   "currency": {
@@ -15,13 +15,13 @@
     "units_per_baseless": {
       "Baseless": 1,
       "Ride Potion": 143,
-      "Frost": 0.547945205479452
+      "Frost": 0.5405405405405405
     },
-    "frost_in_baseless": 1.825,
-    "source": "https://amvgg.com/_next/static/chunks/8385-dde5a58b940a7d9a.js"
+    "frost_in_baseless": 1.85,
+    "source": "https://amvgg.com/_next/static/chunks/7107-d8cde4be59caaac1.js"
   },
   "counts": {
-    "pets": 809,
+    "pets": 812,
     "food": 53,
     "accessories": 251,
     "gifts": 43,
@@ -31,17 +31,17 @@
     "toys": 150,
     "stickers": 110,
     "houses": 38,
-    "total": 1773
+    "total": 1776
   },
-  "price_revision": "23224739572f0c898760ccfd006bf7c3ce99c74e464db91150a777a4e9e0178d",
-  "metadata_revision": "d14a2ad3ee0d3a286aad9dc3328e6c14a189fdfd999cf49c9a2a3bf6d73659e3",
-  "etag": "W/\"23224739572f0c898760ccfd006bf7c3ce99c74e464db91150a777a4e9e0178d-d14a2ad3ee0d3a286aad9dc3328e6c14a189fdfd999cf49c9a2a3bf6d73659e3\"",
+  "price_revision": "ae3bd458f90a0fdf3bf3d96b12206f33238c4ae881672ce2e807c179e185bc97",
+  "metadata_revision": "aedbca8b3e3b890cceef173d7453e0d6db1415512acd4a2951b6a2b49b6d06c3",
+  "etag": "W/\"ae3bd458f90a0fdf3bf3d96b12206f33238c4ae881672ce2e807c179e185bc97-aedbca8b3e3b890cceef173d7453e0d6db1415512acd4a2951b6a2b49b6d06c3\"",
   "schema_version": "2.1",
-  "formula_version": "amvgg-74b9cc5133d98ee964a7f0a96cb8472ac2a3e6986327b788779a0002a81de647",
+  "formula_version": "amvgg-ec75cfe65539dbe031df586d2dfc54d670112218cc19d13ed6db255002fd1c3f",
   "api_version": "3.1",
   "worker_version": "3.3.0",
   "item_verification": {
-    "checks": 10672,
+    "checks": 10708,
     "mismatch": 0,
     "unknown": 0,
     "maxBaseAbs": 0,
@@ -51,14 +51,14 @@
     "currency": {
       "Baseless": 1,
       "Ride Potion": 143,
-      "Frost": 0.547945205479452
+      "Frost": 0.5405405405405405
     }
   },
   "trade_verification": {
     "trades": 100000,
     "sides": 200000,
-    "itemPositions": 10672,
-    "oldDisplaySumMismatch": 103364,
+    "itemPositions": 10708,
+    "oldDisplaySumMismatch": 103171,
     "sequentialBinary64TotalMismatch": 0,
     "displayMismatch": 0,
     "example": null,
@@ -73,117 +73,117 @@
         {
           "id": "64b0ef9fca18db5174630884",
           "name": "Shadow Dragon",
-          "form": "MFR",
+          "form": "MR",
           "category": "pets"
         },
         {
           "id": "64b0ef9fca18db5174630884",
           "name": "Shadow Dragon",
-          "form": "MFR",
+          "form": "MR",
           "category": "pets"
         },
         {
           "id": "64b0ef9fca18db5174630884",
           "name": "Shadow Dragon",
-          "form": "MFR",
+          "form": "MR",
           "category": "pets"
         },
         {
           "id": "64b0ef9fca18db5174630884",
           "name": "Shadow Dragon",
-          "form": "MFR",
+          "form": "MR",
           "category": "pets"
         },
         {
           "id": "64b0ef9fca18db5174630884",
           "name": "Shadow Dragon",
-          "form": "MFR",
+          "form": "MR",
           "category": "pets"
         },
         {
           "id": "64b0ef9fca18db5174630884",
           "name": "Shadow Dragon",
-          "form": "MFR",
+          "form": "MR",
           "category": "pets"
         },
         {
           "id": "64b0ef9fca18db5174630884",
           "name": "Shadow Dragon",
-          "form": "MFR",
+          "form": "MR",
           "category": "pets"
         },
         {
           "id": "64b0ef9fca18db5174630884",
           "name": "Shadow Dragon",
-          "form": "MFR",
+          "form": "MR",
           "category": "pets"
         },
         {
           "id": "64b0ef9fca18db5174630884",
           "name": "Shadow Dragon",
-          "form": "MFR",
+          "form": "MR",
           "category": "pets"
         },
         {
           "id": "64b0ef9fca18db5174630884",
           "name": "Shadow Dragon",
-          "form": "MFR",
+          "form": "MR",
           "category": "pets"
         },
         {
           "id": "64b0ef9fca18db5174630884",
           "name": "Shadow Dragon",
-          "form": "MFR",
+          "form": "MR",
           "category": "pets"
         },
         {
           "id": "64b0ef9fca18db5174630884",
           "name": "Shadow Dragon",
-          "form": "MFR",
+          "form": "MR",
           "category": "pets"
         },
         {
           "id": "64b0ef9fca18db5174630884",
           "name": "Shadow Dragon",
-          "form": "MFR",
+          "form": "MR",
           "category": "pets"
         },
         {
           "id": "64b0ef9fca18db5174630884",
           "name": "Shadow Dragon",
-          "form": "MFR",
+          "form": "MR",
           "category": "pets"
         },
         {
           "id": "64b0ef9fca18db5174630884",
           "name": "Shadow Dragon",
-          "form": "MFR",
+          "form": "MR",
           "category": "pets"
         },
         {
           "id": "64b0ef9fca18db5174630884",
           "name": "Shadow Dragon",
-          "form": "MFR",
+          "form": "MR",
           "category": "pets"
         },
         {
           "id": "64b0ef9fca18db5174630884",
           "name": "Shadow Dragon",
-          "form": "MFR",
+          "form": "MR",
           "category": "pets"
         },
         {
           "id": "64b0ef9fca18db5174630884",
           "name": "Shadow Dragon",
-          "form": "MFR",
+          "form": "MR",
           "category": "pets"
         }
       ],
-      "expected": 47425.95,
-      "actual": 47426.4
+      "expected": 51286.95,
+      "actual": 51287.4
     }
   },
-  "worker_body_sha256": "9e5a42ed598bce02eb285678f318ed4b48d50d78ac7f730695e089a9b972836a",
+  "worker_body_sha256": "1f3fa2fb390c7ee1a9bfe8011d5756d2c6708b8c15592c5da8772b9cd94d7755",
   "currency_verification": {
     "status": "passed",
     "schema": "2.1",
@@ -203,19 +203,19 @@
   },
   "evidence": {
     "sources": {
+      "7107-d8cde4be59caaac1.js": "2954de62af1a409bc843d97253c5f9af814973068e160d5cf0b9d5ec9a5d1d89",
       "7919-b73c5343db844c93.js": "19d1546d5761c7d5c79117755f3e8ef4d8604b577b7436a476c94b3bff92d609",
-      "8385-dde5a58b940a7d9a.js": "211d53e58278c5914c25b3f7ef6527a453b8f7b95e9ee601d7a78dc0136268ec",
-      "calculator.rsc": "107761a90353ce8154c265f26ec55682d3237955fd602012866521752332f290",
-      "page-db4bbc369e72cdeb.js": "007e27723c597b312e83cedecbdef889ae276bfa8a5e0ad3136a49065aca7665"
+      "calculator.rsc": "b4942b6c0d021b976df70d7f56e00ccd042d8681dd833c22dce50c537f55e183",
+      "page-e6e68bc34dfc4955.js": "fd0f7d68e06bdcd076c57a05857dca8de9de25794df1043b3a87dde6f7f1b6df"
     },
-    "items_sha256": "6a5924888135d36f0baba5b4732e6ee88f61e4f63ec13453f82025c0a9155574",
-    "item_records": 10672,
-    "item_artifact": "verified-items-48775080914",
+    "items_sha256": "eccc8df22c20bea09b22b420915e6cb9796a5c369b97074ef6ade33693aa3404",
+    "item_records": 10708,
+    "item_artifact": "verified-items-48840848584",
     "source_consistency_retries": 0
   },
   "worker_source_sha256": "f7ba1f2a4bcf8287841bd10f123c96da6f37dbd83c5f7029bbbc2430ca769419",
   "scope": "Exact verified candidate bytes through repository Worker with mocked origin; not a live authenticated HTTP request",
   "ui_profit_and_wfl": "not_independently_verified",
-  "run_id": "48775080914",
-  "generator_commit": "acf6876aa3b982645322a27cec5d3bbf8119f46f"
+  "run_id": "48840848584",
+  "generator_commit": "8732013c11e06bd1ad2b45637c91ef9d9f6f3a98"
 }
