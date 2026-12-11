@@ -1,9 +1,9 @@
 {
   "report_version": 3,
   "verification_status": "passed",
-  "sha256": "bdf44c86ec429b9ad7707f907cc13905d601b4f081e02817b0b3b57adb69ece5",
-  "bytes": 2181545,
-  "checked_at": "2026-12-11T19:26:40.531387+00:00",
+  "sha256": "07f3245428dc66c9bb12df6329ae0b24c53ef809ae2a56896a006b0a299ab818",
+  "bytes": 2181981,
+  "checked_at": "2026-12-11T21:14:52.801412+00:00",
   "source": {
     "catalog": "https://amvgg.com/calculator",
     "calculator": "https://amvgg.com/_next/static/chunks/app/calculator/page-e6e68bc34dfc4955.js",
@@ -27,21 +27,21 @@
     "gifts": 43,
     "eggs": 44,
     "strollers": 76,
-    "vehicles": 199,
-    "toys": 150,
+    "vehicles": 200,
+    "toys": 151,
     "stickers": 110,
     "houses": 38,
-    "total": 1776
+    "total": 1778
   },
-  "price_revision": "ae3bd458f90a0fdf3bf3d96b12206f33238c4ae881672ce2e807c179e185bc97",
-  "metadata_revision": "aedbca8b3e3b890cceef173d7453e0d6db1415512acd4a2951b6a2b49b6d06c3",
-  "etag": "W/\"ae3bd458f90a0fdf3bf3d96b12206f33238c4ae881672ce2e807c179e185bc97-aedbca8b3e3b890cceef173d7453e0d6db1415512acd4a2951b6a2b49b6d06c3\"",
+  "price_revision": "2313de646a140ff89e4ab45e712d289d2264fa398062c9c5990100a3b4048175",
+  "metadata_revision": "0617a5dbea5d9dd590790b6f6e746c30993ec7e9ef50b02e871a18678e781f21",
+  "etag": "W/\"2313de646a140ff89e4ab45e712d289d2264fa398062c9c5990100a3b4048175-0617a5dbea5d9dd590790b6f6e746c30993ec7e9ef50b02e871a18678e781f21\"",
   "schema_version": "2.1",
   "formula_version": "amvgg-ec75cfe65539dbe031df586d2dfc54d670112218cc19d13ed6db255002fd1c3f",
   "api_version": "3.1",
   "worker_version": "3.3.0",
   "item_verification": {
-    "checks": 10708,
+    "checks": 10710,
     "mismatch": 0,
     "unknown": 0,
     "maxBaseAbs": 0,
@@ -57,8 +57,8 @@
   "trade_verification": {
     "trades": 100000,
     "sides": 200000,
-    "itemPositions": 10708,
-    "oldDisplaySumMismatch": 103171,
+    "itemPositions": 10710,
+    "oldDisplaySumMismatch": 103151,
     "sequentialBinary64TotalMismatch": 0,
     "displayMismatch": 0,
     "example": null,
@@ -73,117 +73,117 @@
         {
           "id": "64b0ef9fca18db5174630884",
           "name": "Shadow Dragon",
-          "form": "MR",
+          "form": "MFR",
           "category": "pets"
         },
         {
           "id": "64b0ef9fca18db5174630884",
           "name": "Shadow Dragon",
-          "form": "MR",
+          "form": "MFR",
           "category": "pets"
         },
         {
           "id": "64b0ef9fca18db5174630884",
           "name": "Shadow Dragon",
-          "form": "MR",
+          "form": "MFR",
           "category": "pets"
         },
         {
           "id": "64b0ef9fca18db5174630884",
           "name": "Shadow Dragon",
-          "form": "MR",
+          "form": "MFR",
           "category": "pets"
         },
         {
           "id": "64b0ef9fca18db5174630884",
           "name": "Shadow Dragon",
-          "form": "MR",
+          "form": "MFR",
           "category": "pets"
         },
         {
           "id": "64b0ef9fca18db5174630884",
           "name": "Shadow Dragon",
-          "form": "MR",
+          "form": "MFR",
           "category": "pets"
         },
         {
           "id": "64b0ef9fca18db5174630884",
           "name": "Shadow Dragon",
-          "form": "MR",
+          "form": "MFR",
           "category": "pets"
         },
         {
           "id": "64b0ef9fca18db5174630884",
           "name": "Shadow Dragon",
-          "form": "MR",
+          "form": "MFR",
           "category": "pets"
         },
         {
           "id": "64b0ef9fca18db5174630884",
           "name": "Shadow Dragon",
-          "form": "MR",
+          "form": "MFR",
           "category": "pets"
         },
         {
           "id": "64b0ef9fca18db5174630884",
           "name": "Shadow Dragon",
-          "form": "MR",
+          "form": "MFR",
           "category": "pets"
         },
         {
           "id": "64b0ef9fca18db5174630884",
           "name": "Shadow Dragon",
-          "form": "MR",
+          "form": "MFR",
           "category": "pets"
         },
         {
           "id": "64b0ef9fca18db5174630884",
           "name": "Shadow Dragon",
-          "form": "MR",
+          "form": "MFR",
           "category": "pets"
         },
         {
           "id": "64b0ef9fca18db5174630884",
           "name": "Shadow Dragon",
-          "form": "MR",
+          "form": "MFR",
           "category": "pets"
         },
         {
           "id": "64b0ef9fca18db5174630884",
           "name": "Shadow Dragon",
-          "form": "MR",
+          "form": "MFR",
           "category": "pets"
         },
         {
           "id": "64b0ef9fca18db5174630884",
           "name": "Shadow Dragon",
-          "form": "MR",
+          "form": "MFR",
           "category": "pets"
         },
         {
           "id": "64b0ef9fca18db5174630884",
           "name": "Shadow Dragon",
-          "form": "MR",
+          "form": "MFR",
           "category": "pets"
         },
         {
           "id": "64b0ef9fca18db5174630884",
           "name": "Shadow Dragon",
-          "form": "MR",
+          "form": "MFR",
           "category": "pets"
         },
         {
           "id": "64b0ef9fca18db5174630884",
           "name": "Shadow Dragon",
-          "form": "MR",
+          "form": "MFR",
           "category": "pets"
         }
       ],
-      "expected": 51286.95,
-      "actual": 51287.4
+      "expected": 47425.95,
+      "actual": 47426.4
     }
   },
-  "worker_body_sha256": "bdf44c86ec429b9ad7707f907cc13905d601b4f081e02817b0b3b57adb69ece5",
+  "worker_body_sha256": "07f3245428dc66c9bb12df6329ae0b24c53ef809ae2a56896a006b0a299ab818",
   "currency_verification": {
     "status": "passed",
     "schema": "2.1",
@@ -205,17 +205,17 @@
     "sources": {
       "7107-d8cde4be59caaac1.js": "2954de62af1a409bc843d97253c5f9af814973068e160d5cf0b9d5ec9a5d1d89",
       "7919-b73c5343db844c93.js": "19d1546d5761c7d5c79117755f3e8ef4d8604b577b7436a476c94b3bff92d609",
-      "calculator.rsc": "5df35f2495488171d7eaf29fd37201de80273d3905b7cf90e890313647604fe2",
+      "calculator.rsc": "d5632c7e3058e6a652864884bf1ef1a5161e27fc9e3648aea8954d3ff8d844ee",
       "page-e6e68bc34dfc4955.js": "fd0f7d68e06bdcd076c57a05857dca8de9de25794df1043b3a87dde6f7f1b6df"
     },
-    "items_sha256": "eccc8df22c20bea09b22b420915e6cb9796a5c369b97074ef6ade33693aa3404",
-    "item_records": 10708,
-    "item_artifact": "verified-items-48858200844",
+    "items_sha256": "7a487b38856c5552c599bb61b8823678482ade4571bf4226ba9c0305bc5d5928",
+    "item_records": 10710,
+    "item_artifact": "verified-items-48877162916",
     "source_consistency_retries": 0
   },
   "worker_source_sha256": "f7ba1f2a4bcf8287841bd10f123c96da6f37dbd83c5f7029bbbc2430ca769419",
   "scope": "Exact verified candidate bytes through repository Worker with mocked origin; not a live authenticated HTTP request",
   "ui_profit_and_wfl": "not_independently_verified",
-  "run_id": "48858200844",
-  "generator_commit": "ef334fccf292b65d1860e4912e3f7fe2a7221226"
+  "run_id": "48877162916",
+  "generator_commit": "f0d8faa88a96e0a64e783bfebc8f658b7d2cb84e"
 }
