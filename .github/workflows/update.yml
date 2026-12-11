@@ -29,6 +29,9 @@ jobs:
 
     steps:
       - uses: actions/checkout@v6
+        with:
+          # Always verify the current main snapshot, including on an Actions re-run.
+          ref: ${{ github.ref_name }}
 
       - uses: actions/setup-python@v6
         with:
@@ -80,4 +83,5 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit -m 'Update values.json'
+          # Never overwrite a newer verified snapshot. Fail explicitly on a concurrent push.
           git push origin "HEAD:${GITHUB_REF}"
