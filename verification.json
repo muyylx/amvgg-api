@@ -1,9 +1,9 @@
 {
   "report_version": 3,
   "verification_status": "passed",
-  "sha256": "2309a032717c290a34fe392aaaa8e376a5b29e0e8fe89863fe3a259d429b5917",
+  "sha256": "aab0846068cfd5d70dea14e246a1de498353f632d999f83f596c387c7e4117f5",
   "bytes": 2181942,
-  "checked_at": "2026-12-12T23:05:20.400906+00:00",
+  "checked_at": "2026-12-13T00:11:43.044681+00:00",
   "source": {
     "catalog": "https://amvgg.com/calculator",
     "calculator": "https://amvgg.com/_next/static/chunks/app/calculator/page-e6e68bc34dfc4955.js",
@@ -183,7 +183,7 @@
       "actual": 47426.4
     }
   },
-  "worker_body_sha256": "2309a032717c290a34fe392aaaa8e376a5b29e0e8fe89863fe3a259d429b5917",
+  "worker_body_sha256": "aab0846068cfd5d70dea14e246a1de498353f632d999f83f596c387c7e4117f5",
   "currency_verification": {
     "status": "passed",
     "schema": "2.1",
@@ -205,17 +205,17 @@
     "sources": {
       "7107-d8cde4be59caaac1.js": "2954de62af1a409bc843d97253c5f9af814973068e160d5cf0b9d5ec9a5d1d89",
       "7919-b73c5343db844c93.js": "19d1546d5761c7d5c79117755f3e8ef4d8604b577b7436a476c94b3bff92d609",
-      "calculator.rsc": "6b743000a4b1d66b679a8d9f6fa3756a75fda2f090587846d2b42022a089e81e",
+      "calculator.rsc": "b6904e85192296b323d939f0be4fd91a155a308a4f126dba963e3175b784f1cd",
       "page-e6e68bc34dfc4955.js": "fd0f7d68e06bdcd076c57a05857dca8de9de25794df1043b3a87dde6f7f1b6df"
     },
     "items_sha256": "fdafd81a1bb392af733c4dfef856167748eb3992bfddbdc71c85cd1295b10bc7",
     "item_records": 10710,
-    "item_artifact": "verified-items-49038025445",
+    "item_artifact": "verified-items-49044278553",
     "source_consistency_retries": 0
   },
   "worker_source_sha256": "f7ba1f2a4bcf8287841bd10f123c96da6f37dbd83c5f7029bbbc2430ca769419",
   "scope": "Exact verified candidate bytes through repository Worker with mocked origin; not a live authenticated HTTP request",
   "ui_profit_and_wfl": "not_independently_verified",
-  "run_id": "49038025445",
-  "generator_commit": "69b3122f49798139c228f7ccf36623ca8bfd4b3e"
+  "run_id": "49044278553",
+  "generator_commit": "913b142dbb9cac6fec4990634312d63d57729bec"
 }
