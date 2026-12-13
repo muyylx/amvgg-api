@@ -399,7 +399,7 @@ class ArgumentParser(argparse.ArgumentParser):
 
 def main() -> int:
     parser = ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, default=Path("values.json"))
+    parser.add_argument("--output", type=Path, default=Path(".verification/source-values.json"))
     parser.add_argument("--raw-dir", type=Path)
     parser.add_argument("--debug", action="store_true")
     parser.add_argument("--allow-removal", action="append", default=[], metavar="CATEGORY:ID",

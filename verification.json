@@ -1,8 +1,8 @@
 {
   "report_version": 3,
-  "verification_status": "passed",
-  "sha256": "413b231dd4876126f8c32f23c308222212d5ae051d96684b0a7e942f9bdd2526",
-  "bytes": 2181989,
+  "verification_status": "projection_verified_source_oracle_previous_run",
+  "sha256": "90ffc77dbcee4f8c0818639cb6e7900a0626c4eccbd475748b91092aad229ebe",
+  "bytes": 2114267,
   "checked_at": "2026-12-13T18:41:28.059936+00:00",
   "source": {
     "catalog": "https://amvgg.com/calculator",
@@ -11,14 +11,10 @@
     "item_timestamps": "https://amvgg.com/values/pets"
   },
   "currency": {
-    "base": "Baseless",
-    "units_per_baseless": {
-      "Baseless": 1,
-      "Ride Potion": 143,
-      "Frost": 0.5405405405405405
-    },
-    "frost_in_baseless": 1.85,
-    "source": "https://amvgg.com/_next/static/chunks/7107-d8cde4be59caaac1.js"
+    "base": "Ride Potion",
+    "units_per_ride_potion": {
+      "Ride Potion": 1
+    }
   },
   "counts": {
     "pets": 812,
@@ -33,189 +29,23 @@
     "houses": 38,
     "total": 1778
   },
-  "price_revision": "7a3b8cb523bc6cdacf417935590bfba2096a9109a679f6ed9218295954a6d892",
-  "metadata_revision": "368decdb327267d91bd0cf71ea2ccd868f1d90df420505bc7b1d506c565a95ac",
-  "etag": "W/\"7a3b8cb523bc6cdacf417935590bfba2096a9109a679f6ed9218295954a6d892-368decdb327267d91bd0cf71ea2ccd868f1d90df420505bc7b1d506c565a95ac\"",
-  "schema_version": "2.1",
+  "schema_version": "3.0",
   "formula_version": "amvgg-ec75cfe65539dbe031df586d2dfc54d670112218cc19d13ed6db255002fd1c3f",
   "api_version": "3.1",
-  "worker_version": "3.3.0",
-  "item_verification": {
-    "checks": 10710,
-    "mismatch": 0,
-    "unknown": 0,
-    "maxBaseAbs": 0,
-    "maxBaseRel": 0,
-    "maxDisplayAbs": 0,
-    "maxDisplayRel": 0,
-    "currency": {
-      "Baseless": 1,
-      "Ride Potion": 143,
-      "Frost": 0.5405405405405405
-    }
-  },
-  "trade_verification": {
-    "trades": 100000,
-    "sides": 200000,
-    "itemPositions": 10710,
-    "oldDisplaySumMismatch": 103169,
-    "sequentialBinary64TotalMismatch": 0,
-    "displayMismatch": 0,
-    "example": null,
-    "maxOldAbs": 0.4500000000043656,
-    "maxOldRel": 0.8,
-    "maxNewAbs": 0,
-    "maxNewRel": 0,
-    "orderMismatch": 0,
-    "maxOrderAbs": 0,
-    "oldWorst": {
-      "items": [
-        {
-          "id": "64b0ef9fca18db5174630884",
-          "name": "Shadow Dragon",
-          "form": "MFR",
-          "category": "pets"
-        },
-        {
-          "id": "64b0ef9fca18db5174630884",
-          "name": "Shadow Dragon",
-          "form": "MFR",
-          "category": "pets"
-        },
-        {
-          "id": "64b0ef9fca18db5174630884",
-          "name": "Shadow Dragon",
-          "form": "MFR",
-          "category": "pets"
-        },
-        {
-          "id": "64b0ef9fca18db5174630884",
-          "name": "Shadow Dragon",
-          "form": "MFR",
-          "category": "pets"
-        },
-        {
-          "id": "64b0ef9fca18db5174630884",
-          "name": "Shadow Dragon",
-          "form": "MFR",
-          "category": "pets"
-        },
-        {
-          "id": "64b0ef9fca18db5174630884",
-          "name": "Shadow Dragon",
-          "form": "MFR",
-          "category": "pets"
-        },
-        {
-          "id": "64b0ef9fca18db5174630884",
-          "name": "Shadow Dragon",
-          "form": "MFR",
-          "category": "pets"
-        },
-        {
-          "id": "64b0ef9fca18db5174630884",
-          "name": "Shadow Dragon",
-          "form": "MFR",
-          "category": "pets"
-        },
-        {
-          "id": "64b0ef9fca18db5174630884",
-          "name": "Shadow Dragon",
-          "form": "MFR",
-          "category": "pets"
-        },
-        {
-          "id": "64b0ef9fca18db5174630884",
-          "name": "Shadow Dragon",
-          "form": "MFR",
-          "category": "pets"
-        },
-        {
-          "id": "64b0ef9fca18db5174630884",
-          "name": "Shadow Dragon",
-          "form": "MFR",
-          "category": "pets"
-        },
-        {
-          "id": "64b0ef9fca18db5174630884",
-          "name": "Shadow Dragon",
-          "form": "MFR",
-          "category": "pets"
-        },
-        {
-          "id": "64b0ef9fca18db5174630884",
-          "name": "Shadow Dragon",
-          "form": "MFR",
-          "category": "pets"
-        },
-        {
-          "id": "64b0ef9fca18db5174630884",
-          "name": "Shadow Dragon",
-          "form": "MFR",
-          "category": "pets"
-        },
-        {
-          "id": "64b0ef9fca18db5174630884",
-          "name": "Shadow Dragon",
-          "form": "MFR",
-          "category": "pets"
-        },
-        {
-          "id": "64b0ef9fca18db5174630884",
-          "name": "Shadow Dragon",
-          "form": "MFR",
-          "category": "pets"
-        },
-        {
-          "id": "64b0ef9fca18db5174630884",
-          "name": "Shadow Dragon",
-          "form": "MFR",
-          "category": "pets"
-        },
-        {
-          "id": "64b0ef9fca18db5174630884",
-          "name": "Shadow Dragon",
-          "form": "MFR",
-          "category": "pets"
-        }
-      ],
-      "expected": 47425.95,
-      "actual": 47426.4
-    }
-  },
-  "worker_body_sha256": "413b231dd4876126f8c32f23c308222212d5ae051d96684b0a7e942f9bdd2526",
-  "currency_verification": {
-    "status": "passed",
-    "schema": "2.1",
-    "exact_source_rates": true,
-    "exact_candidate_worker_bytes": true,
-    "conversion_scope": "source_oracle_and_documented_aggregation",
-    "live_ui_parity": "not_verified"
-  },
+  "worker_version": "3.4.0",
+  "price_revision": "e29c5fdc7fe3a99bf1132a67f3a38921c398943a905aa7891564b606de1d402e",
+  "metadata_revision": "240b0b00a32a72f49c9e5159fe682b6ae02774681f40e31676cb51ff4a8c1b1d",
+  "etag": "W/\"e29c5fdc7fe3a99bf1132a67f3a38921c398943a905aa7891564b606de1d402e-240b0b00a32a72f49c9e5159fe682b6ae02774681f40e31676cb51ff4a8c1b1d\"",
+  "verified_source_sha256": "413b231dd4876126f8c32f23c308222212d5ae051d96684b0a7e942f9bdd2526",
+  "source_verification_run_id": "49148373094",
+  "projection_checks": 10710,
   "verification_coverage": {
-    "individual_prices": "passed",
-    "trade_components": "passed",
-    "extended_100000_trade_audit": "passed",
-    "extended_audit_on_same_candidate": true,
-    "worker_mock_origin": "passed",
-    "worker_live_authenticated": "not_run",
-    "original_ui_profit_wfl": "not_verified"
+    "displayed_prices": "passed",
+    "unrounded_prices": "passed",
+    "source_operand_recovery": "passed",
+    "source_oracle": "previous_exact_source_snapshot",
+    "worker_mock_origin": "not_run_for_migration",
+    "worker_live_authenticated": "not_run"
   },
-  "evidence": {
-    "sources": {
-      "7107-d8cde4be59caaac1.js": "2954de62af1a409bc843d97253c5f9af814973068e160d5cf0b9d5ec9a5d1d89",
-      "7919-b73c5343db844c93.js": "19d1546d5761c7d5c79117755f3e8ef4d8604b577b7436a476c94b3bff92d609",
-      "calculator.rsc": "8fa7bc083f105b4d5e9be90ad3531b8d46a2ba74523c8a7405b127346c122998",
-      "page-e6e68bc34dfc4955.js": "fd0f7d68e06bdcd076c57a05857dca8de9de25794df1043b3a87dde6f7f1b6df"
-    },
-    "items_sha256": "4e54ceda2c1ee4b65274b0c8df4af89fc512f8be5e6e39bdbc3bde5d17748686",
-    "item_records": 10710,
-    "item_artifact": "verified-items-49148373094",
-    "source_consistency_retries": 0
-  },
-  "worker_source_sha256": "f7ba1f2a4bcf8287841bd10f123c96da6f37dbd83c5f7029bbbc2430ca769419",
-  "scope": "Exact verified candidate bytes through repository Worker with mocked origin; not a live authenticated HTTP request",
-  "ui_profit_and_wfl": "not_independently_verified",
-  "run_id": "49148373094",
-  "generator_commit": "2d143150a1c7aa5526755e642202d36c0ec1cd48"
+  "scope": "Lossless RP-only projection of previously verified source snapshot; current Worker execution and live source recapture not yet verified."
 }

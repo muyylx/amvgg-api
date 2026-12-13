@@ -1,10 +1,12 @@
+import {projectRidePotion,validateRidePotion} from "./rp_schema.mjs";
+export {projectRidePotion,validateRidePotion};
 // Versioned, read-only valuation API. No keys or account identifiers in source.
-const CONFIG = {amvgg:true, repo:"amvgg-api", apiVersion:"3.1", workerVersion:"3.3.0"};
+const CONFIG = {amvgg:true, repo:"amvgg-api", apiVersion:"3.1", workerVersion:"3.4.0"};
 const CATS = ["pets","food","accessories","gifts","eggs","strollers","vehicles","toys","stickers",CONFIG.amvgg?"houses":"other"];
 const FORMS = ["Normal","R","F","FR","N","NR","NF","NFR","M","MR","MF","MFR"];
 const PATHS = new Set(["/","/values","/v1/values","/v2/values",...(CONFIG.amvgg?[]:["/values.json"])]);
 const LIMIT = 16*1024*1024, POLL_MS=6*60*1000, CHECK_FRESH_MS=3*3600*1000, MAX_AGE_MS=24*3600*1000;
-const KEY = "last-good";
+const KEY = "last-good:rp-v3";
 const H = {"Content-Type":"application/json; charset=utf-8","Cache-Control":"no-store","X-Content-Type-Options":"nosniff","Access-Control-Allow-Origin":"*","Access-Control-Allow-Methods":"GET, OPTIONS","Access-Control-Allow-Headers":"Authorization, X-API-Key, If-None-Match","Access-Control-Expose-Headers":"ETag, X-Data-Fetched-At, X-Record-Count, X-Response-Time-Ms, X-API-Version, X-Worker-Version, X-Source-Updated-At, X-Data-Status, X-Data-Checked-At, X-Data-Updated-At, X-Data-Age-Seconds, X-Backup-Age-Seconds, X-Price-Revision, X-Metadata-Revision, X-Schema-Version, X-Formula-Version","X-API-Version":CONFIG.apiVersion,"X-Worker-Version":CONFIG.workerVersion};
 const json=(data,status=200,headers={})=>new Response(JSON.stringify(data),{status,headers:{...H,...headers}});
 const price=v=>typeof v==="number"&&Number.isFinite(v)&&v>=0;
@@ -20,6 +22,7 @@ function validate(d){
   if(!d||typeof d!=="object"||!d.counts||!d.currency)return false;
   const checked=Date.parse(d.checked_at??d.updated_at),updated=Date.parse(d.updated_at),changed=Date.parse(d.data_updated_at??d.updated_at);
   if(![checked,updated,changed].every(Number.isFinite)||checked!==updated||changed>checked||checked>Date.now()+120000)return false;
+  if(d.schema_version==="3.0")return validateRidePotion(d);
   const c=d.currency,r=CONFIG.amvgg?c.units_per_baseless:c.units_per_shark;
   if(!r||!price(r.Frost)||r.Frost<=0)return false;
   if(CONFIG.amvgg){
@@ -65,16 +68,16 @@ const digest=async(bytes)=>Array.from(new Uint8Array(await crypto.subtle.digest(
 // Sort object keys, preserving array order (catalogue order is meaningful).
 const canonical=value=>JSON.stringify(value,(_,v)=>v&&typeof v==="object"&&!Array.isArray(v)?Object.fromEntries(Object.keys(v).sort().map(k=>[k,v[k]])):v);
 const hex=value=>digest(new TextEncoder().encode(canonical(value)));
-const PRICE_FIELDS=new Set(["base_value","forms","ride_potion_value","ride_potion_forms","frost_value","frost_forms","frost_value_decimal","frost_forms_decimal","exact_forms_decimal"]);
+const PRICE_FIELDS=new Set(["base_value","forms","ride_potion_value","ride_potion_forms","frost_value","frost_forms","frost_value_decimal","frost_forms_decimal","exact_forms_decimal","ride_potion_calculation_value","ride_potion_calculation_forms","ride_potion_calculation_value_decimal","ride_potion_calculation_forms_decimal"]);
 async function prepare(bytes,fetchedAt,upstreamEtag){
   bytes=new Uint8Array(bytes);
   if(bytes.byteLength>LIMIT)throw new Error("SOURCE_TOO_LARGE");
   let d;try{d=JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(bytes));}catch{throw new Error("INVALID_JSON");}
   if(!validate(d))throw new Error("INVALID_SCHEMA");
   const {updated_at,checked_at,data_updated_at,...semantic}=d;
-  const metadata={},prices={currency:CONFIG.amvgg?{rates:d.currency.units_per_baseless,anchor:d.currency.frost_in_baseless}:{rates:d.currency.units_per_shark,anchor:d.currency.frost_in_shark,source_decimal:d.currency.frost_price_source?.source_decimal}};
+  const metadata={},prices={currency:d.schema_version==="3.0"?{rates:d.currency.units_per_ride_potion,source_scale:d.calculation.source_scale}:CONFIG.amvgg?{rates:d.currency.units_per_baseless,anchor:d.currency.frost_in_baseless}:{rates:d.currency.units_per_shark,anchor:d.currency.frost_in_shark,source_decimal:d.currency.frost_price_source?.source_decimal}};
   for(const [k,v] of Object.entries(semantic)){
-    if(k==="currency"){metadata[k]=Object.fromEntries(Object.entries(v).filter(([key])=>!["units_per_shark","units_per_baseless","frost_in_shark","frost_in_baseless"].includes(key)));continue;}
+    if(k==="currency"){metadata[k]=Object.fromEntries(Object.entries(v).filter(([key])=>!["units_per_shark","units_per_baseless","units_per_ride_potion","frost_in_shark","frost_in_baseless"].includes(key)));continue;}
     if(!CATS.includes(k)){metadata[k]=v;continue;}
     metadata[k]=v.map(x=>Object.fromEntries(Object.entries(x).filter(([key])=>!PRICE_FIELDS.has(key))));
     prices[k]=v.map(x=>({id:x.id,...Object.fromEntries(Object.entries(x).filter(([key])=>PRICE_FIELDS.has(key))),source_decimal:x.price_sources?.base?.source_decimal,form_source_decimals:x.price_sources?.forms?Object.fromEntries(Object.entries(x.price_sources.forms).filter(([,m])=>m.source_decimal!==undefined).map(([f,m])=>[f,m.source_decimal])):undefined}));
@@ -103,6 +106,8 @@ function fetchedAge(meta,now=Date.now()){return Math.max(0,now-Date.parse(meta.f
 function rollback(next,prev){
   if(!prev)return false;
   const a=Date.parse(next.meta.checked_at),b=Date.parse(prev.meta.checked_at);
+  if(prev.meta.schema_version==="3.0"&&next.meta.schema_version!=="3.0")return true;
+  if(prev.meta.schema_version!=="3.0"&&next.meta.schema_version==="3.0")return a<b;
   return a<b||(a===b&&next.meta.etag!==prev.meta.etag)||
     (Number.isSafeInteger(next.meta.source_version)&&Number.isSafeInteger(prev.meta.source_version)&&next.meta.source_version<prev.meta.source_version);
 }

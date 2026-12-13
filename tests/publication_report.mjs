@@ -3,12 +3,18 @@ import {readFileSync,writeFileSync,readdirSync,statSync} from 'node:fs';
 import {join} from 'node:path';
 import {createHash} from 'node:crypto';
 import {createWorker} from '../worker.mjs';
-const [candidate,oracleLog,output,referenceDir]=process.argv.slice(2);
+const [candidate,oracleLog,output,referenceDir,published]=process.argv.slice(2);
+assert.ok(published,"RP publication path required");
 assert.ok(candidate&&oracleLog&&output,'Usage: node tests/publication_report.mjs JSON ORACLE_LOG REPORT');
-const bytes=readFileSync(candidate);
+const sourceBytes=readFileSync(candidate);
+const bytes=readFileSync(published);
 const sha256=x=>createHash('sha256').update(x).digest('hex');
 assert.ok(bytes.length<=16*1024*1024,'Candidate exceeds Worker body limit');
-const data=JSON.parse(bytes.toString('utf8'));
+const data=JSON.parse(sourceBytes.toString('utf8'));
+const publicData=JSON.parse(bytes.toString('utf8'));
+const {projectRidePotion,validateRidePotion}=await import('../rp_schema.mjs');
+assert.ok(validateRidePotion(publicData));
+assert.deepEqual(publicData,projectRidePotion(data),'Published RP catalog differs from verified source projection');
 const text=readFileSync(oracleLog,'utf8');
 const getLine=(label,required=false)=>{
   const lines=text.split(/\r?\n/).filter(x=>x.startsWith(label+' '));
@@ -53,7 +59,7 @@ if(evidence){assert.equal(evidence.item_records,item.checks);assert.equal(trade?
  // existing pet base prices, forms, demand, status or any other non-conversion fields.
  // Scheduled/manual catalog refreshes keep the existing source-price update policy.
  if(process.env.GITHUB_EVENT_NAME==='push'){
-   const previous=JSON.parse(readFileSync(new URL('../values.json',import.meta.url),'utf8'));
+   const previous=JSON.parse(readFileSync(new URL('../.verification/source-values.json',import.meta.url),'utf8'));
    const sourcePets=rows=>rows.map(row=>{
      const copy={...row};
      for(const key of ['ride_potion_value','ride_potion_forms'])delete copy[key];
@@ -72,7 +78,7 @@ try{
   assert.equal(res.status,200);
   const body=Buffer.from(await res.arrayBuffer());
   assert.equal(sha256(body),sha256(bytes),'Worker did not return exact verified file bytes');
-  assert.equal(res.headers.get('X-Schema-Version'),data.schema_version,'Worker schema mismatch');
+  assert.equal(res.headers.get('X-Schema-Version'),publicData.schema_version,'Worker schema mismatch');
   assert.equal(res.headers.get('X-Formula-Version'),data.formula_version,'Worker formula mismatch');
   for(const header of ['X-Price-Revision','X-Metadata-Revision'])assert.match(res.headers.get(header)??'',/^[a-f0-9]{64}$/i,header);
   const tag=res.headers.get('ETag');
@@ -82,12 +88,12 @@ try{
   assert.equal((await conditional.arrayBuffer()).byteLength,0);
   assert.equal(upstreamRequests,1,'Unchanged local memo should not reload origin');
   const result={report_version:3,verification_status:'passed',sha256:sha256(bytes),bytes:bytes.length,
-    checked_at:data.checked_at??data.updated_at,source:data.source,currency:data.currency,counts:data.counts,
+    checked_at:data.checked_at??data.updated_at,source:publicData.source,currency:publicData.currency,counts:publicData.counts,verified_source_sha256:sha256(sourceBytes),
     price_revision:res.headers.get('X-Price-Revision'),metadata_revision:res.headers.get('X-Metadata-Revision'),
     etag:tag,schema_version:res.headers.get('X-Schema-Version'),formula_version:res.headers.get('X-Formula-Version'),
     api_version:res.headers.get('X-API-Version'),worker_version:res.headers.get('X-Worker-Version'),
     item_verification:item,trade_verification:trade,worker_body_sha256:sha256(body),
-    currency_verification:{status:'passed',schema:'2.1',exact_source_rates:true,exact_candidate_worker_bytes:true,conversion_scope:'source_oracle_and_documented_aggregation',live_ui_parity:'not_verified'},
+    currency_verification:{status:'passed',schema:'3.0',exact_source_rates:true,rp_projection_verified:true,exact_candidate_worker_bytes:true,conversion_scope:'source_oracle_and_documented_aggregation',live_ui_parity:'not_verified'},
     verification_coverage:{individual_prices:'passed',trade_components:trade?'passed':'not_run',
       extended_100000_trade_audit:trade?.trades===100000?'passed':'not_run',
       extended_audit_on_same_candidate:trade?.trades===100000,
