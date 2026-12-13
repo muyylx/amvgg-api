@@ -1,9 +1,10 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {createWorker} from '../worker.mjs';
+import {createWorker,projectRidePotion,validateRidePotion} from '../worker.mjs';
+import {sourceOperand} from '../rp_schema.mjs';
 
-const fixture=JSON.parse(readFileSync(process.env.CANDIDATE_JSON||'values.json','utf8'));
+const fixture=JSON.parse(readFileSync(process.env.CANDIDATE_JSON||'.verification/source-values.json','utf8'));
 const encoder=new TextEncoder();
 const clone=x=>JSON.parse(JSON.stringify(x));
 const stamp=(data,ms=Date.now())=>{const t=new Date(ms).toISOString();data.updated_at=t;data.checked_at=t;data.data_updated_at=t;return data;};
@@ -128,4 +129,21 @@ test('corrupt KV body is rejected, fresh data survives failed KV write, failed s
     const cold=createWorker();assert.equal((await cold.fetch(req(),env)).status,502);
     const before=calls;assert.equal((await cold.fetch(req(),env)).status,502);assert.equal(calls,before,'cooldown prevents repeated upstream failures');
   }finally{globalThis.fetch=originalFetch;}
+});
+
+test('RP-only projection preserves every displayed and unrounded price and original Number operand; Worker returns exact schema 3 bytes',async()=>{
+  const source=stamp(clone(fixture)),projected=projectRidePotion(source);
+  assert.ok(validateRidePotion(projected));
+  assert.deepEqual(projected.currency,{base:'Ride Potion',units_per_ride_potion:{'Ride Potion':1}});
+  const scale=projected.calculation.source_scale;
+  for(const cat of Object.keys(source.counts).filter(k=>k!=='total'))for(let i=0;i<source[cat].length;i++){
+    const a=source[cat][i],b=projected[cat][i];assert.equal(a.id,b.id);assert.equal(b.base_value,a.ride_potion_value);assert.equal(b.ride_potion_calculation_value,a.ride_potion_calculation_value);
+    assert.equal(sourceOperand(b.ride_potion_calculation_value_decimal,scale),a.base_value);
+    if(cat==='pets'){assert.deepEqual(b.forms,a.ride_potion_forms);assert.deepEqual(b.ride_potion_calculation_forms,a.ride_potion_calculation_forms);for(const f of Object.keys(a.forms))assert.equal(sourceOperand(b.ride_potion_calculation_forms_decimal[f],scale),a.forms[f]);}
+  }
+  const bad=clone(projected);bad.pets[0].ride_potion_calculation_forms.R+=1;assert.equal(validateRidePotion(bad),false);
+  if(!process.env.CANDIDATE_JSON)assert.deepEqual(JSON.parse(readFileSync('values.json','utf8')),projectRidePotion(fixture));
+  const bytes=JSON.stringify(projected)+'\n',originalFetch=globalThis.fetch;
+  globalThis.fetch=async()=>new Response(bytes,{headers:{ETag:'"rp-only"'}});
+  try{const w=createWorker(),env={API_KEY:'test-only'},res=await w.fetch(req(),env);assert.equal(res.status,200);assert.equal(res.headers.get('X-Schema-Version'),'3.0');assert.equal(await res.text(),bytes);}finally{globalThis.fetch=originalFetch;}
 });
