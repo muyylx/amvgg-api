@@ -1,9 +1,9 @@
 {
   "report_version": 3,
   "verification_status": "passed",
-  "sha256": "ad5bcfc81081b5888709bc65bb75db903374071df190951b7ef80ab7990c8b88",
-  "bytes": 2181942,
-  "checked_at": "2026-12-13T10:35:13.651919+00:00",
+  "sha256": "21946802f8e28d281e0c1e11eec2b5af789dff0bc709d4d86980d5fe2e9ac31d",
+  "bytes": 2181950,
+  "checked_at": "2026-12-13T12:09:20.809530+00:00",
   "source": {
     "catalog": "https://amvgg.com/calculator",
     "calculator": "https://amvgg.com/_next/static/chunks/app/calculator/page-e6e68bc34dfc4955.js",
@@ -33,9 +33,9 @@
     "houses": 38,
     "total": 1778
   },
-  "price_revision": "28148fa0e5ab08317a77fc0055dcda61b450d97ce6e55c67adb11622d6137c05",
-  "metadata_revision": "e881cbab7482824e73fd5a0d80ff502af0533aa0239c4b39a15e7f495e5682a3",
-  "etag": "W/\"28148fa0e5ab08317a77fc0055dcda61b450d97ce6e55c67adb11622d6137c05-e881cbab7482824e73fd5a0d80ff502af0533aa0239c4b39a15e7f495e5682a3\"",
+  "price_revision": "35cd2f76b3b2dfa317c832f5494c68099f9f59c3b54165f669f04998f7ae1198",
+  "metadata_revision": "4e1b1eb6ac0518b877b0a8777e72a7335d71601dcb2edec745d5c9ce75a175c1",
+  "etag": "W/\"35cd2f76b3b2dfa317c832f5494c68099f9f59c3b54165f669f04998f7ae1198-4e1b1eb6ac0518b877b0a8777e72a7335d71601dcb2edec745d5c9ce75a175c1\"",
   "schema_version": "2.1",
   "formula_version": "amvgg-ec75cfe65539dbe031df586d2dfc54d670112218cc19d13ed6db255002fd1c3f",
   "api_version": "3.1",
@@ -58,7 +58,7 @@
     "trades": 100000,
     "sides": 200000,
     "itemPositions": 10710,
-    "oldDisplaySumMismatch": 103122,
+    "oldDisplaySumMismatch": 103110,
     "sequentialBinary64TotalMismatch": 0,
     "displayMismatch": 0,
     "example": null,
@@ -183,7 +183,7 @@
       "actual": 47426.4
     }
   },
-  "worker_body_sha256": "ad5bcfc81081b5888709bc65bb75db903374071df190951b7ef80ab7990c8b88",
+  "worker_body_sha256": "21946802f8e28d281e0c1e11eec2b5af789dff0bc709d4d86980d5fe2e9ac31d",
   "currency_verification": {
     "status": "passed",
     "schema": "2.1",
@@ -205,17 +205,17 @@
     "sources": {
       "7107-d8cde4be59caaac1.js": "2954de62af1a409bc843d97253c5f9af814973068e160d5cf0b9d5ec9a5d1d89",
       "7919-b73c5343db844c93.js": "19d1546d5761c7d5c79117755f3e8ef4d8604b577b7436a476c94b3bff92d609",
-      "calculator.rsc": "200de34608fc9a833ed4332630a73b2c07338727d93bc189a6bfcead802b6d40",
+      "calculator.rsc": "b9c24e3b578c39d7cc3fc14d2846fbfab549ed6b4b4f3600d0b56c87635439a3",
       "page-e6e68bc34dfc4955.js": "fd0f7d68e06bdcd076c57a05857dca8de9de25794df1043b3a87dde6f7f1b6df"
     },
-    "items_sha256": "fdafd81a1bb392af733c4dfef856167748eb3992bfddbdc71c85cd1295b10bc7",
+    "items_sha256": "f5ff42f08ef2b2445a515d5448e255abf88727f3f0a7fe4a0d78ac804aff539c",
     "item_records": 10710,
-    "item_artifact": "verified-items-49098995362",
+    "item_artifact": "verified-items-49107706655",
     "source_consistency_retries": 0
   },
   "worker_source_sha256": "f7ba1f2a4bcf8287841bd10f123c96da6f37dbd83c5f7029bbbc2430ca769419",
   "scope": "Exact verified candidate bytes through repository Worker with mocked origin; not a live authenticated HTTP request",
   "ui_profit_and_wfl": "not_independently_verified",
-  "run_id": "49098995362",
-  "generator_commit": "1f71ce067e8e7c87edd5585e59fc1cbb28eefc85"
+  "run_id": "49107706655",
+  "generator_commit": "daf4eb6d9c3faa6b498ebe105f2854129abe64d5"
 }
