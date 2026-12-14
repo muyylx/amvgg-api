@@ -1,9 +1,9 @@
 {
   "report_version": 3,
   "verification_status": "passed",
-  "sha256": "cb67965290d9df5a9263359535b35c91a77aa9eac0980476c08557f9faf1e5ce",
-  "bytes": 2114267,
-  "checked_at": "2026-12-14T12:47:55.576967+00:00",
+  "sha256": "4a656c69632c05714b3d29b619c3abc131b539ad2afad251733b08c4f50b0482",
+  "bytes": 2114852,
+  "checked_at": "2026-12-14T18:24:42.460981+00:00",
   "source": {
     "catalog": "https://amvgg.com/calculator",
     "calculator": "https://amvgg.com/_next/static/chunks/app/calculator/page-e6e68bc34dfc4955.js",
@@ -19,7 +19,7 @@
   "counts": {
     "pets": 812,
     "food": 53,
-    "accessories": 251,
+    "accessories": 254,
     "gifts": 43,
     "eggs": 44,
     "strollers": 76,
@@ -27,18 +27,18 @@
     "toys": 151,
     "stickers": 110,
     "houses": 38,
-    "total": 1778
+    "total": 1781
   },
-  "verified_source_sha256": "a37f50e63593f187328ae431f9bb47dfe364ea06fd09aedaf2ed740272400ac5",
-  "price_revision": "e29c5fdc7fe3a99bf1132a67f3a38921c398943a905aa7891564b606de1d402e",
-  "metadata_revision": "2b4fac9e469f5376eabf6ee85125f6aad5b2e710afab32978d63ff0bb6ae34a4",
-  "etag": "W/\"e29c5fdc7fe3a99bf1132a67f3a38921c398943a905aa7891564b606de1d402e-2b4fac9e469f5376eabf6ee85125f6aad5b2e710afab32978d63ff0bb6ae34a4\"",
+  "verified_source_sha256": "7ec1c4d4fa96b38815eafe3bf3a21ffd3ae28d1e2073916805460bcba3d22434",
+  "price_revision": "64f5ababf173961f787286479e62f21eed66874fdc39a8570bd2e81aa241e674",
+  "metadata_revision": "32ce10ec131e79faf7bf1beeecdac6f97f6c4476cfc6fb5aed842bebab2b594e",
+  "etag": "W/\"64f5ababf173961f787286479e62f21eed66874fdc39a8570bd2e81aa241e674-32ce10ec131e79faf7bf1beeecdac6f97f6c4476cfc6fb5aed842bebab2b594e\"",
   "schema_version": "3.0",
   "formula_version": "amvgg-ec75cfe65539dbe031df586d2dfc54d670112218cc19d13ed6db255002fd1c3f",
   "api_version": "3.1",
   "worker_version": "3.4.0",
   "item_verification": {
-    "checks": 10710,
+    "checks": 10713,
     "mismatch": 0,
     "unknown": 0,
     "maxBaseAbs": 0,
@@ -54,8 +54,8 @@
   "trade_verification": {
     "trades": 100000,
     "sides": 200000,
-    "itemPositions": 10710,
-    "oldDisplaySumMismatch": 103169,
+    "itemPositions": 10713,
+    "oldDisplaySumMismatch": 103144,
     "sequentialBinary64TotalMismatch": 0,
     "displayMismatch": 0,
     "example": null,
@@ -70,117 +70,117 @@
         {
           "id": "64b0ef9fca18db5174630884",
           "name": "Shadow Dragon",
-          "form": "MFR",
+          "form": "MR",
           "category": "pets"
         },
         {
           "id": "64b0ef9fca18db5174630884",
           "name": "Shadow Dragon",
-          "form": "MFR",
+          "form": "MR",
           "category": "pets"
         },
         {
           "id": "64b0ef9fca18db5174630884",
           "name": "Shadow Dragon",
-          "form": "MFR",
+          "form": "MR",
           "category": "pets"
         },
         {
           "id": "64b0ef9fca18db5174630884",
           "name": "Shadow Dragon",
-          "form": "MFR",
+          "form": "MR",
           "category": "pets"
         },
         {
           "id": "64b0ef9fca18db5174630884",
           "name": "Shadow Dragon",
-          "form": "MFR",
+          "form": "MR",
           "category": "pets"
         },
         {
           "id": "64b0ef9fca18db5174630884",
           "name": "Shadow Dragon",
-          "form": "MFR",
+          "form": "MR",
           "category": "pets"
         },
         {
           "id": "64b0ef9fca18db5174630884",
           "name": "Shadow Dragon",
-          "form": "MFR",
+          "form": "MR",
           "category": "pets"
         },
         {
           "id": "64b0ef9fca18db5174630884",
           "name": "Shadow Dragon",
-          "form": "MFR",
+          "form": "MR",
           "category": "pets"
         },
         {
           "id": "64b0ef9fca18db5174630884",
           "name": "Shadow Dragon",
-          "form": "MFR",
+          "form": "MR",
           "category": "pets"
         },
         {
           "id": "64b0ef9fca18db5174630884",
           "name": "Shadow Dragon",
-          "form": "MFR",
+          "form": "MR",
           "category": "pets"
         },
         {
           "id": "64b0ef9fca18db5174630884",
           "name": "Shadow Dragon",
-          "form": "MFR",
+          "form": "MR",
           "category": "pets"
         },
         {
           "id": "64b0ef9fca18db5174630884",
           "name": "Shadow Dragon",
-          "form": "MFR",
+          "form": "MR",
           "category": "pets"
         },
         {
           "id": "64b0ef9fca18db5174630884",
           "name": "Shadow Dragon",
-          "form": "MFR",
+          "form": "MR",
           "category": "pets"
         },
         {
           "id": "64b0ef9fca18db5174630884",
           "name": "Shadow Dragon",
-          "form": "MFR",
+          "form": "MR",
           "category": "pets"
         },
         {
           "id": "64b0ef9fca18db5174630884",
           "name": "Shadow Dragon",
-          "form": "MFR",
+          "form": "MR",
           "category": "pets"
         },
         {
           "id": "64b0ef9fca18db5174630884",
           "name": "Shadow Dragon",
-          "form": "MFR",
+          "form": "MR",
           "category": "pets"
         },
         {
           "id": "64b0ef9fca18db5174630884",
           "name": "Shadow Dragon",
-          "form": "MFR",
+          "form": "MR",
           "category": "pets"
         },
         {
           "id": "64b0ef9fca18db5174630884",
           "name": "Shadow Dragon",
-          "form": "MFR",
+          "form": "MR",
           "category": "pets"
         }
       ],
-      "expected": 47425.95,
-      "actual": 47426.4
+      "expected": 51286.95,
+      "actual": 51287.4
     }
   },
-  "worker_body_sha256": "cb67965290d9df5a9263359535b35c91a77aa9eac0980476c08557f9faf1e5ce",
+  "worker_body_sha256": "4a656c69632c05714b3d29b619c3abc131b539ad2afad251733b08c4f50b0482",
   "currency_verification": {
     "status": "passed",
     "schema": "3.0",
@@ -203,17 +203,17 @@
     "sources": {
       "7107-d8cde4be59caaac1.js": "2954de62af1a409bc843d97253c5f9af814973068e160d5cf0b9d5ec9a5d1d89",
       "7919-b73c5343db844c93.js": "19d1546d5761c7d5c79117755f3e8ef4d8604b577b7436a476c94b3bff92d609",
-      "calculator.rsc": "dd0fd8ffbe0a645a49c16ef484b918de489cb532285fac115db02305051880d6",
+      "calculator.rsc": "a5868e13ff63ef86dc82436ff79f76d92edf7c08452f08a4c8323248cea21fd3",
       "page-e6e68bc34dfc4955.js": "fd0f7d68e06bdcd076c57a05857dca8de9de25794df1043b3a87dde6f7f1b6df"
     },
-    "items_sha256": "4e54ceda2c1ee4b65274b0c8df4af89fc512f8be5e6e39bdbc3bde5d17748686",
-    "item_records": 10710,
-    "item_artifact": "verified-items-49289702163",
+    "items_sha256": "5bf8b20f72cea4a35be065782332580462061f7168dfe2e4a56d569c8c739fe0",
+    "item_records": 10713,
+    "item_artifact": "verified-items-49359787479",
     "source_consistency_retries": 0
   },
   "worker_source_sha256": "47dd5737db2f6d6a3a0b5da517c13d979643afc64565f0099bb5ae0c187fe9c2",
   "scope": "Exact verified candidate bytes through repository Worker with mocked origin; not a live authenticated HTTP request",
   "ui_profit_and_wfl": "not_independently_verified",
-  "run_id": "49289702163",
-  "generator_commit": "4de0251dadd3f3079b2c968a9416f6e0075764df"
+  "run_id": "49359787479",
+  "generator_commit": "5d17a68f296575cdad282c2e9a501e0617900d2d"
 }
