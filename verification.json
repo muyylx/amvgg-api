@@ -1,9 +1,9 @@
 {
   "report_version": 3,
   "verification_status": "passed",
-  "sha256": "36b3281fb675cd18b6e1231ba7f1a17eea5fdcf0f3b139a7ae515aa8da58437b",
+  "sha256": "95922a01c58a38c819727c7219c84393539ed9baef1d8518b47136aaadc1506f",
   "bytes": 2114849,
-  "checked_at": "2026-12-14T20:27:31.348472+00:00",
+  "checked_at": "2026-12-14T22:11:23.200229+00:00",
   "source": {
     "catalog": "https://amvgg.com/calculator",
     "calculator": "https://amvgg.com/_next/static/chunks/app/calculator/page-e6e68bc34dfc4955.js",
@@ -29,7 +29,7 @@
     "houses": 38,
     "total": 1781
   },
-  "verified_source_sha256": "d1d78ae4b5b4dc1c473af487e2c61393e4b6fe16ef116113e45d08f6790103e8",
+  "verified_source_sha256": "8303fbf5de04a3060632cab30d9f20b6b53b637d7596e4cfe2a0eb1813b72765",
   "price_revision": "a11006b4ed7e1a9d3c835e8beabe5cd2d97448f2c11443d9210f856cd5a80930",
   "metadata_revision": "32ce10ec131e79faf7bf1beeecdac6f97f6c4476cfc6fb5aed842bebab2b594e",
   "etag": "W/\"a11006b4ed7e1a9d3c835e8beabe5cd2d97448f2c11443d9210f856cd5a80930-32ce10ec131e79faf7bf1beeecdac6f97f6c4476cfc6fb5aed842bebab2b594e\"",
@@ -180,7 +180,7 @@
       "actual": 51287.4
     }
   },
-  "worker_body_sha256": "36b3281fb675cd18b6e1231ba7f1a17eea5fdcf0f3b139a7ae515aa8da58437b",
+  "worker_body_sha256": "95922a01c58a38c819727c7219c84393539ed9baef1d8518b47136aaadc1506f",
   "currency_verification": {
     "status": "passed",
     "schema": "3.0",
@@ -208,12 +208,12 @@
     },
     "items_sha256": "4c4292fc28b9e022224450ce3fdce5ae32130d8fdfe356e48c50d1acf56d2987",
     "item_records": 10713,
-    "item_artifact": "verified-items-49384952043",
-    "source_consistency_retries": 1
+    "item_artifact": "verified-items-49405622920",
+    "source_consistency_retries": 2
   },
   "worker_source_sha256": "47dd5737db2f6d6a3a0b5da517c13d979643afc64565f0099bb5ae0c187fe9c2",
   "scope": "Exact verified candidate bytes through repository Worker with mocked origin; not a live authenticated HTTP request",
   "ui_profit_and_wfl": "not_independently_verified",
-  "run_id": "49384952043",
-  "generator_commit": "e981cbfd3f5be2f06a1365f3bf40b053d3345edb"
+  "run_id": "49405622920",
+  "generator_commit": "ef538dee5689ac0b5c9dbce3cb06efa2b87dd34f"
 }
