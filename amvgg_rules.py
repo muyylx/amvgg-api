@@ -5,9 +5,9 @@ import re
 from decimal import Decimal, ROUND_HALF_UP
 from hashlib import sha256
 
-CALCULATOR_ASSET = "static/chunks/app/calculator/page-e6e68bc34dfc4955.js"
+CALCULATOR_ASSET = "static/chunks/app/calculator/page-db4bbc369e72cdeb.js"
 DECIMAL_ASSET = "static/chunks/7919-b73c5343db844c93.js"
-RULES_ASSET = re.compile(rb"static/chunks/7107-[0-9a-f]+\.js")
+RULES_ASSET = re.compile(rb"static/chunks/8385-[0-9a-f]+\.js")
 FORM_FIELDS = {
     "Normal": "npRegularValue", "R": "rValue", "F": "fValue", "FR": "regularValue",
     "N": "npNeonValue", "NR": "nrValue", "NF": "nfValue", "NFR": "neonValue",
@@ -65,6 +65,9 @@ MULTIPLIERS = {
     97: ('0.84', '0.9', '0.92', '0.95', '0.965', '0.98', '1', '0.99', '0.994'),
     98: ('0.84', '0.9', '0.92', '0.95', '0.965', '0.98', '1.025', '0.99', '0.994'),
     99: ('0.84', '0.9', '0.92', '0.95', '0.965', '0.98', '1.05', '0.99', '0.994'),
+    100: ('0.9', '0.95', '0.975', '0.95', '0.965', '0.98', '1', '0.99', '0.994'),
+    101: ('0.9', '0.95', '0.975', '0.95', '0.97', '0.98', '0.9825', '0.9875', '0.9925'),
+    102: ('0.9', '0.95', '0.975', '0.94', '0.96', '0.975', '1.05', '0.9875', '0.9925'),
     111: ('0.04', '0.5', '0.6', '0.125', '0.6', '0.75', '0.33', '0.65', '0.75'),
     222: ('0.02', '0.45', '0.55', '0.07', '0.5', '0.65', '0.275', '0.55', '0.65'),
     333: ('0.03', '0.5', '0.6', '0.1', '0.55', '0.7', '0.3', '0.6', '0.7'),
@@ -72,11 +75,11 @@ MULTIPLIERS = {
 
 # Only these four numeric literals may change without reviewing the bundle.
 CURRENCY_LITERALS = (
-    rb'let r=(\d+(?:\.\d+)?),o=(\.?\d+(?:\.\d+)?),n=\["baseless","frostDragon","ridePotion"\]',
+    rb'let r=(\d+(?:\.\d+)?),o=(\.?\d+(?:\.\d+)?),N=\["baseless","frostDragon","ridePotion"\]',
     rb'"ridePotion"===e\?(\d+(?:\.\d+)?):"frostDragon"===e\?o:1',
-    rb'b=e=>\{let t=(\d+(?:\.\d+)?)\*e,a=Math\.abs\(t\)',
+    rb'R=e=>\{let t=(\d+(?:\.\d+)?)\*e,a=Math\.abs\(t\)',
 )
-RULES_WITHOUT_RATES = "ec75cfe65539dbe031df586d2dfc54d670112218cc19d13ed6db255002fd1c3f"
+RULES_WITHOUT_RATES = "3233111e7cb9ca5cc245ad6b380e1120e42f4addb6141ccd068265717a4dc2dd"
 
 
 def read_currency(bundle: bytes, source: str) -> dict:

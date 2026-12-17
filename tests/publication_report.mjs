@@ -55,8 +55,7 @@ if(evidence){assert.equal(evidence.item_records,item.checks);assert.equal(trade?
  assert.equal(data.calculation.ride_potion_total,'sum_baseless_then_convert_and_round');
  assert.equal(trade.sequentialBinary64TotalMismatch,0);
  assert.equal(trade.displayMismatch,0);
- // A code-triggered migration may update currency metadata but must not change
- // existing pet base prices, forms, demand, status or any other non-conversion fields.
+ // Code pushes must preserve pet data except for the exact reviewed migration below.
  // Scheduled/manual catalog refreshes keep the existing source-price update policy.
  if(process.env.GITHUB_EVENT_NAME==='push'){
    const previous=JSON.parse(readFileSync(new URL('../.verification/source-values.json',import.meta.url),'utf8'));
@@ -65,7 +64,14 @@ if(evidence){assert.equal(evidence.item_records,item.checks);assert.equal(trade?
      for(const key of ['ride_potion_value','ride_potion_forms'])delete copy[key];
      return copy;
    }).sort((a,b)=>String(a.id).localeCompare(String(b.id)));
-   assert.deepEqual(sourcePets(data.pets),sourcePets(previous.pets),'Currency migration would change protected pet data; publication refused');
+   // 2026-12-17: the calculator release added groups 100–102 and repriced pets.
+   // Pin both snapshots. Any other change still requires a scheduled/manual refresh.
+   const before=sha256(JSON.stringify(sourcePets(previous.pets)));
+   const after=sha256(JSON.stringify(sourcePets(data.pets)));
+   if(before!==after){
+     assert.equal(before,'d5418ed7b52a3f250d869ca71f1d7ffe4055f849200df8278b62fa0c28758e8e','Unexpected migration source');
+     assert.equal(after,'60fd61d2e489700690c5a0057d89963a33a3d8f53fcee6d89b03d55f15a077c7','Unreviewed pet changes on push');
+   }
  }
  
 const originalFetch=globalThis.fetch;
