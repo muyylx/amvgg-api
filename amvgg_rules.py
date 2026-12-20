@@ -79,23 +79,34 @@ CURRENCY_LITERALS = (
     rb'"ridePotion"===e\?(\d+(?:\.\d+)?):"frostDragon"===e\?o:1',
     rb'R=e=>\{let t=(\d+(?:\.\d+)?)\*e,a=Math\.abs\(t\)',
 )
-RULES_WITHOUT_RATES = "e60958ca6384591bcdffba26344a6d6fb7de757a96095d964127cfb654993caa"
+RULES_WITHOUT_RATES = "aba86aca00b48bdd73c3723a95fbbc005e59312403d22e57a3e6cb0881e02b03"
 
 
 def read_currency(bundle: bytes, source: str) -> dict:
+    # Locate the currency module by its semantic anchor. The enclosing webpack
+    # chunk may contain unrelated UI modules and can be renamed/repacked freely.
+    anchors = list(re.finditer(CURRENCY_LITERALS[0], bundle))
+    if len(anchors) != 1:
+        raise ValueError("Не удалось однозначно найти модуль валют AMVGG")
+    anchor = anchors[0]
+    module_end = re.search(rb"\}\},[0-9]+:", bundle[anchor.end():])
+    if module_end is None:
+        raise ValueError("Не удалось определить границы валютного модуля AMVGG")
+    module = bundle[anchor.start():anchor.end() + module_end.start() + 1]
+
     literals = []
     spans = []
     for pattern in CURRENCY_LITERALS:
-        matches = list(re.finditer(pattern, bundle))
+        matches = list(re.finditer(pattern, module))
         if len(matches) != 1:
             raise ValueError("Изменилась структура валютного модуля AMVGG")
         match = matches[0]
         literals.extend(float(value) for value in match.groups())
         spans.extend(match.span(group) for group in range(1, match.re.groups + 1))
     for start, end in sorted(spans, reverse=True):
-        bundle = bundle[:start] + b"<currency-number>" + bundle[end:]
-    if sha256(bundle).hexdigest() != RULES_WITHOUT_RATES:
-        raise ValueError("Изменились правила AMVGG. Нужна повторная сверка формул.")
+        module = module[:start] + b"<currency-number>" + module[end:]
+    if sha256(module).hexdigest() != RULES_WITHOUT_RATES:
+        raise ValueError("Изменились формулы валют AMVGG. Нужна повторная сверка.")
 
     frost_anchor, frost_rate, ride_rate, ride_display_rate = literals
     if ride_rate != ride_display_rate or not all(math.isfinite(rate) and rate > 0 for rate in literals):
