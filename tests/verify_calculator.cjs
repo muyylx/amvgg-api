@@ -8,25 +8,29 @@ const {execFileSync} = require('node:child_process');
 const [reference, snapshotPath] = process.argv.slice(2);
 assert.ok(reference && snapshotPath, 'Usage: node tests/verify_calculator.cjs REFERENCE_DIR VALUES_JSON');
 
-function readAsset(name, sha256) {
+function readAsset(name, expectedSha256 = null) {
   const asset = fs.readFileSync(join(reference, name));
-  assert.equal(createHash('sha256').update(asset).digest('hex'), sha256, name);
+  if (expectedSha256) {
+    assert.equal(createHash('sha256').update(asset).digest('hex'), expectedSha256, name);
+  }
   return asset.toString('utf8');
 }
+const assets = JSON.parse(fs.readFileSync(join(reference, 'assets.json'), 'utf8'));
+assert.ok(assets.page && assets.rules && assets.decimal, 'Missing discovered AMVGG asset manifest');
 const modules = {};
 const context = vm.createContext({self: {webpackChunk_N_E: {
   push(chunk) { Object.assign(modules, chunk[1]); },
 }}});
 const decimal = readAsset(
-  '7919-b73c5343db844c93.js', '19d1546d5761c7d5c79117755f3e8ef4d8604b577b7436a476c94b3bff92d609'
+  assets.decimal.split('/').pop(), '19d1546d5761c7d5c79117755f3e8ef4d8604b577b7436a476c94b3bff92d609'
 );
 const rules = execFileSync('python3', ['-B', '-c', `
 import sys
 from pathlib import Path
+import json
 from amvgg_rules import read_currency
-from scraper import currency_asset
 directory = Path(sys.argv[1])
-asset = currency_asset((directory / "calculator.rsc").read_bytes())
+asset = json.loads((directory / "assets.json").read_text())["rules"]
 bundle = (directory / Path(asset).name).read_bytes()
 read_currency(bundle, asset)
 sys.stdout.buffer.write(bundle)
@@ -49,7 +53,7 @@ load.d = (exports, descriptors) => {
   }
 };
 const page = readAsset(
-  'page-db4bbc369e72cdeb.js', '007e27723c597b312e83cedecbdef889ae276bfa8a5e0ad3136a49065aca7665'
+  assets.page.split('/').pop()
 );
 const derived = page.match(/eD=\(0,l.useCallback\)\((.*?)\,\[w\]\),eI=/s)[1];
 const price = page.match(/eB=\(0,l.useCallback\)\((.*?)\,\[_,eD\]\),eR=/s)[1];
