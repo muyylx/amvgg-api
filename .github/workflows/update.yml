@@ -54,6 +54,7 @@ jobs:
           rm -rf -- "$candidate"
           mkdir -p -- "$candidate"
           echo "AMVGG_CANDIDATE=$candidate" >> "$GITHUB_ENV"
+          cp -- .verification/source-values.json "$candidate/previous-source-values.json"
           cp -- .verification/source-values.json "$candidate/source-values.json"
           python3 -B scraper.py --raw-dir "$candidate" --output "$candidate/source-values.json" | tee "$candidate/scraper.log"
           python3 -B -c 'import sys,pathlib; assert pathlib.Path(sys.argv[1]).stat().st_size <= 16*1024*1024' "$candidate/source-values.json"
