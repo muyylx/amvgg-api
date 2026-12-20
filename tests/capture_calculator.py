@@ -2,15 +2,16 @@
 import json, sys
 from datetime import datetime, timezone
 from pathlib import Path
-from scraper import (fetch, flight_payload, walk, currency_asset, normalize, CATEGORIES,
-                     CALCULATOR_PATH, BASE_URL, CALCULATOR_ASSET, DECIMAL_ASSET, read_currency)
+from scraper import (fetch, flight_payload, walk, discover_assets, normalize, CATEGORIES,
+                     CALCULATOR_PATH, BASE_URL, read_currency)
 
 def main():
     directory = Path(sys.argv[1]).resolve()
     directory.mkdir(parents=True, exist_ok=True)
     payload = flight_payload(fetch(CALCULATOR_PATH))
-    rules = currency_asset(payload)
-    bundle = fetch("/_next/" + rules, javascript=True)
+    assets = discover_assets(payload)
+    rules = assets["rules"]
+    bundle = assets["rules_bundle"]
     currency = read_currency(bundle, BASE_URL + "/_next/" + rules)
     catalog = [row for row in walk(payload) if all(isinstance(row.get(k), list) for k in CATEGORIES.values())]
     if len(catalog) != 1:
@@ -23,8 +24,12 @@ def main():
                  **rows, "currency": currency}
     (directory / "calculator.rsc").write_bytes(payload)
     (directory / Path(rules).name).write_bytes(bundle)
-    for asset in (CALCULATOR_ASSET, DECIMAL_ASSET):
-        (directory / Path(asset).name).write_bytes(fetch("/_next/" + asset, javascript=True))
+    (directory / Path(assets["page"]).name).write_bytes(fetch("/_next/" + assets["page"], javascript=True))
+    (directory / Path(assets["decimal"]).name).write_bytes(assets["decimal_bundle"])
+    (directory / "assets.json").write_text(json.dumps({
+        "page": assets["page"], "rules": assets["rules"],
+        "decimal": assets["decimal"], "discovered": assets["discovered"],
+    }, ensure_ascii=False), encoding="utf-8")
     (directory / "oracle-only.json").write_text(json.dumps(candidate, ensure_ascii=False, allow_nan=False), encoding="utf-8")
     print("Read-only calculator capture:", sum(counts.values()), "records; NOT approved for publication")
 if __name__ == "__main__":
