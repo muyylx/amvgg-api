@@ -311,10 +311,12 @@ def discover_assets(payload: bytes) -> dict:
     if len(pages) != 1:
         raise ValueError(f"Expected one calculator page bundle; found {len(pages)}")
     currency_candidates, decimal_candidates = [], []
+    bundles = {}
     for asset in assets:
+        content = fetch("/_next/" + asset, javascript=True)
+        bundles[asset] = content
         if asset == pages[0]:
             continue
-        content = fetch("/_next/" + asset, javascript=True)
         digest = sha256(content).hexdigest()
         if digest == "19d1546d5761c7d5c79117755f3e8ef4d8604b577b7436a476c94b3bff92d609":
             decimal_candidates.append((asset, content))
@@ -335,7 +337,7 @@ def discover_assets(payload: bytes) -> dict:
     return {
         "page": pages[0], "rules": rules_asset, "decimal": decimal_asset,
         "rules_bundle": rules_bundle, "decimal_bundle": decimal_bundle,
-        "discovered": assets,
+        "discovered": assets, "bundles": bundles,
     }
 
 
@@ -454,6 +456,23 @@ def main() -> int:
                 assets = discover_assets(payload)
                 rules_path = "/_next/" + assets["rules"]
                 bundle = assets["rules_bundle"]
+                # Save all current JS chunks before formula validation, so an
+                # upstream change can be audited without repeating the scrape.
+                if args.raw_dir is not None:
+                    all_js = args.raw_dir / "all-js"
+                    all_js.mkdir(parents=True, exist_ok=True)
+                    for asset_name, content in assets["bundles"].items():
+                        target = all_js / asset_name
+                        target.parent.mkdir(parents=True, exist_ok=True)
+                        target.write_bytes(content)
+                    (args.raw_dir / "assets.json").write_text(json.dumps({
+                        "page": assets["page"], "rules": assets["rules"],
+                        "decimal": assets["decimal"], "discovered": assets["discovered"],
+                    }, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+                    for asset_name in ("page", "rules", "decimal"):
+                        (args.raw_dir / Path(assets[asset_name]).name).write_bytes(
+                            assets["bundles"][assets[asset_name]]
+                        )
                 currency = read_currency(bundle, BASE_URL + rules_path)
                 try:
                     categories = collect(payload, currency["units_per_baseless"]["Ride Potion"])
