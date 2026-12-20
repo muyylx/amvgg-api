@@ -79,7 +79,7 @@ CURRENCY_LITERALS = (
     rb'"ridePotion"===e\?(\d+(?:\.\d+)?):"frostDragon"===e\?o:1',
     rb'R=e=>\{let t=(\d+(?:\.\d+)?)\*e,a=Math\.abs\(t\)',
 )
-RULES_WITHOUT_RATES = "3233111e7cb9ca5cc245ad6b380e1120e42f4addb6141ccd068265717a4dc2dd"
+RULES_WITHOUT_RATES = "e60958ca6384591bcdffba26344a6d6fb7de757a96095d964127cfb654993caa"
 
 
 def read_currency(bundle: bytes, source: str) -> dict:
