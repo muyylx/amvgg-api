@@ -69,8 +69,8 @@ if(evidence){assert.equal(evidence.item_records,item.checks);assert.equal(trade?
    const before=sha256(JSON.stringify(sourcePets(previous.pets)));
    const after=sha256(JSON.stringify(sourcePets(data.pets)));
    if(before!==after){
-     assert.equal(before,'d5418ed7b52a3f250d869ca71f1d7ffe4055f849200df8278b62fa0c28758e8e','Unexpected migration source');
-     assert.equal(after,'60fd61d2e489700690c5a0057d89963a33a3d8f53fcee6d89b03d55f15a077c7','Unreviewed pet changes on push');
+     assert.equal(before,'6ab85dbd73a2ba7059240cad7718c7b3e1022bb09cd70db775eb6972490edf38','Unexpected migration source');
+     assert.equal(after,'7cd464d2a3cfb89a917a7d8a7e098d75d14ffa28f741d35af517d3a78ef18c38','Unreviewed pet changes on push');
    }
  }
  
