@@ -50,8 +50,10 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          candidate=$(mktemp -d "$PWD/.values-check.XXXXXX")
-          trap 'rm -r -- "$candidate"' EXIT
+          candidate="$RUNNER_TEMP/amvgg-values-${GITHUB_RUN_ID}"
+          rm -rf -- "$candidate"
+          mkdir -p -- "$candidate"
+          echo "AMVGG_CANDIDATE=$candidate" >> "$GITHUB_ENV"
           cp -- .verification/source-values.json "$candidate/source-values.json"
           python3 -B scraper.py --raw-dir "$candidate" --output "$candidate/source-values.json" | tee "$candidate/scraper.log"
           python3 -B -c 'import sys,pathlib; assert pathlib.Path(sys.argv[1]).stat().st_size <= 16*1024*1024' "$candidate/source-values.json"
@@ -64,6 +66,14 @@ jobs:
           mv -- "$candidate/source-values.json" .verification/source-values.json
           mv -- "$candidate/values.json" values.json
 
+      - name: Upload AMVGG source bundles for diagnosis
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: amvgg-source-bundles-${{ github.run_id }}
+          path: ${{ runner.temp }}/amvgg-values-${{ github.run_id }}/
+          retention-days: 7
+          if-no-files-found: warn
       - name: Store machine-readable item evidence
         uses: actions/upload-artifact@v4
         with:
@@ -87,3 +97,8 @@ jobs:
           git commit -m 'Update values.json'
           # Never overwrite a newer verified snapshot. Fail explicitly on a concurrent push.
           git push origin "HEAD:${GITHUB_REF}"
+
+      - name: Clean temporary source bundle
+        if: always()
+        shell: bash
+        run: rm -rf -- "${AMVGG_CANDIDATE:-}"
