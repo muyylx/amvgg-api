@@ -452,7 +452,21 @@ def main() -> int:
 
         def collect_current():
             for attempt in range(3):
-                payload = flight_payload(fetch(CALCULATOR_PATH))
+                html = fetch(CALCULATOR_PATH)
+                try:
+                    payload = flight_payload(html)
+                except ValueError as exc:
+                    if args.raw_dir is not None:
+                        args.raw_dir.mkdir(parents=True, exist_ok=True)
+                        (args.raw_dir / "calculator-response.html").write_bytes(html)
+                    if attempt == 2:
+                        raise ValueError(
+                            "AMVGG did not return a parseable Next.js catalogue after 3 attempts: "
+                            + str(exc)
+                        ) from exc
+                    print(f"[WARN] Calculator page has no usable Flight data; retry {attempt + 1}/3", flush=True)
+                    time.sleep((2, 5)[attempt])
+                    continue
                 assets = discover_assets(payload)
                 rules_path = "/_next/" + assets["rules"]
                 bundle = assets["rules_bundle"]
