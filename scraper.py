@@ -23,6 +23,7 @@ from amvgg_rules import (
     FORM_FIELDS,
     MULTIPLIERS,
     RULES_ASSET,
+    CURRENCY_LITERALS,
     RULES_WITHOUT_RATES,
     calculator_value,
     demand_stars,
@@ -296,17 +297,51 @@ def normalize(row: dict, category: str, dates: dict, ride_rate: float) -> dict:
     return item
 
 
-def currency_asset(payload: bytes) -> str:
-    assets = set(RULES_ASSET.findall(payload))
-    if len(assets) != 1 or any(asset.encode() not in payload for asset in (CALCULATOR_ASSET, DECIMAL_ASSET)):
-        observed = sorted({asset.decode() for asset in re.findall(
-            rb"static/chunks/(?:app/calculator/page-)?[a-f0-9-]+\.js", payload
-        )})
+def discover_assets(payload: bytes) -> dict:
+    """Find current calculator and currency bundles by content, not webpack IDs."""
+    from hashlib import sha256
+    assets = sorted({
+        match.decode("utf-8")
+        for match in re.findall(rb"static/chunks/[A-Za-z0-9_./-]+\.js", payload)
+        if b".." not in match
+    })
+    pages = [asset for asset in assets if re.fullmatch(
+        r"static/chunks/app/calculator/page-[0-9a-f]+\.js", asset
+    )]
+    if len(pages) != 1:
+        raise ValueError(f"Expected one calculator page bundle; found {len(pages)}")
+    currency_candidates, decimal_candidates = [], []
+    for asset in assets:
+        if asset == pages[0]:
+            continue
+        content = fetch("/_next/" + asset, javascript=True)
+        digest = sha256(content).hexdigest()
+        if digest == "19d1546d5761c7d5c79117755f3e8ef4d8604b577b7436a476c94b3bff92d609":
+            decimal_candidates.append((asset, content))
+        if all(re.search(pattern, content) for pattern in CURRENCY_LITERALS):
+            currency_candidates.append((asset, content))
+    if len(currency_candidates) != 1:
         raise ValueError(
-            "Изменились файлы калькулятора AMVGG. Нужна повторная сверка формул. "
-            f"Текущие публичные модули: {', '.join(observed)}"
+            "Could not uniquely identify AMVGG currency module by content; "
+            f"matches={len(currency_candidates)}, referenced JS assets={len(assets)}"
         )
-    return assets.pop().decode()
+    if len(decimal_candidates) != 1:
+        raise ValueError(
+            "Could not uniquely identify the verified AMVGG decimal module; "
+            f"matches={len(decimal_candidates)}. Publication stopped."
+        )
+    rules_asset, rules_bundle = currency_candidates[0]
+    decimal_asset, decimal_bundle = decimal_candidates[0]
+    return {
+        "page": pages[0], "rules": rules_asset, "decimal": decimal_asset,
+        "rules_bundle": rules_bundle, "decimal_bundle": decimal_bundle,
+        "discovered": assets,
+    }
+
+
+def currency_asset(payload: bytes) -> str:
+    """Compatibility helper: resolve currency bundle by content."""
+    return discover_assets(payload)["rules"]
 
 
 def collect(payload: bytes, ride_rate: float) -> dict:
@@ -416,12 +451,13 @@ def main() -> int:
         def collect_current():
             for attempt in range(3):
                 payload = flight_payload(fetch(CALCULATOR_PATH))
-                rules_path = "/_next/" + currency_asset(payload)
-                bundle = fetch(rules_path, javascript=True)
+                assets = discover_assets(payload)
+                rules_path = "/_next/" + assets["rules"]
+                bundle = assets["rules_bundle"]
                 currency = read_currency(bundle, BASE_URL + rules_path)
                 try:
                     categories = collect(payload, currency["units_per_baseless"]["Ride Potion"])
-                    return payload, rules_path, bundle, currency, categories
+                    return payload, rules_path, bundle, currency, categories, assets
                 except SourceMismatch:
                     if attempt == 2:
                         raise
@@ -429,20 +465,20 @@ def main() -> int:
                     time.sleep((2, 5)[attempt])
 
         print("[INFO] Загрузка публичного калькулятора AMVGG", flush=True)
-        payload, rules_path, bundle, currency, categories = collect_current()
+        payload, rules_path, bundle, currency, categories, assets = collect_current()
         flagged = anomalies(previous, categories, CATEGORIES)
         changed_rate = rate_changed(previous.get("currency"), currency)
         if flagged or changed_rate:
             print(f"[WARN] {len(flagged)} unusual changes; confirming fresh snapshot", flush=True)
             latest = collect_current()
-            _, _, _, again_currency, confirmed = latest
+            _, _, _, again_currency, confirmed, _ = latest
             confirmed_flags = anomalies(previous, confirmed, CATEGORIES)
             values = price_map(categories)
             # The final snapshot is itself fully cross-checked. Confirm all
             # anomalies in that final snapshot, not every ordinary moving price.
             if again_currency != currency or any(values.get(key) != value for key, value in confirmed_flags.items()):
                 raise ValueError("Unconfirmed anomalous prices or currency; retry next run")
-            payload, rules_path, bundle, currency, categories = latest
+            payload, rules_path, bundle, currency, categories, assets = latest
 
         if args.debug:
             print(payload.decode(errors="replace")[:2000], file=sys.stderr)
@@ -450,10 +486,12 @@ def main() -> int:
             raw_files = {
                 args.raw_dir / "calculator.rsc": payload,
                 args.raw_dir / Path(rules_path).name: bundle,
-                **{
-                    args.raw_dir / Path(asset).name: fetch("/_next/" + asset, javascript=True)
-                    for asset in (CALCULATOR_ASSET, DECIMAL_ASSET)
-                },
+                args.raw_dir / Path(assets["page"]).name: fetch("/_next/" + assets["page"], javascript=True),
+                args.raw_dir / Path(assets["decimal"]).name: assets["decimal_bundle"],
+                args.raw_dir / "assets.json": json.dumps({
+                    "page": assets["page"], "rules": assets["rules"],
+                    "decimal": assets["decimal"], "discovered": assets["discovered"],
+                }, ensure_ascii=False, separators=(",", ":")).encode("utf-8"),
             }
             if any(file.resolve() == args.output.resolve() for file in raw_files):
                 raise ValueError("--output совпадает с файлом из --raw-dir")
@@ -488,7 +526,7 @@ def main() -> int:
             **categories,
             "source": {
                 "catalog": BASE_URL + CALCULATOR_PATH,
-                "calculator": BASE_URL + "/_next/" + CALCULATOR_ASSET,
+                "calculator": BASE_URL + "/_next/" + assets["page"],
                 "rules": currency["source"],
                 "item_timestamps": BASE_URL + "/values/pets",
             },
