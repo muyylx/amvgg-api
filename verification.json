@@ -1,9 +1,9 @@
 {
   "report_version": 3,
   "verification_status": "passed",
-  "sha256": "520831387487d1db709b156648feb36e9f2c557cea1aba972038d79c7d49e215",
-  "bytes": 2129400,
-  "checked_at": "2026-12-24T11:23:56.171202+00:00",
+  "sha256": "7d9a74e8c506b5e8be458086c4eda1191232150e76d7003ca907643071f4c147",
+  "bytes": 2136296,
+  "checked_at": "2026-12-24T18:40:20.715135+00:00",
   "source": {
     "catalog": "https://amvgg.com/calculator",
     "calculator": "https://amvgg.com/_next/static/chunks/app/calculator/page-6d12b3150f7e46be.js",
@@ -17,7 +17,7 @@
     }
   },
   "counts": {
-    "pets": 818,
+    "pets": 821,
     "food": 53,
     "accessories": 254,
     "gifts": 44,
@@ -27,18 +27,18 @@
     "toys": 153,
     "stickers": 110,
     "houses": 38,
-    "total": 1790
+    "total": 1793
   },
-  "verified_source_sha256": "08719b1099657ed845b314bd556c9724bf7b024c59779abd6c2a5968f3ecb5a4",
-  "price_revision": "76812c2841ab58647f9b6c1dc4466cb5444f05085526562032f5549d65dfbebd",
-  "metadata_revision": "e7e5a66240e23f28640fc569b4a647651f4f95100314cb103b101e99fbb649b3",
-  "etag": "W/\"76812c2841ab58647f9b6c1dc4466cb5444f05085526562032f5549d65dfbebd-e7e5a66240e23f28640fc569b4a647651f4f95100314cb103b101e99fbb649b3\"",
+  "verified_source_sha256": "80f7f3561598bb0596b118fbc2e87bdecec5503f1aed9c0cf61ff2d53ddaa93e",
+  "price_revision": "8f2901998463538a0755f6b5cbb8afe190bc9ff9aaf60b4c564a5442c425547c",
+  "metadata_revision": "353ac92773435dbaddce60b127c3cdcd59eef91f97d587bc642f6362f715c618",
+  "etag": "W/\"8f2901998463538a0755f6b5cbb8afe190bc9ff9aaf60b4c564a5442c425547c-353ac92773435dbaddce60b127c3cdcd59eef91f97d587bc642f6362f715c618\"",
   "schema_version": "3.0",
   "formula_version": "amvgg-aba86aca00b48bdd73c3723a95fbbc005e59312403d22e57a3e6cb0881e02b03",
   "api_version": "3.1",
   "worker_version": "3.4.0",
   "item_verification": {
-    "checks": 10788,
+    "checks": 10824,
     "mismatch": 0,
     "unknown": 0,
     "maxBaseAbs": 0,
@@ -54,8 +54,8 @@
   "trade_verification": {
     "trades": 100000,
     "sides": 200000,
-    "itemPositions": 10788,
-    "oldDisplaySumMismatch": 103522,
+    "itemPositions": 10824,
+    "oldDisplaySumMismatch": 103151,
     "sequentialBinary64TotalMismatch": 0,
     "displayMismatch": 0,
     "example": null,
@@ -68,119 +68,119 @@
     "oldWorst": {
       "items": [
         {
-          "id": "64b2451f5eb0a4c70cd0131e",
-          "name": "Dalmatian",
-          "form": "MF",
+          "id": "64b0ecfb3db9ca8b7596dc20",
+          "name": "Bat Dragon",
+          "form": "R",
           "category": "pets"
         },
         {
-          "id": "64b2451f5eb0a4c70cd0131e",
-          "name": "Dalmatian",
-          "form": "MF",
+          "id": "64b0ecfb3db9ca8b7596dc20",
+          "name": "Bat Dragon",
+          "form": "R",
           "category": "pets"
         },
         {
-          "id": "64b2451f5eb0a4c70cd0131e",
-          "name": "Dalmatian",
-          "form": "MF",
+          "id": "64b0ecfb3db9ca8b7596dc20",
+          "name": "Bat Dragon",
+          "form": "R",
           "category": "pets"
         },
         {
-          "id": "64b2451f5eb0a4c70cd0131e",
-          "name": "Dalmatian",
-          "form": "MF",
+          "id": "64b0ecfb3db9ca8b7596dc20",
+          "name": "Bat Dragon",
+          "form": "R",
           "category": "pets"
         },
         {
-          "id": "64b2451f5eb0a4c70cd0131e",
-          "name": "Dalmatian",
-          "form": "MF",
+          "id": "64b0ecfb3db9ca8b7596dc20",
+          "name": "Bat Dragon",
+          "form": "R",
           "category": "pets"
         },
         {
-          "id": "64b2451f5eb0a4c70cd0131e",
-          "name": "Dalmatian",
-          "form": "MF",
+          "id": "64b0ecfb3db9ca8b7596dc20",
+          "name": "Bat Dragon",
+          "form": "R",
           "category": "pets"
         },
         {
-          "id": "64b2451f5eb0a4c70cd0131e",
-          "name": "Dalmatian",
-          "form": "MF",
+          "id": "64b0ecfb3db9ca8b7596dc20",
+          "name": "Bat Dragon",
+          "form": "R",
           "category": "pets"
         },
         {
-          "id": "64b2451f5eb0a4c70cd0131e",
-          "name": "Dalmatian",
-          "form": "MF",
+          "id": "64b0ecfb3db9ca8b7596dc20",
+          "name": "Bat Dragon",
+          "form": "R",
           "category": "pets"
         },
         {
-          "id": "64b2451f5eb0a4c70cd0131e",
-          "name": "Dalmatian",
-          "form": "MF",
+          "id": "64b0ecfb3db9ca8b7596dc20",
+          "name": "Bat Dragon",
+          "form": "R",
           "category": "pets"
         },
         {
-          "id": "64b2451f5eb0a4c70cd0131e",
-          "name": "Dalmatian",
-          "form": "MF",
+          "id": "64b0ecfb3db9ca8b7596dc20",
+          "name": "Bat Dragon",
+          "form": "R",
           "category": "pets"
         },
         {
-          "id": "64b2451f5eb0a4c70cd0131e",
-          "name": "Dalmatian",
-          "form": "MF",
+          "id": "64b0ecfb3db9ca8b7596dc20",
+          "name": "Bat Dragon",
+          "form": "R",
           "category": "pets"
         },
         {
-          "id": "64b2451f5eb0a4c70cd0131e",
-          "name": "Dalmatian",
-          "form": "MF",
+          "id": "64b0ecfb3db9ca8b7596dc20",
+          "name": "Bat Dragon",
+          "form": "R",
           "category": "pets"
         },
         {
-          "id": "64b2451f5eb0a4c70cd0131e",
-          "name": "Dalmatian",
-          "form": "MF",
+          "id": "64b0ecfb3db9ca8b7596dc20",
+          "name": "Bat Dragon",
+          "form": "R",
           "category": "pets"
         },
         {
-          "id": "64b2451f5eb0a4c70cd0131e",
-          "name": "Dalmatian",
-          "form": "MF",
+          "id": "64b0ecfb3db9ca8b7596dc20",
+          "name": "Bat Dragon",
+          "form": "R",
           "category": "pets"
         },
         {
-          "id": "64b2451f5eb0a4c70cd0131e",
-          "name": "Dalmatian",
-          "form": "MF",
+          "id": "64b0ecfb3db9ca8b7596dc20",
+          "name": "Bat Dragon",
+          "form": "R",
           "category": "pets"
         },
         {
-          "id": "64b2451f5eb0a4c70cd0131e",
-          "name": "Dalmatian",
-          "form": "MF",
+          "id": "64b0ecfb3db9ca8b7596dc20",
+          "name": "Bat Dragon",
+          "form": "R",
           "category": "pets"
         },
         {
-          "id": "64b2451f5eb0a4c70cd0131e",
-          "name": "Dalmatian",
-          "form": "MF",
+          "id": "64b0ecfb3db9ca8b7596dc20",
+          "name": "Bat Dragon",
+          "form": "R",
           "category": "pets"
         },
         {
-          "id": "64b2451f5eb0a4c70cd0131e",
-          "name": "Dalmatian",
-          "form": "MF",
+          "id": "64b0ecfb3db9ca8b7596dc20",
+          "name": "Bat Dragon",
+          "form": "R",
           "category": "pets"
         }
       ],
-      "expected": 9716.85,
-      "actual": 9716.4
+      "expected": 14736.15,
+      "actual": 14736.6
     }
   },
-  "worker_body_sha256": "520831387487d1db709b156648feb36e9f2c557cea1aba972038d79c7d49e215",
+  "worker_body_sha256": "7d9a74e8c506b5e8be458086c4eda1191232150e76d7003ca907643071f4c147",
   "currency_verification": {
     "status": "passed",
     "schema": "3.0",
@@ -203,17 +203,17 @@
     "sources": {
       "7919-b73c5343db844c93.js": "19d1546d5761c7d5c79117755f3e8ef4d8604b577b7436a476c94b3bff92d609",
       "9436-b553984d117c724c.js": "28e1af45c32c6628f77558fd627d3839692d8bb6174b30652a4aebe806ee2ca2",
-      "calculator.rsc": "1a68eee017098eb1ccc077cfefbdc4ebc1e6f9afca886f06dfc4d4d84bb9ff21",
+      "calculator.rsc": "2fe8aff18a9fa92fe0dd77686ab12948df6aa17a21b2024af449073cfdb9275f",
       "page-6d12b3150f7e46be.js": "3d1268dbd135a5bfbba49d2841e29ff52434078912db2b4e6697c97a09fff18d"
     },
-    "items_sha256": "b104443145108a9a8232bd5aca950b7fe0a83734520fccce6f51a4ed3862eff8",
-    "item_records": 10788,
-    "item_artifact": "verified-items-51574701823",
+    "items_sha256": "67ed1cf000164f6da37c5ebd9f8d1e52e9e2cdc65c0f7a75d5eff561e6964937",
+    "item_records": 10824,
+    "item_artifact": "verified-items-51645694223",
     "source_consistency_retries": 0
   },
   "worker_source_sha256": "47dd5737db2f6d6a3a0b5da517c13d979643afc64565f0099bb5ae0c187fe9c2",
   "scope": "Exact verified candidate bytes through repository Worker with mocked origin; not a live authenticated HTTP request",
   "ui_profit_and_wfl": "not_independently_verified",
-  "run_id": "51574701823",
-  "generator_commit": "e9f2ba5b9345957ddf1de460cdaef30941c530f3"
+  "run_id": "51645694223",
+  "generator_commit": "f07493f5796efab83614a91861ee656cf0c64e6d"
 }
