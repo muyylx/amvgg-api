@@ -1,9 +1,9 @@
 {
   "report_version": 3,
   "verification_status": "passed",
-  "sha256": "cace82397af30c6aae01c2572c28dc330269b0ffb02e9dc0325192691b31ba09",
-  "bytes": 2141583,
-  "checked_at": "2026-12-25T19:45:41.428764+00:00",
+  "sha256": "9eac019de7a79f8c838abd6d92b9704e640f058910122b4f451e9b7f2d9a05de",
+  "bytes": 2142085,
+  "checked_at": "2026-12-25T23:54:15.453482+00:00",
   "source": {
     "catalog": "https://amvgg.com/calculator",
     "calculator": "https://amvgg.com/_next/static/chunks/app/calculator/page-daeb99c2ac91bd62.js",
@@ -25,20 +25,20 @@
     "strollers": 76,
     "vehicles": 200,
     "toys": 156,
-    "stickers": 110,
+    "stickers": 112,
     "houses": 38,
-    "total": 1798
+    "total": 1800
   },
-  "verified_source_sha256": "fa262f0def3d085f08c187c020cf707fdae81eff962a766177b23610051ef137",
-  "price_revision": "33d594012e525ff5a8fbee2ffe1e8297565390dbe0cd76619f79d75ca400f4ad",
-  "metadata_revision": "bb4841888c5fe0bb12092a2a46f872c091bfa6820aa6d7680e11b0be8763c570",
-  "etag": "W/\"33d594012e525ff5a8fbee2ffe1e8297565390dbe0cd76619f79d75ca400f4ad-bb4841888c5fe0bb12092a2a46f872c091bfa6820aa6d7680e11b0be8763c570\"",
+  "verified_source_sha256": "a87c5a739956fa875652e11d00131176b4153844f65d6040ecb329a24b669783",
+  "price_revision": "d10b3ff1b9091d8908ecaf12294fcb0e6edbd17d42a66509c653dbe11d8c4233",
+  "metadata_revision": "dbb6e4c07a240013266a019487cd2cd88de8b1aff21dc4d1e43f6692bf85f418",
+  "etag": "W/\"d10b3ff1b9091d8908ecaf12294fcb0e6edbd17d42a66509c653dbe11d8c4233-dbb6e4c07a240013266a019487cd2cd88de8b1aff21dc4d1e43f6692bf85f418\"",
   "schema_version": "3.0",
   "formula_version": "amvgg-aba86aca00b48bdd73c3723a95fbbc005e59312403d22e57a3e6cb0881e02b03",
   "api_version": "3.1",
   "worker_version": "3.4.0",
   "item_verification": {
-    "checks": 10851,
+    "checks": 10853,
     "mismatch": 0,
     "unknown": 0,
     "maxBaseAbs": 0,
@@ -54,8 +54,8 @@
   "trade_verification": {
     "trades": 100000,
     "sides": 200000,
-    "itemPositions": 10851,
-    "oldDisplaySumMismatch": 102820,
+    "itemPositions": 10853,
+    "oldDisplaySumMismatch": 103270,
     "sequentialBinary64TotalMismatch": 0,
     "displayMismatch": 0,
     "example": null,
@@ -68,119 +68,119 @@
     "oldWorst": {
       "items": [
         {
-          "id": "64b2422c5eb0a4c70cd01317",
-          "name": "Parrot",
-          "form": "MF",
+          "id": "64b2446e5eb0a4c70cd0131c",
+          "name": "Hedgehog",
+          "form": "MFR",
           "category": "pets"
         },
         {
-          "id": "64b2422c5eb0a4c70cd01317",
-          "name": "Parrot",
-          "form": "MF",
+          "id": "64b2446e5eb0a4c70cd0131c",
+          "name": "Hedgehog",
+          "form": "MFR",
           "category": "pets"
         },
         {
-          "id": "64b2422c5eb0a4c70cd01317",
-          "name": "Parrot",
-          "form": "MF",
+          "id": "64b2446e5eb0a4c70cd0131c",
+          "name": "Hedgehog",
+          "form": "MFR",
           "category": "pets"
         },
         {
-          "id": "64b2422c5eb0a4c70cd01317",
-          "name": "Parrot",
-          "form": "MF",
+          "id": "64b2446e5eb0a4c70cd0131c",
+          "name": "Hedgehog",
+          "form": "MFR",
           "category": "pets"
         },
         {
-          "id": "64b2422c5eb0a4c70cd01317",
-          "name": "Parrot",
-          "form": "MF",
+          "id": "64b2446e5eb0a4c70cd0131c",
+          "name": "Hedgehog",
+          "form": "MFR",
           "category": "pets"
         },
         {
-          "id": "64b2422c5eb0a4c70cd01317",
-          "name": "Parrot",
-          "form": "MF",
+          "id": "64b2446e5eb0a4c70cd0131c",
+          "name": "Hedgehog",
+          "form": "MFR",
           "category": "pets"
         },
         {
-          "id": "64b2422c5eb0a4c70cd01317",
-          "name": "Parrot",
-          "form": "MF",
+          "id": "64b2446e5eb0a4c70cd0131c",
+          "name": "Hedgehog",
+          "form": "MFR",
           "category": "pets"
         },
         {
-          "id": "64b2422c5eb0a4c70cd01317",
-          "name": "Parrot",
-          "form": "MF",
+          "id": "64b2446e5eb0a4c70cd0131c",
+          "name": "Hedgehog",
+          "form": "MFR",
           "category": "pets"
         },
         {
-          "id": "64b2422c5eb0a4c70cd01317",
-          "name": "Parrot",
-          "form": "MF",
+          "id": "64b2446e5eb0a4c70cd0131c",
+          "name": "Hedgehog",
+          "form": "MFR",
           "category": "pets"
         },
         {
-          "id": "64b2422c5eb0a4c70cd01317",
-          "name": "Parrot",
-          "form": "MF",
+          "id": "64b2446e5eb0a4c70cd0131c",
+          "name": "Hedgehog",
+          "form": "MFR",
           "category": "pets"
         },
         {
-          "id": "64b2422c5eb0a4c70cd01317",
-          "name": "Parrot",
-          "form": "MF",
+          "id": "64b2446e5eb0a4c70cd0131c",
+          "name": "Hedgehog",
+          "form": "MFR",
           "category": "pets"
         },
         {
-          "id": "64b2422c5eb0a4c70cd01317",
-          "name": "Parrot",
-          "form": "MF",
+          "id": "64b2446e5eb0a4c70cd0131c",
+          "name": "Hedgehog",
+          "form": "MFR",
           "category": "pets"
         },
         {
-          "id": "64b2422c5eb0a4c70cd01317",
-          "name": "Parrot",
-          "form": "MF",
+          "id": "64b2446e5eb0a4c70cd0131c",
+          "name": "Hedgehog",
+          "form": "MFR",
           "category": "pets"
         },
         {
-          "id": "64b2422c5eb0a4c70cd01317",
-          "name": "Parrot",
-          "form": "MF",
+          "id": "64b2446e5eb0a4c70cd0131c",
+          "name": "Hedgehog",
+          "form": "MFR",
           "category": "pets"
         },
         {
-          "id": "64b2422c5eb0a4c70cd01317",
-          "name": "Parrot",
-          "form": "MF",
+          "id": "64b2446e5eb0a4c70cd0131c",
+          "name": "Hedgehog",
+          "form": "MFR",
           "category": "pets"
         },
         {
-          "id": "64b2422c5eb0a4c70cd01317",
-          "name": "Parrot",
-          "form": "MF",
+          "id": "64b2446e5eb0a4c70cd0131c",
+          "name": "Hedgehog",
+          "form": "MFR",
           "category": "pets"
         },
         {
-          "id": "64b2422c5eb0a4c70cd01317",
-          "name": "Parrot",
-          "form": "MF",
+          "id": "64b2446e5eb0a4c70cd0131c",
+          "name": "Hedgehog",
+          "form": "MFR",
           "category": "pets"
         },
         {
-          "id": "64b2422c5eb0a4c70cd01317",
-          "name": "Parrot",
-          "form": "MF",
+          "id": "64b2446e5eb0a4c70cd0131c",
+          "name": "Hedgehog",
+          "form": "MFR",
           "category": "pets"
         }
       ],
-      "expected": 15637.05,
-      "actual": 15637.5
+      "expected": 12805.65,
+      "actual": 12806.1
     }
   },
-  "worker_body_sha256": "cace82397af30c6aae01c2572c28dc330269b0ffb02e9dc0325192691b31ba09",
+  "worker_body_sha256": "9eac019de7a79f8c838abd6d92b9704e640f058910122b4f451e9b7f2d9a05de",
   "currency_verification": {
     "status": "passed",
     "schema": "3.0",
@@ -203,17 +203,17 @@
     "sources": {
       "7919-b73c5343db844c93.js": "19d1546d5761c7d5c79117755f3e8ef4d8604b577b7436a476c94b3bff92d609",
       "9434-9c26a56b5e24d11d.js": "60651b15c8ad216eb8aa3e9f7ccbae1dd9dc3cdead4a19c180575ce28fc27d68",
-      "calculator.rsc": "5823a3dc3c4327a23cd6af16b795695e29d8d13e74a4ed7387be954481d15b44",
+      "calculator.rsc": "8722855560c39e0416be24afc204237e8e3c9e16809ba3bf7119f556bb52be91",
       "page-daeb99c2ac91bd62.js": "75caa26c3caefc24839e5cf6daa90a52b4a74ffafa8cd9f61fd01be4495073f6"
     },
-    "items_sha256": "411dd9c4414d74bc81a00df271d0b26a33cad8efba9ecfd9029a5b1c3da79449",
-    "item_records": 10851,
-    "item_artifact": "verified-items-51838505835",
+    "items_sha256": "19bb29a009f33f6f730536686192a9f52ac942c4530c2c9b8260f11c12bd5697",
+    "item_records": 10853,
+    "item_artifact": "verified-items-51867106302",
     "source_consistency_retries": 0
   },
   "worker_source_sha256": "47dd5737db2f6d6a3a0b5da517c13d979643afc64565f0099bb5ae0c187fe9c2",
   "scope": "Exact verified candidate bytes through repository Worker with mocked origin; not a live authenticated HTTP request",
   "ui_profit_and_wfl": "not_independently_verified",
-  "run_id": "51838505835",
-  "generator_commit": "f5df94007db2e1490f45cf756e2b848a0a1b07f0"
+  "run_id": "51867106302",
+  "generator_commit": "d8371bf3bb9a5ec625f31aad41f671b4bec7e0d3"
 }
