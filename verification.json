@@ -1,13 +1,13 @@
 {
   "report_version": 3,
   "verification_status": "passed",
-  "sha256": "9c83e0f588f03a7a37608c9f6f470371b58b8e798b46cf2d81966246fb06f4e5",
-  "bytes": 2141971,
-  "checked_at": "2026-12-31T10:39:05.605885+00:00",
+  "sha256": "616f189845c7fef4505b53512e5bd6e01f439c55a931c2b45a626a81b46b23e8",
+  "bytes": 2141963,
+  "checked_at": "2026-12-31T18:38:55.555999+00:00",
   "source": {
     "catalog": "https://amvgg.com/calculator",
-    "calculator": "https://amvgg.com/_next/static/chunks/app/calculator/page-e6e68bc34dfc4955.js",
-    "rules": "https://amvgg.com/_next/static/chunks/7107-f14d76e402272cc5.js",
+    "calculator": "https://amvgg.com/_next/static/chunks/app/calculator/page-db4bbc369e72cdeb.js",
+    "rules": "https://amvgg.com/_next/static/chunks/8385-cfda0c87b1c47dd9.js",
     "item_timestamps": "https://amvgg.com/values/pets"
   },
   "currency": {
@@ -29,10 +29,10 @@
     "houses": 38,
     "total": 1800
   },
-  "verified_source_sha256": "4b0298a594899adb1a1a9a9313b8c5fdab549687e19f551a9b087e961f59d1dd",
-  "price_revision": "f8e6a47aabebd72a3393f925fc58cf24c82e243e63aa9ed663573989cf9ac5b4",
-  "metadata_revision": "f654e7c4ec20b96c8682ddd4acdb3413bf95cc9ac7c7a50561eb660fa3f0c9c3",
-  "etag": "W/\"f8e6a47aabebd72a3393f925fc58cf24c82e243e63aa9ed663573989cf9ac5b4-f654e7c4ec20b96c8682ddd4acdb3413bf95cc9ac7c7a50561eb660fa3f0c9c3\"",
+  "verified_source_sha256": "f647fbb2aa3dcd00d829ee6b5bae6c6785e68d65d3221102ac00dca656b3d417",
+  "price_revision": "7f555664565cc20d9556a3012809e79f9ff7d1db1712d6a397ca201210f7235f",
+  "metadata_revision": "85e391f514ed0d0d5fcd8da9a55e772b11e0d3ca438df5cebf02a49b3a4e9709",
+  "etag": "W/\"7f555664565cc20d9556a3012809e79f9ff7d1db1712d6a397ca201210f7235f-85e391f514ed0d0d5fcd8da9a55e772b11e0d3ca438df5cebf02a49b3a4e9709\"",
   "schema_version": "3.0",
   "formula_version": "amvgg-aba86aca00b48bdd73c3723a95fbbc005e59312403d22e57a3e6cb0881e02b03",
   "api_version": "3.1",
@@ -48,14 +48,14 @@
     "currency": {
       "Baseless": 1,
       "Ride Potion": 143,
-      "Frost": 0.47619047619047616
+      "Frost": 0.46511627906976744
     }
   },
   "trade_verification": {
     "trades": 100000,
     "sides": 200000,
     "itemPositions": 10853,
-    "oldDisplaySumMismatch": 103302,
+    "oldDisplaySumMismatch": 103150,
     "sequentialBinary64TotalMismatch": 0,
     "displayMismatch": 0,
     "example": null,
@@ -180,7 +180,7 @@
       "actual": 12806.1
     }
   },
-  "worker_body_sha256": "9c83e0f588f03a7a37608c9f6f470371b58b8e798b46cf2d81966246fb06f4e5",
+  "worker_body_sha256": "616f189845c7fef4505b53512e5bd6e01f439c55a931c2b45a626a81b46b23e8",
   "currency_verification": {
     "status": "passed",
     "schema": "3.0",
@@ -201,19 +201,19 @@
   },
   "evidence": {
     "sources": {
-      "7107-f14d76e402272cc5.js": "f93f9eb5c9ee3f07e9b795bc182abd5712fe483a1a3342b8d5d38032b0ff58f1",
       "7919-b73c5343db844c93.js": "19d1546d5761c7d5c79117755f3e8ef4d8604b577b7436a476c94b3bff92d609",
-      "calculator.rsc": "227ca99bb29446e4bf0aa15108bb386f5bf51272a0977a926b2fa04a22191860",
-      "page-e6e68bc34dfc4955.js": "fd0f7d68e06bdcd076c57a05857dca8de9de25794df1043b3a87dde6f7f1b6df"
+      "8385-cfda0c87b1c47dd9.js": "edf0ae9e672f5d2a57a7a78cf66479b18ac0bd26bc98bdfcf758fd7354c1e88f",
+      "calculator.rsc": "32dc773e2262d6d4b23fd1da8c4b4f09b2ccb06f35089b6424c6a1b972285e8c",
+      "page-db4bbc369e72cdeb.js": "007e27723c597b312e83cedecbdef889ae276bfa8a5e0ad3136a49065aca7665"
     },
-    "items_sha256": "98e9cc8e776d2f79d2badbf8ee721cf13227e5bbba08989c4876fe77720a2d08",
+    "items_sha256": "99fbb1d5f6c67db1ed6531454d42bbd6c4c13bee737941a85f4b26641de313f7",
     "item_records": 10853,
-    "item_artifact": "verified-items-52949574602",
+    "item_artifact": "verified-items-53018525911",
     "source_consistency_retries": 0
   },
   "worker_source_sha256": "47dd5737db2f6d6a3a0b5da517c13d979643afc64565f0099bb5ae0c187fe9c2",
   "scope": "Exact verified candidate bytes through repository Worker with mocked origin; not a live authenticated HTTP request",
   "ui_profit_and_wfl": "not_independently_verified",
-  "run_id": "52949574602",
-  "generator_commit": "39dff34fa083c83700489309e9145fff1d2dc1a7"
+  "run_id": "53018525911",
+  "generator_commit": "9252165f51740d50c0212b1577f879eaa6c1cf9b"
 }
