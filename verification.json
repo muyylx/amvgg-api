@@ -1,9 +1,9 @@
 {
   "report_version": 3,
   "verification_status": "passed",
-  "sha256": "e00820611c717c61f5eec8a38f8dd74fa507d3c6969b95ad34edd23262f25d29",
+  "sha256": "7b724668e214833108f1cbd0a97194fd8d1de1fa4e30fc607b658d3ffeefc9b3",
   "bytes": 2141971,
-  "checked_at": "2026-12-31T02:33:56.676101+00:00",
+  "checked_at": "2026-12-31T10:10:03.635819+00:00",
   "source": {
     "catalog": "https://amvgg.com/calculator",
     "calculator": "https://amvgg.com/_next/static/chunks/app/calculator/page-e6e68bc34dfc4955.js",
@@ -29,7 +29,7 @@
     "houses": 38,
     "total": 1800
   },
-  "verified_source_sha256": "affbbfd34c629a521aad4440ebf3f941b8f0e00effe49c407460cd7b37b0d779",
+  "verified_source_sha256": "f0386abc4aa538c0e609550a87c8868fa223a985d619f4006b8c025d51284e56",
   "price_revision": "f8e6a47aabebd72a3393f925fc58cf24c82e243e63aa9ed663573989cf9ac5b4",
   "metadata_revision": "f654e7c4ec20b96c8682ddd4acdb3413bf95cc9ac7c7a50561eb660fa3f0c9c3",
   "etag": "W/\"f8e6a47aabebd72a3393f925fc58cf24c82e243e63aa9ed663573989cf9ac5b4-f654e7c4ec20b96c8682ddd4acdb3413bf95cc9ac7c7a50561eb660fa3f0c9c3\"",
@@ -180,7 +180,7 @@
       "actual": 12806.1
     }
   },
-  "worker_body_sha256": "e00820611c717c61f5eec8a38f8dd74fa507d3c6969b95ad34edd23262f25d29",
+  "worker_body_sha256": "7b724668e214833108f1cbd0a97194fd8d1de1fa4e30fc607b658d3ffeefc9b3",
   "currency_verification": {
     "status": "passed",
     "schema": "3.0",
@@ -203,17 +203,17 @@
     "sources": {
       "7107-f14d76e402272cc5.js": "f93f9eb5c9ee3f07e9b795bc182abd5712fe483a1a3342b8d5d38032b0ff58f1",
       "7919-b73c5343db844c93.js": "19d1546d5761c7d5c79117755f3e8ef4d8604b577b7436a476c94b3bff92d609",
-      "calculator.rsc": "c12eca4ad4fd2a28e4a02fd3b1cd1c547b1e468b9b9f29011a965e1cd17106b0",
+      "calculator.rsc": "eb9e8b9b0c7d5c7ea7bd9d9fd492a6ee0f83206512e189a657d6f7492cec4fdf",
       "page-e6e68bc34dfc4955.js": "fd0f7d68e06bdcd076c57a05857dca8de9de25794df1043b3a87dde6f7f1b6df"
     },
     "items_sha256": "98e9cc8e776d2f79d2badbf8ee721cf13227e5bbba08989c4876fe77720a2d08",
     "item_records": 10853,
-    "item_artifact": "verified-items-52887138397",
-    "source_consistency_retries": 1
+    "item_artifact": "verified-items-52945500505",
+    "source_consistency_retries": 0
   },
   "worker_source_sha256": "47dd5737db2f6d6a3a0b5da517c13d979643afc64565f0099bb5ae0c187fe9c2",
   "scope": "Exact verified candidate bytes through repository Worker with mocked origin; not a live authenticated HTTP request",
   "ui_profit_and_wfl": "not_independently_verified",
-  "run_id": "52887138397",
-  "generator_commit": "6c45e5f0d2fd724671f392a48910248d8520ae92"
+  "run_id": "52945500505",
+  "generator_commit": "42fff9e698f1be309e95aa19b3725d47b169a043"
 }
