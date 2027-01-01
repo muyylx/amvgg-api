@@ -1,9 +1,9 @@
 {
   "report_version": 3,
   "verification_status": "passed",
-  "sha256": "e6db817a22236cb773a26daebf5a753fb0dc911509effd365e7090045574bc75",
-  "bytes": 2141969,
-  "checked_at": "2027-01-01T12:24:17.756704+00:00",
+  "sha256": "570ad3cdc3bcf3e53eb8322e6ffef336119524628880a1c7f74e02d100b0a17f",
+  "bytes": 2142207,
+  "checked_at": "2027-01-01T17:18:31.445018+00:00",
   "source": {
     "catalog": "https://amvgg.com/calculator",
     "calculator": "https://amvgg.com/_next/static/chunks/app/calculator/page-db4bbc369e72cdeb.js",
@@ -24,21 +24,21 @@
     "eggs": 44,
     "strollers": 76,
     "vehicles": 200,
-    "toys": 156,
+    "toys": 157,
     "stickers": 112,
     "houses": 38,
-    "total": 1800
+    "total": 1801
   },
-  "verified_source_sha256": "863060ed8f81e9d8f00fc3f0a58cc33457d068aae872eb494a649427f392c4b9",
-  "price_revision": "2a868327db14eb61768020dd836098443fe66fe39bb1de0e581eebb575ec5c3f",
-  "metadata_revision": "0d051b74d26ff0570edc96d3e0aeb0dc9b3e4e896ff92fc66c9f934e6e9fdc95",
-  "etag": "W/\"2a868327db14eb61768020dd836098443fe66fe39bb1de0e581eebb575ec5c3f-0d051b74d26ff0570edc96d3e0aeb0dc9b3e4e896ff92fc66c9f934e6e9fdc95\"",
+  "verified_source_sha256": "2663bb6333889c58ff09a02810637cf7355d5d2ef86c56c1652cedbf5977842b",
+  "price_revision": "09bedb55c872462e975c98f6daf2713617379b5bd4b8fd30977d9a073a1eaf22",
+  "metadata_revision": "92f8e2baa5c7eab863b8364eca69854523eadf8e161ee5689d2eea61ecfcd466",
+  "etag": "W/\"09bedb55c872462e975c98f6daf2713617379b5bd4b8fd30977d9a073a1eaf22-92f8e2baa5c7eab863b8364eca69854523eadf8e161ee5689d2eea61ecfcd466\"",
   "schema_version": "3.0",
   "formula_version": "amvgg-aba86aca00b48bdd73c3723a95fbbc005e59312403d22e57a3e6cb0881e02b03",
   "api_version": "3.1",
   "worker_version": "3.4.0",
   "item_verification": {
-    "checks": 10853,
+    "checks": 10854,
     "mismatch": 0,
     "unknown": 0,
     "maxBaseAbs": 0,
@@ -54,8 +54,8 @@
   "trade_verification": {
     "trades": 100000,
     "sides": 200000,
-    "itemPositions": 10853,
-    "oldDisplaySumMismatch": 103100,
+    "itemPositions": 10854,
+    "oldDisplaySumMismatch": 103170,
     "sequentialBinary64TotalMismatch": 0,
     "displayMismatch": 0,
     "example": null,
@@ -70,117 +70,117 @@
         {
           "id": "64b2446e5eb0a4c70cd0131c",
           "name": "Hedgehog",
-          "form": "MFR",
+          "form": "M",
           "category": "pets"
         },
         {
           "id": "64b2446e5eb0a4c70cd0131c",
           "name": "Hedgehog",
-          "form": "MFR",
+          "form": "M",
           "category": "pets"
         },
         {
           "id": "64b2446e5eb0a4c70cd0131c",
           "name": "Hedgehog",
-          "form": "MFR",
+          "form": "M",
           "category": "pets"
         },
         {
           "id": "64b2446e5eb0a4c70cd0131c",
           "name": "Hedgehog",
-          "form": "MFR",
+          "form": "M",
           "category": "pets"
         },
         {
           "id": "64b2446e5eb0a4c70cd0131c",
           "name": "Hedgehog",
-          "form": "MFR",
+          "form": "M",
           "category": "pets"
         },
         {
           "id": "64b2446e5eb0a4c70cd0131c",
           "name": "Hedgehog",
-          "form": "MFR",
+          "form": "M",
           "category": "pets"
         },
         {
           "id": "64b2446e5eb0a4c70cd0131c",
           "name": "Hedgehog",
-          "form": "MFR",
+          "form": "M",
           "category": "pets"
         },
         {
           "id": "64b2446e5eb0a4c70cd0131c",
           "name": "Hedgehog",
-          "form": "MFR",
+          "form": "M",
           "category": "pets"
         },
         {
           "id": "64b2446e5eb0a4c70cd0131c",
           "name": "Hedgehog",
-          "form": "MFR",
+          "form": "M",
           "category": "pets"
         },
         {
           "id": "64b2446e5eb0a4c70cd0131c",
           "name": "Hedgehog",
-          "form": "MFR",
+          "form": "M",
           "category": "pets"
         },
         {
           "id": "64b2446e5eb0a4c70cd0131c",
           "name": "Hedgehog",
-          "form": "MFR",
+          "form": "M",
           "category": "pets"
         },
         {
           "id": "64b2446e5eb0a4c70cd0131c",
           "name": "Hedgehog",
-          "form": "MFR",
+          "form": "M",
           "category": "pets"
         },
         {
           "id": "64b2446e5eb0a4c70cd0131c",
           "name": "Hedgehog",
-          "form": "MFR",
+          "form": "M",
           "category": "pets"
         },
         {
           "id": "64b2446e5eb0a4c70cd0131c",
           "name": "Hedgehog",
-          "form": "MFR",
+          "form": "M",
           "category": "pets"
         },
         {
           "id": "64b2446e5eb0a4c70cd0131c",
           "name": "Hedgehog",
-          "form": "MFR",
+          "form": "M",
           "category": "pets"
         },
         {
           "id": "64b2446e5eb0a4c70cd0131c",
           "name": "Hedgehog",
-          "form": "MFR",
+          "form": "M",
           "category": "pets"
         },
         {
           "id": "64b2446e5eb0a4c70cd0131c",
           "name": "Hedgehog",
-          "form": "MFR",
+          "form": "M",
           "category": "pets"
         },
         {
           "id": "64b2446e5eb0a4c70cd0131c",
           "name": "Hedgehog",
-          "form": "MFR",
+          "form": "M",
           "category": "pets"
         }
       ],
-      "expected": 12805.65,
-      "actual": 12806.1
+      "expected": 13835.25,
+      "actual": 13835.7
     }
   },
-  "worker_body_sha256": "e6db817a22236cb773a26daebf5a753fb0dc911509effd365e7090045574bc75",
+  "worker_body_sha256": "570ad3cdc3bcf3e53eb8322e6ffef336119524628880a1c7f74e02d100b0a17f",
   "currency_verification": {
     "status": "passed",
     "schema": "3.0",
@@ -203,17 +203,17 @@
     "sources": {
       "7919-b73c5343db844c93.js": "19d1546d5761c7d5c79117755f3e8ef4d8604b577b7436a476c94b3bff92d609",
       "8385-cfda0c87b1c47dd9.js": "edf0ae9e672f5d2a57a7a78cf66479b18ac0bd26bc98bdfcf758fd7354c1e88f",
-      "calculator.rsc": "3ef5208673885d5942d40279032a0b166d6704efe1ac5e2bccf44ce4c6986bdb",
+      "calculator.rsc": "1f323f6c950841b69b1af1985c95e34c156ca541203e863edc5dcf1dff43da48",
       "page-db4bbc369e72cdeb.js": "007e27723c597b312e83cedecbdef889ae276bfa8a5e0ad3136a49065aca7665"
     },
-    "items_sha256": "4cbb3c3fb21d4975ddd0cfc9c00d0312c328212c9800ef5143a5ac0f663fe144",
-    "item_records": 10853,
-    "item_artifact": "verified-items-53137986506",
-    "source_consistency_retries": 0
+    "items_sha256": "edb51905ab87267800a52bb553d51af65cc1d888dc8982657cbdd738ba319085",
+    "item_records": 10854,
+    "item_artifact": "verified-items-53172010477",
+    "source_consistency_retries": 1
   },
   "worker_source_sha256": "47dd5737db2f6d6a3a0b5da517c13d979643afc64565f0099bb5ae0c187fe9c2",
   "scope": "Exact verified candidate bytes through repository Worker with mocked origin; not a live authenticated HTTP request",
   "ui_profit_and_wfl": "not_independently_verified",
-  "run_id": "53137986506",
-  "generator_commit": "c285231abb8705e4414a7cba2cecaca00ab5130d"
+  "run_id": "53172010477",
+  "generator_commit": "7ad0e920aa61b81947a1cdcbee3258412fed1c0b"
 }
