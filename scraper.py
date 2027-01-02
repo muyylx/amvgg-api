@@ -323,6 +323,18 @@ def discover_assets(payload: bytes) -> dict:
         if all(re.search(pattern, content) for pattern in CURRENCY_LITERALS):
             currency_candidates.append((asset, content))
     if len(currency_candidates) != 1:
+        # Keep the publication gate closed, but expose the changed public
+        # currency code in the Actions log so the parser can be updated.
+        # Minification can rename variables or move the module to a new chunk.
+        for asset, content in bundles.items():
+            hits = list(re.finditer(rb'(?i)baseless|ridePotion|frostDragon', content))
+            if not hits:
+                continue
+            print(f"[DIAGNOSTIC] {asset}: sha256={sha256(content).hexdigest()} hits={len(hits)}", flush=True)
+            for hit in hits[:12]:
+                start, end = max(0, hit.start() - 300), min(len(content), hit.end() + 450)
+                snippet = content[start:end].decode("utf-8", errors="replace")
+                print(f"[DIAGNOSTIC] offset={hit.start()} {snippet}", flush=True)
         raise ValueError(
             "Could not uniquely identify AMVGG currency module by content; "
             f"matches={len(currency_candidates)}, referenced JS assets={len(assets)}"
